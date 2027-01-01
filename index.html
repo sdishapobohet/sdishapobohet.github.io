@@ -4,48 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gurro · Investo në aksione, ETF dhe obligacione</title>
-<meta name="description" content="Prototipi i Gurro: aplikacion investimi për Shqipërinë, me aksione, ETF, obligacione, porosi limit dhe plan mujor. Çmimet janë demo.">
+<meta name="description" content="Prototipi i Gurro: platformë investimi për Shqipërinë, me aksione, ETF, obligacione, porosi limit dhe plan mujor. Çmimet janë demo.">
 <meta name="theme-color" content="#F4F6FA">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230A1633'/><path d='M16 6s-7 8-7 13a7 7 0 0 0 14 0c0-5-7-13-7-13z' fill='%231E4FD8'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-html, body { margin: 0; height: 100%; }
-body { background: #E8ECF3; color: #0A1633; font-family: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; }
-.stage { min-height: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 72px; padding: 28px; }
-.intro { max-width: 400px; display: flex; flex-direction: column; gap: 18px; }
-.brand { display: flex; align-items: center; gap: 9px; font-size: 26px; font-weight: 700; letter-spacing: -0.7px; }
-.intro h1 { margin: 0; font-size: 40px; line-height: 1.08; letter-spacing: -1.3px; font-weight: 700; }
-.intro p { margin: 0; font-size: 17px; line-height: 1.55; color: #3B4458; }
-.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: #D5DCE7; border: 1px solid #D5DCE7; border-radius: 14px; overflow: hidden; }
-.facts div { background: #FFFFFF; padding: 12px; font-size: 12.5px; color: #5B6478; }
-.facts b { display: block; font-size: 16px; color: #0A1633; margin-bottom: 2px; }
-.note { font-size: 13px; color: #5B6478; line-height: 1.5; border-left: 3px solid #1E4FD8; padding-left: 12px; }
-.phone { position: relative; flex-shrink: 0; width: 390px; height: min(844px, calc(100vh - 56px)); border-radius: 46px; overflow: hidden; background: #F4F6FA; box-shadow: 0 0 0 10px #0A1633, 0 40px 90px rgba(10, 22, 51, 0.28); }
-#app, #app > div { width: 100% !important; height: 100% !important; }
-#app svg[width="354"] { width: 100%; height: auto; }
+html, body { margin: 0; }
+body { background: #F4F6FA; color: #0A1633; font-family: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; }
 #app button:focus-visible, #app input:focus-visible { outline: 2px solid #1E4FD8; outline-offset: 2px; }
-#app ::-webkit-scrollbar { width: 0; height: 0; }
-@media (max-width: 860px) {
-  body { background: #F4F6FA; }
-  .intro { display: none; }
-  .stage { padding: 0; display: block; height: 100%; }
-  .phone { width: 100%; height: 100%; height: 100dvh; border-radius: 0; box-shadow: none; }
+body.mode-m { background: #E8ECF3; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+body.mode-m #app { position: relative; width: 390px; height: min(844px, calc(100vh - 48px)); border-radius: 46px; overflow: hidden; background: #F4F6FA; box-shadow: 0 0 0 10px #0A1633, 0 40px 90px rgba(10, 22, 51, 0.28); }
+body.mode-m #app > div { width: 100% !important; height: 100% !important; }
+body.mode-m #app svg[width="354"] { width: 100%; height: auto; }
+body.mode-m #app ::-webkit-scrollbar { width: 0; height: 0; }
+@media (max-width: 599px) {
+  body.mode-m { background: #F4F6FA; display: block; }
+  body.mode-m #app { width: 100%; height: 100vh; height: 100dvh; border-radius: 0; box-shadow: none; }
 }
+body.mode-d [data-row]:hover { background: #F7F9FC; }
+body.mode-d button:hover { filter: brightness(0.97); }
 </style>
 </head>
-<body>
-<main class="stage">
-  <section class="intro" aria-label="Rreth Gurro">
-    <div class="brand"><svg width="22" height="27" viewBox="0 0 24 28" aria-hidden="true"><path d="M12 2S3 12 3 18a9 9 0 0 0 18 0C21 12 12 2 12 2z" fill="#1E4FD8"></path></svg>gurro</div>
-    <h1>Investo në aksione, ETF dhe obligacione.</h1>
-    <p>Aplikacion investimi për Shqipërinë: bursat e SHBA, Europës dhe Zvicrës, porosi tregu, limit dhe stop-loss, plan mujor ETF pa komision dhe raport tatimor vjetor.</p>
-    <div class="facts"><div><b>€1</b>për porosi</div><div><b>0,07%</b>kosto ETF / vit, nga</div><div><b>€0</b>plan mujor</div></div>
-    <p class="note">Prototip demonstrues. Çmimet, llogaria dhe porositë janë fiktive; nuk është ofertë apo këshillë investimi.</p>
-  </section>
-  <div class="phone"><div id="app"></div></div>
-</main>
-<template id="tpl">
+<body class="mode-m">
+<div id="app"></div>
+<template id="tpl-m">
 <div style="width: 390px; height: 844px; box-sizing: border-box; background: #F4F6FA; color: #0A1633; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-variant-numeric: tabular-nums; display: flex; flex-direction: column; position: relative; overflow: hidden">
 
 <sc-if value="{{ isPort }}" hint-placeholder-val="{{ true }}">
@@ -658,6 +641,609 @@ body { background: #E8ECF3; color: #0A1633; font-family: 'IBM Plex Sans', system
 
 </div>
 </template>
+<template id="tpl-d">
+<div style="min-height: 100vh; background: #F4F6FA; color: #0A1633; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-variant-numeric: tabular-nums">
+  <div style="background: #0A1633; color: #C9D3E8; font-size: 12.5px; text-align: center; padding: 7px 16px">Prototip demonstrues · çmimet, llogaria dhe porositë janë fiktive · nuk është ofertë apo këshillë investimi</div>
+  <header style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid #E3E8F0">
+    <div style="max-width: 1320px; margin: 0 auto; padding: 0 32px; height: 68px; display: flex; align-items: center; gap: 28px">
+      <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0">
+        <svg width="20" height="25" viewBox="0 0 24 28" aria-hidden="true"><path d="M12 2S3 12 3 18a9 9 0 0 0 18 0C21 12 12 2 12 2z" fill="#1E4FD8"></path></svg>
+        <span style="font-size: 23px; font-weight: 700; letter-spacing: -0.7px">gurro</span>
+      </div>
+      <nav aria-label="Seksionet" style="display: flex; gap: 2px; height: 100%">
+        <sc-for list="{{ navD }}" as="n" hint-placeholder-count="5">
+          <button type="button" onClick="{{ n.pick }}" aria-current="{{ n.current }}" style="{{ n.style }}">{{ n.label }}</button>
+        </sc-for>
+      </nav>
+      <label style="flex: 1; max-width: 340px; display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 14px; border-radius: 12px; background: #F4F6FA; border: 1px solid #E3E8F0">
+        <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink: 0"><circle cx="11" cy="11" r="6.5" fill="none" stroke="#5B6478" stroke-width="2"></circle><path d="M16 16l4.5 4.5" stroke="#5B6478" stroke-width="2" stroke-linecap="round"></path></svg>
+        <input type="search" aria-label="Kërko aksione, ETF, obligacione" placeholder="Kërko aksione, ETF, obligacione" value="{{ q }}" onInput="{{ setQD }}" style="flex: 1; min-width: 0; height: 100%; border: 0; outline: none; background: transparent; color: #0A1633; font-family: inherit; font-size: 15px">
+      </label>
+      <div style="margin-left: auto; display: flex; align-items: center; gap: 14px; flex-shrink: 0">
+        <div style="text-align: right">
+          <div style="font-size: 12px; color: #5B6478">Vlera e llogarisë</div>
+          <div style="font-size: 16px; font-weight: 700">{{ totTxt }}<span style="{{ dayStyleH }}">{{ dayTxt }}</span></div>
+        </div>
+        <button type="button" onClick="{{ openDep }}" style="height: 42px; padding: 0 18px; border-radius: 12px; border: 0; background: #1E4FD8; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Depozito</button>
+        <button type="button" onClick="{{ toggleHide }}" aria-label="{{ hideLabel }}" aria-pressed="{{ hidePressed }}" style="width: 42px; height: 42px; border-radius: 12px; border: 1px solid #D5DCE7; background: #FFFFFF; color: #0A1633; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="1.8"></circle><path d="M4 4l16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-opacity="{{ slashOp }}"></path></svg>
+        </button>
+        <button type="button" onClick="{{ goAcct }}" aria-label="Llogaria" style="width: 42px; height: 42px; border-radius: 50%; border: 0; background: #0A1633; color: #FFFFFF; cursor: pointer; font-family: inherit; font-size: 14px; font-weight: 700; padding: 0">AK</button>
+      </div>
+    </div>
+  </header>
+
+  <main style="max-width: 1320px; margin: 0 auto; padding: 28px 32px 56px">
+
+    <sc-if value="{{ isAsset }}" hint-placeholder-val="{{ false }}">
+      <div data-k="dAsset" style="display: flex; flex-direction: column; gap: 18px">
+        <button type="button" onClick="{{ closeAsset }}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; height: 34px; padding: 0 10px 0 4px; border-radius: 9px; border: 0; background: transparent; color: #1E4FD8; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Kthehu</button>
+        <div style="display: grid; grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr); gap: 20px; align-items: start">
+          <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+            <div style="display: flex; align-items: center; gap: 14px">
+              <span style="{{ aAv }}">{{ aAb }}</span>
+              <div style="flex: 1; min-width: 0">
+                <div style="font-size: 20px; font-weight: 700">{{ aT }} <span style="font-weight: 400; color: #5B6478; font-size: 16px">{{ aFull }}</span></div>
+                <div style="font-size: 13px; color: #5B6478">{{ aType }} · {{ aExch }}</div>
+              </div>
+              <button type="button" onClick="{{ aBell }}" aria-label="Krijo alarm çmimi" style="width: 40px; height: 40px; border-radius: 12px; border: 1px solid #D5DCE7; background: #FFFFFF; color: #0A1633; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg></button>
+              <button type="button" onClick="{{ aStar }}" aria-label="{{ aStarLabel }}" aria-pressed="{{ aWatched }}" style="width: 40px; height: 40px; border-radius: 12px; border: 1px solid #D5DCE7; background: #FFFFFF; color: #1E4FD8; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="{{ aStarFill }}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg></button>
+            </div>
+            <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px">
+              <div>
+                <div style="{{ aPStyle }}">{{ aPrice }}</div>
+                <div style="{{ aChStyle }}">{{ aCh }}<span style="color: #5B6478; font-weight: 400"> {{ aChLab }}</span></div>
+              </div>
+              <div style="display: flex; gap: 4px">
+                <sc-for list="{{ aRanges }}" as="r" hint-placeholder-count="5">
+                  <button type="button" onClick="{{ r.pick }}" aria-pressed="{{ r.pressed }}" style="{{ r.style }}">{{ r.id }}</button>
+                </sc-for>
+              </div>
+            </div>
+            <div role="img" aria-label="Grafiku i çmimit" onPointerMove="{{ aScrub }}" onPointerDown="{{ aScrub }}" onPointerLeave="{{ aUnscrub }}" style="position: relative; height: 320px; cursor: crosshair; touch-action: none">
+              <svg width="100%" height="320" viewBox="0 0 800 320" preserveAspectRatio="none" aria-hidden="true" style="display: block">
+                <defs><linearGradient id="agradD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{{ aStroke }}" stop-opacity="0.18"></stop><stop offset="1" stop-color="{{ aStroke }}" stop-opacity="0"></stop></linearGradient></defs>
+                <path d="{{ aAreaD }}" fill="url(#agradD)"></path>
+                <path d="{{ aLineD }}" fill="none" stroke="{{ aStroke }}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"></path>
+              </svg>
+              <span style="{{ aPrevD }}"></span><span style="{{ aGuideD }}"></span><span style="{{ aDotD }}"></span>
+            </div>
+          </section>
+
+          <div style="display: flex; flex-direction: column; gap: 20px">
+            <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
+                <button type="button" onClick="{{ sell }}" disabled="{{ sellDisabled }}" style="{{ sellStyle }}">Shit</button>
+                <button type="button" onClick="{{ buy }}" style="height: 52px; border-radius: 14px; border: 0; background: #1E4FD8; color: #FFFFFF; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer">Bli</button>
+              </div>
+              <sc-if value="{{ hasPos }}" hint-placeholder-val="{{ false }}">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-top: 14px; border-top: 1px solid #E9EDF3">
+                  <div style="grid-column: 1 / -1; font-size: 15px; font-weight: 600">Pozicioni yt</div>
+                  <div><div style="font-size: 12px; color: #5B6478">Sasia</div><div style="font-size: 15px; font-weight: 600">{{ posQ }}</div></div>
+                  <div><div style="font-size: 12px; color: #5B6478">Vlera</div><div style="font-size: 15px; font-weight: 600">{{ posVal }}</div></div>
+                  <div><div style="font-size: 12px; color: #5B6478">Çmimi mesatar</div><div style="font-size: 15px; font-weight: 600">{{ posAvg }}</div></div>
+                  <div><div style="font-size: 12px; color: #5B6478">Fitimi</div><div style="{{ posPlStyle }}">{{ posPl }}</div></div>
+                </div>
+              </sc-if>
+            </section>
+            <sc-if value="{{ aHasOrders }}" hint-placeholder-val="{{ false }}">
+              <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
+                <div style="font-size: 15px; font-weight: 600">Porositë e hapura</div>
+                <sc-for list="{{ aOrders }}" as="o" hint-placeholder-count="1">
+                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+                    <div><div style="font-size: 14px; font-weight: 600">{{ o.title }}</div><div style="font-size: 12px; color: #5B6478">{{ o.sub }}</div></div>
+                    <button type="button" onClick="{{ o.cancel }}" style="height: 32px; padding: 0 12px; border-radius: 9px; border: 1px solid #F3C4C9; background: transparent; color: #D93A49; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Anulo</button>
+                  </div>
+                </sc-for>
+              </section>
+            </sc-if>
+            <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 18px 20px">
+              <div style="display: flex; justify-content: space-between; font-size: 12px; color: #5B6478"><span>Min. 52 javë</span><span>Maks. 52 javë</span></div>
+              <div style="position: relative; height: 6px; border-radius: 999px; background: #E3E8F0; margin: 10px 0"><span style="{{ aMark }}"></span></div>
+              <div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 600"><span>{{ aLo }}</span><span>{{ aHi }}</span></div>
+            </section>
+          </div>
+
+          <section style="grid-column: 1 / -1; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 22px 24px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 28px">
+            <div style="display: flex; flex-direction: column; gap: 12px">
+              <div style="font-size: 17px; font-weight: 600">Të dhënat kryesore</div>
+              <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: #E3E8F0; border: 1px solid #E3E8F0; border-radius: 14px; overflow: hidden">
+                <sc-for list="{{ aStats }}" as="s" hint-placeholder-count="6">
+                  <div style="background: #FFFFFF; padding: 12px 14px"><div style="font-size: 12px; color: #5B6478">{{ s.k }}</div><div style="font-size: 15px; font-weight: 600; margin-top: 2px">{{ s.v }}</div></div>
+                </sc-for>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 12px">
+              <div style="font-size: 17px; font-weight: 600">Rreth</div>
+              <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3B4458">{{ aAbout }}</p>
+              <sc-if value="{{ aIsEtf }}" hint-placeholder-val="{{ false }}">
+                <div style="font-size: 13px; color: #5B6478">ISIN <b style="color: #0A1633">{{ aIsin }}</b> · UCITS · KID në faqen e emetuesit</div>
+              </sc-if>
+            </div>
+          </section>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ notAsset }}" hint-placeholder-val="{{ true }}">
+      <div>
+
+      <sc-if value="{{ isPort }}" hint-placeholder-val="{{ true }}">
+        <div data-k="dPort" style="display: grid; grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr); gap: 20px; align-items: start">
+          <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+            <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px">
+              <div>
+                <div style="font-size: 13px; color: #5B6478">{{ pTop }}</div>
+                <div style="font-size: 40px; font-weight: 700; letter-spacing: -1.4px; line-height: 1.15">{{ pShown }}</div>
+                <div style="{{ pChStyle }}">{{ pCh }}<span style="color: #5B6478; font-weight: 400"> {{ pChLab }}</span></div>
+              </div>
+              <div style="display: flex; gap: 4px">
+                <sc-for list="{{ pRanges }}" as="r" hint-placeholder-count="5">
+                  <button type="button" onClick="{{ r.pick }}" aria-pressed="{{ r.pressed }}" style="{{ r.style }}">{{ r.id }}</button>
+                </sc-for>
+              </div>
+            </div>
+            <div role="img" aria-label="Grafiku i vlerës së llogarisë" onPointerMove="{{ pScrub }}" onPointerDown="{{ pScrub }}" onPointerLeave="{{ pUnscrub }}" style="position: relative; height: 260px; cursor: crosshair; touch-action: none">
+              <svg width="100%" height="260" viewBox="0 0 800 260" preserveAspectRatio="none" aria-hidden="true" style="display: block">
+                <defs><linearGradient id="pgradD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E4FD8" stop-opacity="0.18"></stop><stop offset="1" stop-color="#1E4FD8" stop-opacity="0"></stop></linearGradient></defs>
+                <path d="{{ pAreaD }}" fill="url(#pgradD)"></path>
+                <path d="{{ pLineD }}" fill="none" stroke="#1E4FD8" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"></path>
+              </svg>
+              <span style="{{ pGuideD }}"></span><span style="{{ pDotD }}"></span>
+            </div>
+          </section>
+
+          <div style="display: flex; flex-direction: column; gap: 20px">
+            <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+              <div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #5B6478">Para të lira</span><b>{{ cashTxt }}</b></div>
+              <div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #5B6478">Investuar</span><b>{{ invTxt }}</b></div>
+              <div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #5B6478">Fitimi i parealizuar</span><span style="{{ plStyle }}">{{ plTxt }}</span></div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px">
+                <button type="button" onClick="{{ openDep }}" style="height: 44px; border-radius: 12px; border: 0; background: #1E4FD8; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Depozito</button>
+                <button type="button" onClick="{{ openWd }}" style="height: 44px; border-radius: 12px; border: 1px solid #D5DCE7; background: #FFFFFF; color: #0A1633; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Tërhiq</button>
+              </div>
+            </section>
+            <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+              <div style="font-size: 16px; font-weight: 600">Shpërndarja</div>
+              <div style="display: flex; height: 10px; border-radius: 999px; overflow: hidden; gap: 2px">
+                <sc-for list="{{ alloc }}" as="s" hint-placeholder-count="5"><span style="{{ s.style }}"></span></sc-for>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px">
+                <sc-for list="{{ alloc }}" as="s" hint-placeholder-count="5">
+                  <span style="display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: #5B6478"><span style="{{ s.dot }}"></span>{{ s.name }} <b style="color: #0A1633; font-weight: 600; margin-left: auto">{{ s.pct }}</b></span>
+                </sc-for>
+              </div>
+            </section>
+            <button type="button" onClick="{{ goPika }}" style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 18px; border: 1px solid #D6E0FB; background: #EEF3FF; color: #0A1633; cursor: pointer; text-align: left; font-family: inherit">
+              <span aria-hidden="true" style="flex-shrink: 0; width: 34px; height: 34px; border-radius: 10px; background: #FFFFFF; display: inline-flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 3.5S6 10 6 14.5a6 6 0 0 0 12 0C18 10 12 3.5 12 3.5z" fill="#1E4FD8"></path></svg></span>
+              <span style="flex: 1; font-size: 14px; line-height: 1.4">{{ pikaLine }}</span>
+            </button>
+          </div>
+
+          <section style="grid-column: 1 / -1; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 8px 0 6px">
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 24px">
+              <div style="font-size: 18px; font-weight: 600">Pozicionet <span style="color: #5B6478; font-weight: 400">{{ posCount }}</span></div>
+              <div style="display: flex; gap: 2px; background: #E6EAF2; border-radius: 10px; padding: 3px">
+                <sc-for list="{{ sortBtns }}" as="b" hint-placeholder-count="3">
+                  <button type="button" onClick="{{ b.pick }}" aria-pressed="{{ b.pressed }}" style="{{ b.style }}">{{ b.label }}</button>
+                </sc-for>
+              </div>
+            </div>
+            <div style="display: grid; grid-template-columns: minmax(240px, 2.2fr) 0.8fr 1fr 0.9fr 1.1fr 1.4fr 148px; gap: 12px; padding: 10px 24px; font-size: 12px; font-weight: 600; color: #5B6478; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid #E9EDF3">
+              <span>Instrumenti</span><span style="text-align: right">Sasia</span><span style="text-align: right">Çmimi</span><span style="text-align: right">Sot</span><span style="text-align: right">Vlera</span><span style="text-align: right">Fitimi</span><span></span>
+            </div>
+            <sc-for list="{{ posRows }}" as="r" hint-placeholder-count="8">
+              <div data-row="1" style="display: grid; grid-template-columns: minmax(240px, 2.2fr) 0.8fr 1fr 0.9fr 1.1fr 1.4fr 148px; gap: 12px; align-items: center; padding: 10px 24px; border-bottom: 1px solid #F0F3F7; font-size: 14px">
+                <button type="button" onClick="{{ r.open }}" style="display: flex; align-items: center; gap: 12px; border: 0; padding: 0; background: transparent; color: #0A1633; cursor: pointer; text-align: left; font-family: inherit; min-width: 0">
+                  <span style="{{ r.av }}">{{ r.ab }}</span>
+                  <span style="min-width: 0"><span style="display: block; font-size: 15px; font-weight: 600">{{ r.t }}</span><span style="display: block; font-size: 13px; color: #5B6478; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ r.name }}</span></span>
+                </button>
+                <span style="text-align: right">{{ r.q }}</span>
+                <span style="text-align: right"><span style="{{ r.pStyle }}">{{ r.price }}</span></span>
+                <span style="text-align: right"><span style="{{ r.dayStyle }}">{{ r.day }}</span></span>
+                <span style="text-align: right; font-weight: 600">{{ r.val }}</span>
+                <span style="text-align: right"><span style="{{ r.plStyle }}">{{ r.pl }}</span></span>
+                <span style="display: flex; gap: 6px; justify-content: flex-end">
+                  <button type="button" onClick="{{ r.sell }}" style="height: 32px; padding: 0 12px; border-radius: 9px; border: 1px solid #F3C4C9; background: #FFFFFF; color: #D93A49; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Shit</button>
+                  <button type="button" onClick="{{ r.buy }}" style="height: 32px; padding: 0 14px; border-radius: 9px; border: 0; background: #1E4FD8; color: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Bli</button>
+                </span>
+              </div>
+            </sc-for>
+          </section>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isMkt }}" hint-placeholder-val="{{ false }}">
+        <div data-k="dMkt" style="display: flex; flex-direction: column; gap: 24px">
+          <div style="display: flex; align-items: flex-end; justify-content: space-between">
+            <div>
+              <h1 style="margin: 0; font-size: 32px; font-weight: 700; letter-spacing: -0.9px">Investo</h1>
+              <div style="font-size: 15px; color: #5B6478; margin-top: 4px">Aksione, ETF, obligacione dhe ar nga bursat e SHBA, Europës dhe Zvicrës.</div>
+            </div>
+            <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #5B6478"><span style="width: 8px; height: 8px; border-radius: 50%; background: #0E9F6E"></span>Live · çmime demo</span>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px">
+            <sc-for list="{{ idxRows }}" as="x" hint-placeholder-count="7">
+              <div style="padding: 12px 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E3E8F0; display: flex; flex-direction: column; gap: 3px; min-width: 0">
+                <span style="font-size: 12px; color: #5B6478; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ x.n }}</span>
+                <span style="font-size: 16px; font-weight: 600">{{ x.val }}</span>
+                <span style="{{ x.chStyle }}">{{ x.ch }}</span>
+              </div>
+            </sc-for>
+          </div>
+
+          <sc-if value="{{ showHome }}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; flex-direction: column; gap: 24px">
+              <section style="display: flex; flex-direction: column; gap: 12px">
+                <div style="font-size: 20px; font-weight: 600">Produktet</div>
+                <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+                  <sc-for list="{{ catCards }}" as="k" hint-placeholder-count="6">
+                    <button type="button" onClick="{{ k.pick }}" style="display: flex; align-items: center; gap: 16px; padding: 18px; border-radius: 16px; border: 1px solid #E3E8F0; background: #FFFFFF; color: #0A1633; cursor: pointer; text-align: left; font-family: inherit">
+                      <span style="flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; background: #EAF0FE; color: #1E4FD8; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ k.ic }}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+                      <span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 16px; font-weight: 600">{{ k.title }}</span><span style="font-size: 13px; color: #5B6478">{{ k.sub }}</span></span>
+                    </button>
+                  </sc-for>
+                </div>
+              </section>
+              <section style="display: flex; flex-direction: column; gap: 12px">
+                <div style="font-size: 20px; font-weight: 600">Tema investimi</div>
+                <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px">
+                  <sc-for list="{{ themeCards }}" as="k" hint-placeholder-count="4">
+                    <button type="button" onClick="{{ k.pick }}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 18px; min-height: 120px; border-radius: 16px; border: 0; background: #0A1633; color: #FFFFFF; cursor: pointer; text-align: left; font-family: inherit">
+                      <span style="font-size: 17px; font-weight: 600">{{ k.title }}</span>
+                      <span style="font-size: 13px; color: #AEB8CC">{{ k.sub }}</span>
+                      <span style="{{ k.chStyle }}">{{ k.ch }}</span>
+                    </button>
+                  </sc-for>
+                </div>
+              </section>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ hasCat }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 14px">
+              <button type="button" onClick="{{ backCat }}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 10px 0 4px; border-radius: 9px; border: 0; background: transparent; color: #1E4FD8; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Produktet</button>
+              <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 28px; align-items: end">
+                <div>
+                  <h2 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.7px">{{ catTitle }}</h2>
+                  <p style="margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: #3B4458">{{ catDesc }}</p>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: #E3E8F0; border: 1px solid #E3E8F0; border-radius: 14px; overflow: hidden">
+                  <sc-for list="{{ catFacts }}" as="f" hint-placeholder-count="3">
+                    <div style="background: #FFFFFF; padding: 12px 14px"><div style="font-size: 12px; color: #5B6478">{{ f.k }}</div><div style="font-size: 14px; font-weight: 600; margin-top: 2px">{{ f.v }}</div></div>
+                  </sc-for>
+                </div>
+              </div>
+              <sc-if value="{{ hasFilters }}" hint-placeholder-val="{{ true }}">
+                <div style="display: flex; gap: 8px">
+                  <sc-for list="{{ catFilters }}" as="c" hint-placeholder-count="4">
+                    <button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.pressed }}" style="{{ c.style }}">{{ c.label }}</button>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </div>
+          </sc-if>
+
+          <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 8px 0 6px">
+            <div style="display: flex; align-items: baseline; justify-content: space-between; padding: 12px 24px"><span style="font-size: 18px; font-weight: 600">{{ mHeading }}</span><span style="font-size: 13px; color: #5B6478">{{ mSubHead }}</span></div>
+            <div style="display: grid; grid-template-columns: minmax(260px, 2.4fr) 1.4fr 1fr 0.9fr 110px 90px; gap: 12px; padding: 10px 24px; font-size: 12px; font-weight: 600; color: #5B6478; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid #E9EDF3">
+              <span>Instrumenti</span><span>Bursa</span><span style="text-align: right">Çmimi</span><span style="text-align: right">Sot</span><span style="text-align: center">1 ditë</span><span></span>
+            </div>
+            <sc-for list="{{ mRows }}" as="r" hint-placeholder-count="6">
+              <div data-row="1" style="display: grid; grid-template-columns: minmax(260px, 2.4fr) 1.4fr 1fr 0.9fr 110px 90px; gap: 12px; align-items: center; padding: 10px 24px; border-bottom: 1px solid #F0F3F7; font-size: 14px">
+                <button type="button" onClick="{{ r.open }}" style="display: flex; align-items: center; gap: 12px; border: 0; padding: 0; background: transparent; color: #0A1633; cursor: pointer; text-align: left; font-family: inherit; min-width: 0">
+                  <span style="{{ r.av }}">{{ r.ab }}</span>
+                  <span style="min-width: 0"><span style="display: block; font-size: 15px; font-weight: 600">{{ r.t }} <span style="font-weight: 400; color: #5B6478; font-size: 13px">{{ r.name }}</span></span><span style="display: block; font-size: 12px; color: #8A93A6">{{ r.lab }}</span></span>
+                </button>
+                <span style="color: #3B4458; font-size: 13px">{{ r.exch }}</span>
+                <span style="text-align: right"><span style="{{ r.pStyle }}">{{ r.price }}</span></span>
+                <span style="text-align: right"><span style="{{ r.chStyle }}">{{ r.ch }}</span></span>
+                <span style="display: flex; justify-content: center"><svg width="96" height="30" viewBox="0 0 64 28" preserveAspectRatio="none" aria-hidden="true"><path d="{{ r.spark }}" fill="none" stroke="{{ r.sparkCol }}" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round"></path></svg></span>
+                <span style="display: flex; justify-content: flex-end"><button type="button" onClick="{{ r.buy }}" style="height: 32px; padding: 0 16px; border-radius: 9px; border: 0; background: #1E4FD8; color: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Bli</button></span>
+              </div>
+            </sc-for>
+            <sc-if value="{{ mEmpty }}" hint-placeholder-val="{{ false }}">
+              <div style="padding: 32px 24px; text-align: center; color: #5B6478; font-size: 14px">{{ mEmptyText }}</div>
+            </sc-if>
+          </section>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isOrders }}" hint-placeholder-val="{{ false }}">
+        <div data-k="dOrders" style="display: flex; flex-direction: column; gap: 20px">
+          <h1 style="margin: 0; font-size: 32px; font-weight: 700; letter-spacing: -0.9px">Porositë</h1>
+          <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start">
+            <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+              <div style="font-size: 18px; font-weight: 600">Të hapura</div>
+              <sc-for list="{{ openRows }}" as="o" hint-placeholder-count="2">
+                <div style="padding: 14px; border-radius: 14px; border: 1px solid #E3E8F0; display: flex; align-items: center; gap: 14px">
+                  <span style="{{ o.av }}">{{ o.ab }}</span>
+                  <div style="flex: 1; min-width: 0">
+                    <div style="display: flex; align-items: center; gap: 8px"><span style="{{ o.sideStyle }}">{{ o.sideTxt }}</span><span style="font-size: 16px; font-weight: 600">{{ o.title }}</span></div>
+                    <div style="font-size: 13px; color: #5B6478; margin-top: 3px">{{ o.sub }} · {{ o.dist }}</div>
+                  </div>
+                  <button type="button" onClick="{{ o.open }}" style="height: 34px; padding: 0 12px; border-radius: 9px; border: 1px solid #D5DCE7; background: #FFFFFF; color: #0A1633; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Grafiku</button>
+                  <button type="button" onClick="{{ o.cancel }}" style="height: 34px; padding: 0 12px; border-radius: 9px; border: 1px solid #F3C4C9; background: #FFFFFF; color: #D93A49; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Anulo</button>
+                </div>
+              </sc-for>
+              <sc-if value="{{ noOpen }}" hint-placeholder-val="{{ false }}">
+                <div style="padding: 24px 10px; text-align: center; color: #5B6478; font-size: 14px">Asnjë porosi e hapur. Porositë limit dhe stop-loss shfaqen këtu derisa të ekzekutohen.</div>
+              </sc-if>
+            </section>
+            <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 20px; display: flex; flex-direction: column">
+              <div style="font-size: 18px; font-weight: 600; margin-bottom: 6px">Historiku</div>
+              <sc-for list="{{ histRows }}" as="h" hint-placeholder-count="6">
+                <div style="display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid #F0F3F7">
+                  <span style="{{ h.icStyle }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ h.ic }}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+                  <div style="flex: 1; min-width: 0"><div style="font-size: 15px; font-weight: 600">{{ h.title }}</div><div style="{{ h.subStyle }}">{{ h.sub }}</div></div>
+                  <span style="{{ h.amtStyle }}">{{ h.amt }}</span>
+                </div>
+              </sc-for>
+            </section>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isPika }}" hint-placeholder-val="{{ false }}">
+        <div data-k="dPika" style="display: flex; flex-direction: column; gap: 22px">
+          <div style="display: flex; align-items: center; gap: 14px">
+            <span aria-hidden="true" style="width: 52px; height: 52px; border-radius: 14px; background: #EAF0FE; display: inline-flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M12 3.5S6 10 6 14.5a6 6 0 0 0 12 0C18 10 12 3.5 12 3.5z" fill="#1E4FD8"></path></svg></span>
+            <div><h1 style="margin: 0; font-size: 32px; font-weight: 700; letter-spacing: -0.9px">Pika AI</h1><div style="font-size: 14px; color: #5B6478">Analizon portofolin tënd · nuk jep këshilla blerjeje</div></div>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px">
+            <sc-for list="{{ insights }}" as="c" hint-placeholder-count="4">
+              <div style="padding: 18px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E3E8F0; display: flex; flex-direction: column; gap: 6px">
+                <span style="font-size: 13px; color: #5B6478">{{ c.title }}</span>
+                <span style="font-size: 22px; font-weight: 700; letter-spacing: -0.4px; color: #1E4FD8">{{ c.big }}</span>
+                <span style="font-size: 13.5px; line-height: 1.45; color: #3B4458">{{ c.sub }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start">
+            <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+              <div style="font-size: 18px; font-weight: 600">Pyet Pikën</div>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px">
+                <sc-for list="{{ askChips }}" as="a" hint-placeholder-count="5">
+                  <button type="button" onClick="{{ a.pick }}" aria-pressed="{{ a.pressed }}" style="{{ a.style }}">{{ a.label }}</button>
+                </sc-for>
+              </div>
+              <sc-if value="{{ hasAsk }}" hint-placeholder-val="{{ false }}">
+                <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px">
+                  <div style="align-self: flex-end; max-width: 80%; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: #E6EAF2; font-size: 14px">{{ askQ }}</div>
+                  <div style="max-width: 90%; padding: 12px 14px; border-radius: 16px 16px 16px 4px; background: #EEF3FF; border: 1px solid #D6E0FB; font-size: 14.5px; line-height: 1.5">{{ askA }}</div>
+                </div>
+              </sc-if>
+            </section>
+            <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+              <div style="font-size: 18px; font-weight: 600; margin-bottom: 4px">Mëso në 2 minuta</div>
+              <sc-for list="{{ learnRows }}" as="l" hint-placeholder-count="4">
+                <div style="border-radius: 12px; border: 1px solid #E3E8F0">
+                  <button type="button" onClick="{{ l.toggle }}" aria-expanded="{{ l.expanded }}" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border: 0; background: transparent; color: #0A1633; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; text-align: left">{{ l.title }}<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="{{ l.rot }}"><path d="M6 9l6 6 6-6" fill="none" stroke="#5B6478" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+                  <sc-if value="{{ l.shown }}" hint-placeholder-val="{{ false }}">
+                    <div style="padding: 0 14px 14px; font-size: 14px; line-height: 1.55; color: #3B4458">{{ l.body }}</div>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </section>
+          </div>
+          <p style="margin: 0; font-size: 12.5px; color: #8A93A6">Pika jep informacion, jo këshillë investimi. Vendimet janë të tuat.</p>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isAcct }}" hint-placeholder-val="{{ false }}">
+        <div data-k="dAcct" style="display: flex; flex-direction: column; gap: 20px">
+          <div style="display: flex; align-items: center; gap: 16px">
+            <div style="width: 60px; height: 60px; border-radius: 50%; background: #0A1633; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700">AK</div>
+            <div style="flex: 1"><h1 style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -0.8px">Ardit Kola</h1><div style="font-size: 14px; color: #5B6478">Llogari individuale · GUR-204118 · e verifikuar</div></div>
+            <button type="button" onClick="{{ logout }}" style="height: 40px; padding: 0 16px; border-radius: 12px; border: 1px solid #D5DCE7; background: #FFFFFF; color: #D93A49; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Dil</button>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start">
+            <div style="display: flex; flex-direction: column; gap: 20px">
+              <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+                <div><div style="font-size: 13px; color: #5B6478">Para të lira në EUR</div><div style="font-size: 30px; font-weight: 700; letter-spacing: -0.8px">{{ cashTxt }}</div></div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
+                  <button type="button" onClick="{{ openDep }}" style="height: 44px; border-radius: 12px; border: 0; background: #1E4FD8; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Depozito</button>
+                  <button type="button" onClick="{{ openWd }}" style="height: 44px; border-radius: 12px; border: 1px solid #D5DCE7; background: #FFFFFF; color: #0A1633; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Tërhiq</button>
+                </div>
+              </section>
+              <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+                <div style="font-size: 16px; font-weight: 600; margin-bottom: 4px">Dokumente</div>
+                <button type="button" onClick="{{ makeReport }}" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 12px; border: 1px solid #E3E8F0; background: #FFFFFF; color: #0A1633; font-family: inherit; font-size: 14px; cursor: pointer; text-align: left"><span>Raporti tatimor 2026</span><span style="{{ reportStyle }}">{{ reportLabel }}</span></button>
+                <button type="button" onClick="{{ statement }}" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 12px; border: 1px solid #E3E8F0; background: #FFFFFF; color: #0A1633; font-family: inherit; font-size: 14px; cursor: pointer; text-align: left"><span>Pasqyra mujore · dhjetor</span><span style="color: #5B6478; font-size: 13px">PDF</span></button>
+              </section>
+            </div>
+            <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+                <div><div style="font-size: 16px; font-weight: 600">Plani mujor ETF</div><div style="font-size: 13px; color: #5B6478">70% IWDA · 30% EIMI · pa komision</div></div>
+                <button type="button" role="switch" aria-checked="{{ planOnStr }}" aria-label="Plani mujor" onClick="{{ planToggle }}" style="{{ planTrack }}"><span style="{{ planKnob }}"></span></button>
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+                <sc-for list="{{ planAmts }}" as="a" hint-placeholder-count="4">
+                  <button type="button" onClick="{{ a.pick }}" aria-pressed="{{ a.pressed }}" style="{{ a.style }}">{{ a.label }}</button>
+                </sc-for>
+              </div>
+              <div style="font-size: 13px; color: #5B6478">{{ planNext }}</div>
+              <div style="border-top: 1px solid #E9EDF3; padding-top: 12px; display: flex; flex-direction: column">
+                <div style="font-size: 16px; font-weight: 600; margin-bottom: 4px">Tarifat</div>
+                <div style="display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #F0F3F7; font-size: 14px"><span style="color: #3B4458">Aksione &amp; ETF</span><b>€1 për porosi</b></div>
+                <div style="display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #F0F3F7; font-size: 14px"><span style="color: #3B4458">Plani mujor ETF</span><b>€0</b></div>
+                <div style="display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #F0F3F7; font-size: 14px"><span style="color: #3B4458">Këmbim valutor (USD, CHF)</span><b>0,25%</b></div>
+                <div style="display: flex; justify-content: space-between; padding: 9px 0; font-size: 14px"><span style="color: #3B4458">Llogaria, depozita, tërheqja</span><b>€0</b></div>
+              </div>
+            </section>
+            <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 20px; display: flex; flex-direction: column">
+              <div style="font-size: 16px; font-weight: 600; margin-bottom: 4px">Siguria</div>
+              <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #F0F3F7; font-size: 14px"><span style="color: #3B4458">Kujdestari</span><b style="text-align: right">Interactive Brokers Ireland</b></div>
+              <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #F0F3F7; font-size: 14px"><span style="color: #3B4458">Letrat me vlerë</span><b style="text-align: right">Të ndara, në emrin tënd</b></div>
+              <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #F0F3F7; font-size: 14px"><span style="color: #3B4458">Licenca AKF</span><b style="text-align: right; color: #B7791F">Aplikim në proces</b></div>
+              <sc-for list="{{ switches }}" as="w" hint-placeholder-count="2">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 0; font-size: 14px"><span style="color: #3B4458">{{ w.label }}</span><button type="button" role="switch" aria-checked="{{ w.on }}" aria-label="{{ w.label }}" onClick="{{ w.flip }}" style="{{ w.track }}"><span style="{{ w.knob }}"></span></button></div>
+              </sc-for>
+            </section>
+          </div>
+        </div>
+      </sc-if>
+
+      </div>
+    </sc-if>
+  </main>
+<sc-if value="{{ isOrder }}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 50"><button type="button" onClick="{{ closeOrder }}" aria-label="Mbyll porosinë" style="position: absolute; inset: 0; border: 0; padding: 0; background: rgba(10,22,51,0.35); cursor: pointer"></button><div role="dialog" aria-label="{{ oTitle }}" style="position: absolute; top: 0; right: 0; bottom: 0; width: 440px; background: #F4F6FA; display: flex; flex-direction: column; box-shadow: -20px 0 60px rgba(10,22,51,0.18)">
+  <div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px 8px">
+    <button type="button" onClick="{{ closeOrder }}" aria-label="Mbyll porosinë" style="width: 40px; height: 40px; border-radius: 12px; border: 1px solid #D5DCE7; background: #FFFFFF; color: #0A1633; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path></svg></button>
+    <span style="{{ oAv }}">{{ oAb }}</span>
+    <div style="flex: 1; min-width: 0"><div style="font-size: 17px; font-weight: 700">{{ oTitle }}</div><div style="{{ oLiveStyle }}">{{ oLive }}</div></div>
+  </div>
+
+  <sc-if value="{{ isEdit }}" hint-placeholder-val="{{ true }}">
+    <div style="flex: 1; overflow-y: auto; padding: 8px 18px 16px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; gap: 4px; background: #E6EAF2; border-radius: 13px; padding: 4px">
+        <sc-for list="{{ sideBtns }}" as="b" hint-placeholder-count="2">
+          <button type="button" onClick="{{ b.pick }}" aria-pressed="{{ b.pressed }}" style="{{ b.style }}">{{ b.label }}</button>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <div style="font-size: 13px; color: #5B6478">Lloji i porosisë</div>
+        <div style="display: flex; gap: 2px; background: #E6EAF2; border-radius: 12px; padding: 3px">
+          <sc-for list="{{ typeBtns }}" as="b" hint-placeholder-count="3">
+            <button type="button" onClick="{{ b.pick }}" aria-pressed="{{ b.pressed }}" style="{{ b.style }}">{{ b.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="padding: 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E3E8F0; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; align-items: center; justify-content: space-between">
+          <span style="font-size: 13px; color: #5B6478">Sasia (copë)</span>
+          <span style="font-size: 13px; color: #5B6478">{{ qtyHint }}</span>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between">
+          <button type="button" onClick="{{ qtyDec }}" aria-label="Më pak" style="width: 48px; height: 48px; border-radius: 14px; border: 1px solid #D5DCE7; background: #EEF2F7; color: #0A1633; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path></svg></button>
+          <span style="font-size: 34px; font-weight: 700; letter-spacing: -1px">{{ qty }}</span>
+          <button type="button" onClick="{{ qtyInc }}" aria-label="Më shumë" style="width: 48px; height: 48px; border-radius: 14px; border: 1px solid #D5DCE7; background: #EEF2F7; color: #0A1633; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path></svg></button>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+          <sc-for list="{{ qtyChips }}" as="c" hint-placeholder-count="4">
+            <button type="button" onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+
+      <sc-if value="{{ showLim }}" hint-placeholder-val="{{ false }}">
+        <div style="padding: 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E3E8F0; display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; align-items: center; justify-content: space-between"><span style="font-size: 13px; color: #5B6478">{{ limLabel }}</span><span style="font-size: 13px; color: #5B6478">{{ limHint }}</span></div>
+          <div style="display: flex; align-items: center; justify-content: space-between">
+            <button type="button" onClick="{{ limDec }}" aria-label="Ul çmimin" style="width: 48px; height: 48px; border-radius: 14px; border: 1px solid #D5DCE7; background: #EEF2F7; color: #0A1633; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path></svg></button>
+            <span style="font-size: 26px; font-weight: 700; letter-spacing: -0.6px">{{ lim }}</span>
+            <button type="button" onClick="{{ limInc }}" aria-label="Rrit çmimin" style="width: 48px; height: 48px; border-radius: 14px; border: 1px solid #D5DCE7; background: #EEF2F7; color: #0A1633; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path></svg></button>
+          </div>
+          <div style="display: flex; gap: 2px; background: #E6EAF2; border-radius: 11px; padding: 3px">
+            <sc-for list="{{ durBtns }}" as="b" hint-placeholder-count="2">
+              <button type="button" onClick="{{ b.pick }}" aria-pressed="{{ b.pressed }}" style="{{ b.style }}">{{ b.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <div style="padding: 4px 14px; border-radius: 16px; border: 1px solid #E3E8F0">
+        <sc-for list="{{ sumRows }}" as="s" hint-placeholder-count="5">
+          <div style="display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid #E9EDF3; font-size: 14px"><span style="color: #5B6478">{{ s.k }}</span><span style="font-weight: 500">{{ s.v }}</span></div>
+        </sc-for>
+        <div style="display: flex; justify-content: space-between; gap: 10px; padding: 11px 0; font-size: 16px; font-weight: 700"><span>{{ totLabel }}</span><span>{{ totVal }}</span></div>
+      </div>
+      <div style="font-size: 13px; color: #5B6478">{{ cashAfter }}</div>
+      <sc-if value="{{ hasErr }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 13px; border-radius: 14px; background: rgba(217,58,73,0.08); border: 1px solid #F3C4C9">
+          <span style="font-size: 14px; color: #B4232F">{{ err }}</span>
+          <sc-if value="{{ showErrDep }}" hint-placeholder-val="{{ false }}">
+            <button type="button" onClick="{{ openDep }}" style="flex-shrink: 0; height: 34px; padding: 0 12px; border-radius: 10px; border: 0; background: #1E4FD8; color: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer">Depozito</button>
+          </sc-if>
+        </div>
+      </sc-if>
+    </div>
+    <div style="padding: 10px 18px 20px; border-top: 1px solid #E9EDF3">
+      <button type="button" onClick="{{ toReview }}" disabled="{{ noReview }}" style="{{ reviewStyle }}">Rishiko porosinë</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isReview }}" hint-placeholder-val="{{ false }}">
+    <div style="flex: 1; overflow-y: auto; padding: 12px 18px 16px; display: flex; flex-direction: column; gap: 16px">
+      <div style="padding: 18px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E3E8F0; display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 13px; color: #5B6478">Po konfirmon</span>
+        <span style="font-size: 26px; font-weight: 700; letter-spacing: -0.6px">{{ rvHead }}</span>
+        <span style="font-size: 14px; color: #3B4458">{{ rvSub }}</span>
+      </div>
+      <div style="padding: 4px 14px; border-radius: 16px; border: 1px solid #E3E8F0">
+        <sc-for list="{{ sumRows }}" as="s" hint-placeholder-count="5">
+          <div style="display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid #E9EDF3; font-size: 14px"><span style="color: #5B6478">{{ s.k }}</span><span style="font-weight: 500">{{ s.v }}</span></div>
+        </sc-for>
+        <div style="display: flex; justify-content: space-between; gap: 10px; padding: 11px 0; font-size: 16px; font-weight: 700"><span>{{ totLabel }}</span><span>{{ totVal }}</span></div>
+      </div>
+      <p style="margin: 0; font-size: 12.5px; line-height: 1.5; color: #5B6478">Porosia dërgohet te Interactive Brokers. Me çmim tregu, çmimi përfundimtar mund të ndryshojë pak. Vlera e investimeve mund të bjerë.</p>
+    </div>
+    <div style="display: flex; gap: 10px; padding: 10px 18px 20px; border-top: 1px solid #E9EDF3">
+      <button type="button" onClick="{{ backEdit }}" style="width: 110px; height: 54px; border-radius: 14px; border: 1px solid #D5DCE7; background: transparent; color: #0A1633; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Ndrysho</button>
+      <button type="button" onClick="{{ place }}" style="{{ confirmStyle }}">{{ confirmLabel }}</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+    <div style="flex: 1; padding: 40px 24px 20px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px">
+      <div style="{{ doneIcon }}"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ doneD }}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+      <div style="font-size: 26px; font-weight: 700; letter-spacing: -0.6px">{{ doneTitle }}</div>
+      <div style="font-size: 15px; line-height: 1.5; color: #3B4458; max-width: 300px">{{ doneSub }}</div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px; padding: 10px 18px 22px">
+      <button type="button" onClick="{{ doneToPort }}" style="height: 54px; border-radius: 14px; border: 0; background: #1E4FD8; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">{{ doneCta }}</button>
+      <button type="button" onClick="{{ closeOrder }}" style="height: 48px; border-radius: 14px; border: 1px solid #D5DCE7; background: transparent; color: #0A1633; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Mbyll</button>
+    </div>
+  </sc-if>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ sheetOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center">
+  <button type="button" onClick="{{ closeSheet }}" aria-label="Mbyll" style="position: absolute; inset: 0; border: 0; padding: 0; background: rgba(10,22,51,0.45); cursor: pointer"></button>
+  <div role="dialog" aria-label="{{ sheetTitle }}" style="position: relative; width: 460px; background: #FFFFFF; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 30px 80px rgba(10,22,51,0.25)">
+    <div style="display: flex; align-items: center; justify-content: space-between"><div style="font-size: 20px; font-weight: 700">{{ sheetTitle }}</div><button type="button" onClick="{{ closeSheet }}" aria-label="Mbyll dritaren" style="width: 36px; height: 36px; border-radius: 10px; border: 1px solid #D5DCE7; background: #FFFFFF; color: #0A1633; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path></svg></button></div>
+
+    <sc-if value="{{ isDep }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+          <sc-for list="{{ depAmts }}" as="a" hint-placeholder-count="4">
+            <button type="button" onClick="{{ a.pick }}" aria-pressed="{{ a.pressed }}" style="{{ a.style }}">{{ a.label }}</button>
+          </sc-for>
+        </div>
+        <div style="border-radius: 14px; background: #F4F6FA; border: 1px solid #E3E8F0; padding: 4px 14px">
+          <div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #E9EDF3; font-size: 14px"><span style="color: #5B6478">Përfituesi</span><span style="font-weight: 600">Gurro Clients · IBKR</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #E9EDF3; font-size: 14px"><span style="color: #5B6478">IBAN</span><span style="font-weight: 600">IE•• IBKR •••• 2041</span></div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; font-size: 14px"><span style="color: #5B6478">Referenca</span><button type="button" onClick="{{ copyRef }}" style="display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 9px; border: 1px solid #D5DCE7; background: transparent; color: #0A1633; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">GUR-204118<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button></div>
+        </div>
+        <div style="font-size: 13px; line-height: 1.45; color: #5B6478">SEPA Instant arrin zakonisht brenda 10 sekondave. Nga një bankë shqiptare: 1–2 ditë pune.</div>
+        <button type="button" onClick="{{ confirmDep }}" style="height: 54px; border-radius: 14px; border: 0; background: #1E4FD8; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">Kam dërguar {{ depLabel }}</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isWd }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <div style="font-size: 14px; color: #5B6478">Para të lira: <b style="color: #0A1633">{{ cashTxt }}</b></div>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+          <sc-for list="{{ wdAmts }}" as="a" hint-placeholder-count="4">
+            <button type="button" onClick="{{ a.pick }}" aria-pressed="{{ a.pressed }}" disabled="{{ a.disabled }}" style="{{ a.style }}">{{ a.label }}</button>
+          </sc-for>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 12px 14px; border-radius: 14px; background: #F4F6FA; border: 1px solid #E3E8F0; font-size: 14px"><span style="color: #5B6478">Drejt</span><span style="font-weight: 600">Banka jote · IBAN •••• 4417</span></div>
+        <button type="button" onClick="{{ confirmWd }}" disabled="{{ wdDisabled }}" style="{{ wdStyle }}">Tërhiq {{ wdLabel }}</button>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</sc-if>
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+  <div role="status" style="position: fixed; right: 28px; bottom: 28px; width: 380px; z-index: 50; padding: 12px 14px; border-radius: 14px; background: #0A1633; color: #F4F6FA; font-size: 14px; font-weight: 500; line-height: 1.4; box-shadow: 0 10px 30px rgba(10,22,51,0.28)">{{ toast }}</div>
+</sc-if>
+</div>
+
+</template>
 <script>
 /* Mini runtime: renders the template with {{ holes }}, sc-if and sc-for, and patches the page in place. */
 class DCLogic {
@@ -726,10 +1312,18 @@ class DCLogic {
     });
     for (let i = fresh.length; i < cur.length; i++) parent.removeChild(cur[i]);
   }
-  window.mountDC = function (Comp, root, tpl, props) {
-    const c = new Comp(props); let queued = false;
-    const draw = () => { queued = false; const vals = c.renderVals(), out = []; const scope = { __v: vals }; tpl.content.childNodes.forEach((n) => build(n, scope, out)); patch(root, out.filter((n) => n.nodeType === 1)); };
+  window.mountDC = function (Comp, root, tpls, props) {
+    const c = new Comp(props), mq = window.matchMedia('(min-width: 1024px)'); let queued = false, mode = null;
+    const draw = () => {
+      queued = false;
+      const m = mq.matches ? 'd' : 'm';
+      if (m !== mode) { mode = m; root.innerHTML = ''; document.body.classList.remove('mode-m', 'mode-d'); document.body.classList.add('mode-' + m); }
+      const vals = c.renderVals(), out = [], scope = { __v: vals };
+      tpls[m].content.childNodes.forEach((n) => build(n, scope, out));
+      patch(root, out.filter((n) => n.nodeType === 1));
+    };
     c.__render = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
+    if (mq.addEventListener) mq.addEventListener('change', c.__render); else mq.addListener(c.__render);
     draw();
     return c;
   };
@@ -888,6 +1482,9 @@ class Component extends DCLogic {
     const pg = this.path(pser, 354, 130, 10), ph = S.phov === null ? null : Math.min(S.phov, pn - 1), pi = ph === null ? pn - 1 : ph;
     const pd = pser[pi] - pser[0];
 
+    const pgD = this.path(pser, 800, 260, 16), pD = pgD.pts[pi];
+    const dot = (x, y, W, Hh, c) => 'position: absolute; left: ' + (x / W * 100).toFixed(2) + '%; top: ' + (y / Hh * 100).toFixed(2) + '%; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; box-sizing: border-box; border-radius: 50%; background: ' + c + '; border: 2px solid #FFFFFF; box-shadow: 0 0 0 1px ' + c + '; pointer-events: none';
+    const guide = (x, W, on) => 'position: absolute; top: 0; bottom: 0; left: ' + (x / W * 100).toFixed(2) + '%; width: 0; border-left: 1px dashed #5B6478; opacity: ' + (on ? 0.6 : 0) + '; pointer-events: none';
     const CL = [['etfq', 'ETF aksionesh', '#1E4FD8'], ['stock', 'Aksione', '#0A1633'], ['bond', 'Obligacione', '#8FA9EE'], ['gold', 'Ar', '#C9A24D'], ['cash', 'Para', '#CBD3E0']];
     const clsOf = (a) => (a.k === 'stock' ? 'stock' : a.cls === 'bond' ? 'bond' : a.cls === 'gold' ? 'gold' : 'etfq');
     const by = { cash: S.cash }; rows.forEach((r) => { const c = clsOf(r.a); by[c] = (by[c] || 0) + r.val; });
@@ -895,7 +1492,7 @@ class Component extends DCLogic {
 
     const mval = (r) => (S.sort === 'pl' ? (r.val / r.cost - 1) * 100 : (r.p / r.a.pc - 1) * 100);
     const sorted = rows.slice().sort((x, y) => (S.sort === 'val' ? y.val - x.val : mval(y) - mval(x)));
-    const posRows = sorted.map((r) => { const m = mval(r); return { t: r.t, ab: r.a.ab, av: av(r.t, 40), name: r.a.n, sub: qf(r.q) + ' copë · ' + this.money(r.p, r.a.c), val: H(this.money(r.val)), metric: this.pct(m), mStyle: pill(m), open: () => this.openAsset(r.t) }; });
+    const posRows = sorted.map((r) => { const m = mval(r); const dc = (r.p / r.a.pc - 1) * 100, plv = r.val - r.cost; return { t: r.t, ab: r.a.ab, av: av(r.t, 40), name: r.a.n, sub: qf(r.q) + ' copë · ' + this.money(r.p, r.a.c), val: H(this.money(r.val)), metric: this.pct(m), mStyle: pill(m), open: () => this.openAsset(r.t), q: qf(r.q), price: this.money(r.p, r.a.c), pStyle: 'font-weight: 500; ' + flash(r.t), day: this.pct(dc), dayStyle: 'font-weight: 600; color: ' + col(dc), pl: S.hide ? '••••' : this.sgn(plv) + ' (' + this.pct(plv / r.cost * 100) + ')', plStyle: 'font-weight: 600; color: ' + col(plv), buy: () => this.openOrder(r.t, 'buy'), sell: () => this.openOrder(r.t, 'sell') }; });
 
     const usPct = inv ? Math.round(rows.reduce((s, r) => s + r.val * (r.a.us || 0), 0) / inv * 100) : 0;
     const top = rows.slice().sort((x, y) => y.val - x.val)[0];
@@ -928,7 +1525,7 @@ class Component extends DCLogic {
     const C = S.cat ? CATS[S.cat] || THEMES[S.cat] : null;
     const catList = C ? (C.filters && S.cf !== 'all' ? C.list.filter((t) => C.f(t) === S.cf) : C.list) : [];
     const list = q ? all.filter((t) => t.toLowerCase().indexOf(q) >= 0 || I[t].n.toLowerCase().indexOf(q) >= 0 || I[t].full.toLowerCase().indexOf(q) >= 0) : C ? catList : S.watch.slice();
-    const mRows = list.map((t) => { const a = I[t], p = S.px[t], ch = (p / a.pc - 1) * 100; return { t, ab: a.ab, av: av(t, 40), name: a.n, price: this.money(p, a.c), pStyle: 'font-size: 15px; font-weight: 600; ' + flash(t), ch: this.pct(ch), chStyle: pill(ch), spark: this.path(this.iser(t, '1D'), 64, 28, 3).line, sparkCol: col(ch), open: () => this.openAsset(t) }; });
+    const mRows = list.map((t) => { const a = I[t], p = S.px[t], ch = (p / a.pc - 1) * 100; return { t, ab: a.ab, av: av(t, 40), name: a.n, price: this.money(p, a.c), pStyle: 'font-size: 15px; font-weight: 600; ' + flash(t), ch: this.pct(ch), chStyle: pill(ch), spark: this.path(this.iser(t, '1D'), 64, 28, 3).line, sparkCol: col(ch), open: () => this.openAsset(t), exch: a.x, lab: (a.k === 'stock' ? 'Aksion' : a.lab) + ' · ' + a.c, buy: () => this.openOrder(t, 'buy') }; });
 
     const IC = { buy: 'M12 5v14M5 12h14', sell: 'M5 12h14', dep: 'M12 4v14M6 12l6 6 6-6', wd: 'M12 20V6M6 12l6-6 6 6', div: 'M12 6.5v11M9.5 9.2h3.8a1.8 1.8 0 0 1 0 3.6h-2.6a1.8 1.8 0 0 0 0 3.6h3.8', plan: 'M17 3l3 3-3 3M4 11V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3M20 13v2a3 3 0 0 1-3 3H4' };
 
@@ -936,6 +1533,7 @@ class Component extends DCLogic {
     const ag = this.path(aser, 354, 170, 12, S.ar === '1D' ? A.pc : null);
     const ah = S.ahov === null ? null : Math.min(S.ahov, an - 1), ai = ah === null ? an - 1 : ah, ad = aser[ai] - aser[0];
     const aHeld = S.hold[sel], af = this.fx(A.c), aColor = col(ap - aser[0]);
+    const agD = this.path(aser, 800, 320, 16, S.ar === '1D' ? A.pc : null), aD = agD.pts[ai];
     const AL = { '1D': 'sot', '1J': '1 javë', '1M': '1 muaj', '1V': '1 vit', '5V': '5 vjet' };
     const aStats = (A.k === 'stock' ? [['Kapitalizimi', A.cap], ['P/E', A.pe], ['Dividendi', A.dy], ['Sektori', A.sec]] : [['Kosto vjetore (TER)', A.ter], ['Madhësia e fondit', A.aum], ['Përmbajtja', A.cnt], ['Dividendët', A.dist], ['Replikimi', A.rep], ['Domicili', A.dom]]).map((s) => ({ k: s[0], v: s[1] }));
     const markL = Math.min(100, Math.max(0, (ap - A.lo) / (A.hi - A.lo) * 100));
@@ -981,6 +1579,12 @@ class Component extends DCLogic {
     const depList = [100, 250, 500, 1000], wdList = [100, 250, 500];
 
     return {
+      notAsset: !S.sel, totTxt: H(this.money(total)), dayTxt: S.hide ? '' : this.pct(day / Math.max(1, total - day) * 100) + ' sot', dayStyleH: 'font-size: 13px; font-weight: 600; margin-left: 6px; color: ' + col(day),
+      setQD: (e) => this.setState({ q: e.target.value, tab: 'mkt', sel: null }),
+      pAreaD: pgD.area, pLineD: pgD.line, pDotD: dot(pD[0], pD[1], 800, 260, '#1E4FD8'), pGuideD: guide(pD[0], 800, ph !== null),
+      aAreaD: agD.area, aLineD: agD.line, aDotD: dot(aD[0], aD[1], 800, 320, aColor), aGuideD: guide(aD[0], 800, ah !== null),
+      aPrevD: 'position: absolute; left: 0; right: 0; top: ' + (agD.y(A.pc) / 320 * 100).toFixed(2) + '%; border-top: 1px dashed #8A93A6; opacity: ' + (S.ar === '1D' ? 0.8 : 0) + '; pointer-events: none',
+      navD: NAV.map((n) => ({ label: n[1], current: S.tab === n[0] && !S.sel ? 'page' : 'false', style: 'height: 100%; padding: 0 14px; border: 0; border-bottom: 2px solid ' + (S.tab === n[0] ? '#1E4FD8' : 'transparent') + '; background: transparent; cursor: pointer; font-family: inherit; font-size: 15px; font-weight: 600; color: ' + (S.tab === n[0] ? '#0A1633' : '#5B6478'), pick: () => this.setState({ tab: n[0], sel: null, cat: n[0] === 'mkt' && this.state.tab === 'mkt' ? null : this.state.cat }) })),
       isPort: S.tab === 'port', isMkt: S.tab === 'mkt', isOrders: S.tab === 'orders', isPika: S.tab === 'pika', isAcct: S.tab === 'acct',
       toggleHide: () => this.setState({ hide: !this.state.hide }), hideLabel: S.hide ? 'Shfaq shumat' : 'Fshih shumat', hidePressed: S.hide ? 'true' : 'false', slashOp: S.hide ? 1 : 0,
       bell: () => this.toast('Asnjë njoftim i ri.'), goAcct: () => this.setState({ tab: 'acct' }), goMkt: () => this.setState({ tab: 'mkt' }), goPika: () => this.setState({ tab: 'pika' }),
@@ -1033,7 +1637,7 @@ class Component extends DCLogic {
       nav: NAV.map((n) => ({ label: n[1], d: n[2], current: S.tab === n[0] ? 'page' : 'false', style: 'flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px 0; border: 0; background: transparent; cursor: pointer; font-family: inherit; font-size: 11px; font-weight: 600; color: ' + (S.tab === n[0] ? GD : '#7A8498'), pick: () => this.setState({ tab: n[0], sel: null, ord: null, cat: n[0] === 'mkt' && this.state.tab === 'mkt' ? null : this.state.cat }) })),
 
       isAsset: !!S.sel, closeAsset: () => this.setState({ sel: null }),
-      aT: sel, aSub: A.x + ' · ' + A.c, aFull: A.full, aType: (A.k === 'stock' ? 'Aksion' : A.lab) + ' · ' + A.c + (A.k === 'stock' ? ' · ' + A.sec : ' · TER ' + A.ter), aAv: av(sel, 44), aAb: A.ab,
+      aT: sel, aSub: A.x + ' · ' + A.c, aExch: A.x, aFull: A.full, aType: (A.k === 'stock' ? 'Aksion' : A.lab) + ' · ' + A.c + (A.k === 'stock' ? ' · ' + A.sec : ' · TER ' + A.ter), aAv: av(sel, 44), aAb: A.ab,
       aBell: () => this.toast('Alarm i vendosur: ' + sel + ' ±5% brenda ditës.'),
       aStar: () => { const w = this.state.watch, on = w.indexOf(sel) >= 0; this.setState({ watch: on ? w.filter((x) => x !== sel) : w.concat([sel]) }); this.toast(on ? sel + ' u hoq nga të ndjekurat.' : sel + ' u shtua te të ndjekurat.'); },
       aWatched: S.watch.indexOf(sel) >= 0 ? 'true' : 'false', aStarFill: S.watch.indexOf(sel) >= 0 ? '#1E4FD8' : 'none', aStarLabel: S.watch.indexOf(sel) >= 0 ? 'Hiq nga të ndjekurat' : 'Shto te të ndjekurat',
@@ -1112,8 +1716,8 @@ class Component extends DCLogic {
 (function () {
   const q = new URLSearchParams(location.search).get('start');
   const ok = ['port', 'mkt', 'cat', 'asset', 'order', 'orders', 'pika', 'acct'];
-  const app = window.mountDC(Component, document.getElementById('app'), document.getElementById('tpl'), { start: ok.indexOf(q) >= 0 ? q : 'port' });
-  setTimeout(() => app.toast('Prototip demonstrues: çmimet dhe llogaria janë fiktive.'), 600);
+  const app = window.mountDC(Component, document.getElementById('app'), { m: document.getElementById('tpl-m'), d: document.getElementById('tpl-d') }, { start: ok.indexOf(q) >= 0 ? q : 'port' });
+  setTimeout(() => { if (!document.body.classList.contains('mode-d')) app.toast('Prototip demonstrues: çmimet dhe llogaria janë fiktive.'); }, 600);
 })();
 </script>
 </body>
