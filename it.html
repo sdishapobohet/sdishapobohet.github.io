@@ -60,7 +60,8 @@ body.theme-dark .wl-snd, body.theme-dark .wl-x { background: #131A25; color: #EE
   .wl-x { top: 10px; right: 10px; background: rgba(255,255,255,0.92); }
   .wl-b { padding: 22px 20px 24px; }
 }
-@media (max-width: 1379px) { body.mode-d [data-hide="sm"] { display: none !important; } }
+@media (max-width: 1499px) { body.mode-d [data-hide="sm"] { display: none !important; } }
+body.mode-m #app [data-k] > * { flex-shrink: 0; }
 @media (max-width: 1199px) { body.mode-d [data-hide="md"] { display: none !important; } }
 </style>
 <script>
@@ -218,6 +219,10 @@ window.GURRO_LANGS = {"sq": "./", "en": "en.html", "it": "it.html", "fr": "fr.ht
           </div>
         </sc-for>
       </div>
+      <button type="button" onClick="{{ goSim }}" style="display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 18px; border: 0; background: #0A1633; color: #FFFFFF; cursor: pointer; text-align: left; font-family: inherit">
+        <span style="flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; background: #1E4FD8; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h16M6 16l4-5 3 3 5-7M15 7h3v3" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 16px; font-weight: 600">Simulatore d'investimento</span><span style="font-size: 13px; color: #AEB8CC; line-height: 1.35">Scopri quanto potrebbero crescere i tuoi soldi in 5 portafogli con rischio diverso.</span></span>
+      </button>
       <section style="display: flex; flex-direction: column; gap: 10px">
         <div style="font-size: 17px; font-weight: 600">Prodotti</div>
         <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
@@ -462,6 +467,84 @@ window.GURRO_LANGS = {"sq": "./", "en": "en.html", "it": "it.html", "fr": "fr.ht
     </div>
   </section>
   <button type="button" onClick="{{ logout }}" style="height: 46px; border-radius: 14px; border: 1px solid #D5DCE7; background: transparent; color: #D93A49; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Esci</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isSim }}" hint-placeholder-val="{{ false }}">
+<div data-k="isSim" style="flex: 1; overflow-y: auto; padding: 10px 18px 24px; display: flex; flex-direction: column; gap: 16px">
+  <button type="button" onClick="{{ goMkt }}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 10px 0 4px; border-radius: 9px; border: 0; background: transparent; color: #1E4FD8; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Investi</button>
+  <div>
+    <h1 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.6px">Simulatore</h1>
+    <div style="font-size: 14px; color: #5B6478; margin-top: 2px">Quanto potrebbe crescere il tuo investimento?</div>
+  </div>
+  <section style="padding: 16px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E3E8F0; display: flex; flex-direction: column; gap: 16px">
+    <sc-for list="{{ simSliders }}" as="s" hint-placeholder-count="3">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 13px; color: #5B6478">{{ s.label }}</span><b style="font-size: 17px">{{ s.value }}</b></div>
+        <input type="range" min="{{ s.min }}" max="{{ s.max }}" step="{{ s.step }}" value="{{ s.val }}" onInput="{{ s.set }}" aria-label="{{ s.label }}" style="width: 100%; margin: 0; accent-color: #1E4FD8">
+      </div>
+    </sc-for>
+    <div style="display: flex; gap: 6px">
+      <sc-for list="{{ simYears }}" as="c" hint-placeholder-count="6">
+        <button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.pressed }}" style="{{ c.style }}">{{ c.label }}</button>
+      </sc-for>
+    </div>
+  </section>
+  <section style="display: flex; flex-direction: column; gap: 8px">
+    <div style="font-size: 17px; font-weight: 600">Scegli il portafoglio</div>
+    <sc-for list="{{ simPfs }}" as="p" hint-placeholder-count="5">
+      <button type="button" onClick="{{ p.pick }}" aria-pressed="{{ p.pressed }}" style="{{ p.style }}">
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+          <span style="font-size: 15px; font-weight: 600">{{ p.n }}</span>
+          <span style="font-size: 12.5px; color: #5B6478">{{ p.mix }}</span>
+        </span>
+        <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px">
+          <span style="display: flex; gap: 3px"><sc-for list="{{ p.dots }}" as="d" hint-placeholder-count="5"><span style="{{ d.st }}"></span></sc-for></span>
+          <span style="font-size: 12.5px; font-weight: 600; color: #3B4458">{{ p.ret }}</span>
+        </span>
+      </button>
+    </sc-for>
+  </section>
+  <section style="padding: 16px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E3E8F0; display: flex; flex-direction: column; gap: 12px">
+    <div>
+      <div style="font-size: 13px; color: #5B6478">Valore atteso · {{ simHovTxt }}</div>
+      <div style="font-size: 34px; font-weight: 700; letter-spacing: -1.1px">{{ simHovVal }}</div>
+      <div style="font-size: 13px; color: #5B6478">{{ simHovRange }}</div>
+    </div>
+    <svg width="354" height="170" viewBox="0 0 354 170" role="img" aria-label="Grafico della simulazione" onPointerMove="{{ simScrub }}" onPointerDown="{{ simScrub }}" onPointerLeave="{{ simUnscrub }}" style="display: block; touch-action: none; cursor: crosshair">
+      <path d="{{ simBand }}" fill="#1E4FD8" fill-opacity="0.12"></path>
+      <path d="{{ simDepLine }}" fill="none" stroke="#8A93A6" stroke-width="1.5" stroke-dasharray="4 4"></path>
+      <path d="{{ simLine }}" fill="none" stroke="#1E4FD8" stroke-width="2.2" stroke-linejoin="round"></path>
+      <line x1="{{ simDotX }}" x2="{{ simDotX }}" y1="0" y2="170" stroke="#0A1633" stroke-opacity="{{ simGuideOp }}" stroke-dasharray="3 4"></line>
+      <circle cx="{{ simDotX }}" cy="{{ simDotY }}" r="4.5" fill="#1E4FD8" stroke="#FFFFFF" stroke-width="2"></circle>
+    </svg>
+    <div style="display: flex; gap: 14px; font-size: 12px; color: #5B6478; flex-wrap: wrap">
+      <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 14px; height: 3px; border-radius: 2px; background: #1E4FD8"></span>Mediana</span>
+      <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 14px; height: 10px; border-radius: 3px; background: rgba(30,79,216,0.15)"></span>8 scenari su 10</span>
+      <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 14px; height: 0; border-top: 2px dashed #8A93A6"></span>Versato</span>
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #E3E8F0; border: 1px solid #E3E8F0; border-radius: 12px; overflow: hidden">
+      <div style="background: #FFFFFF; padding: 10px 12px"><div style="font-size: 12px; color: #5B6478">Versato</div><div style="font-size: 16px; font-weight: 700">{{ simDep }}</div></div>
+      <div style="background: #FFFFFF; padding: 10px 12px"><div style="font-size: 12px; color: #5B6478">Guadagno atteso</div><div style="{{ simGainStyle }}">{{ simGain }}</div></div>
+      <div style="background: #FFFFFF; padding: 10px 12px"><div style="font-size: 12px; color: #5B6478">Scenario negativo (1 su 10)</div><div style="font-size: 16px; font-weight: 700">{{ simLow }}</div></div>
+      <div style="background: #FFFFFF; padding: 10px 12px"><div style="font-size: 12px; color: #5B6478">Scenario positivo (1 su 10)</div><div style="font-size: 16px; font-weight: 700">{{ simHigh }}</div></div>
+      <div style="background: #FFFFFF; padding: 10px 12px"><div style="font-size: 12px; color: #5B6478">Probabilità di chiudere in perdita</div><div style="font-size: 16px; font-weight: 700">{{ simLoss }}</div></div>
+      <div style="background: #FFFFFF; padding: 10px 12px"><div style="font-size: 12px; color: #5B6478">Un anno negativo (1 su 20)</div><div style="font-size: 16px; font-weight: 700; color: #D93A49">{{ simBad }}</div></div>
+    </div>
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px"><span style="color: #3B4458">In termini reali (dopo il 2% di inflazione)</span><button type="button" role="switch" aria-checked="{{ simRealOn }}" aria-label="In termini reali (dopo il 2% di inflazione)" onClick="{{ simRealToggle }}" style="{{ simRealTrack }}"><span style="{{ simRealKnob }}"></span></button></div>
+  </section>
+  <section style="padding: 14px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E3E8F0; display: flex; flex-direction: column; gap: 4px">
+    <div style="font-size: 16px; font-weight: 600; margin-bottom: 4px">Confronta i portafogli</div>
+    <div style="display: grid; grid-template-columns: minmax(0, 1.3fr) 1fr 1fr 0.7fr; gap: 8px; padding: 0 12px 6px; font-size: 11px; font-weight: 600; color: #5B6478; text-transform: uppercase; letter-spacing: 0.4px"><span>Portafoglio</span><span>Mediana</span><span>Negativo</span><span>Perdita</span></div>
+    <sc-for list="{{ simCmp }}" as="c" hint-placeholder-count="5">
+      <button type="button" onClick="{{ c.pick }}" style="{{ c.style }}"><span>{{ c.n }}</span><span>{{ c.mid }}</span><span>{{ c.low }}</span><span>{{ c.loss }}</span></button>
+    </sc-for>
+    <div style="display: grid; grid-template-columns: minmax(0, 1.3fr) 1fr 1fr 0.7fr; gap: 8px; padding: 10px 12px; font-size: 13.5px; color: #5B6478; border-top: 1px solid #E9EDF3"><span>Banca 0,5%</span><span>{{ simBankMid }}</span><span>{{ simBankLow }}</span><span>{{ simBankLoss }}</span></div>
+  </section>
+  <sc-if value="{{ hasSimPlan }}" hint-placeholder-val="{{ true }}">
+    <button type="button" onClick="{{ simPlan }}" style="height: 52px; border-radius: 14px; border: 0; background: #1E4FD8; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">Avvia un piano mensile da {{ simPlanLabel }}</button>
+  </sc-if>
+  <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #8A93A6">Ipotesi di lungo periodo, non promesse: azioni 7% l'anno (volatilità 16%), obbligazioni 2,8% (5%), oro 4% (15%), meno i costi degli ETF. L'intervallo mostra 8 risultati possibili su 10. Il valore degli investimenti può scendere.</p>
 </div>
 </sc-if>
 
@@ -952,6 +1035,11 @@ window.GURRO_LANGS = {"sq": "./", "en": "en.html", "it": "it.html", "fr": "fr.ht
 
           <sc-if value="{{ showHome }}" hint-placeholder-val="{{ true }}">
             <div style="display: flex; flex-direction: column; gap: 24px">
+              <button type="button" onClick="{{ goSim }}" style="display: flex; align-items: center; gap: 18px; padding: 20px 22px; border-radius: 18px; border: 0; background: #0A1633; color: #FFFFFF; cursor: pointer; text-align: left; font-family: inherit">
+                <span style="flex-shrink: 0; width: 52px; height: 52px; border-radius: 14px; background: #1E4FD8; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h16M6 16l4-5 3 3 5-7M15 7h3v3" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+                <span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 19px; font-weight: 600">Simulatore d'investimento</span><span style="font-size: 14px; color: #AEB8CC">Scopri quanto potrebbero crescere i tuoi soldi in 5 portafogli con rischio diverso.</span></span>
+                <span style="flex-shrink: 0; height: 42px; padding: 0 18px; border-radius: 12px; background: #FFFFFF; color: #0A1633; font-size: 15px; font-weight: 700; display: inline-flex; align-items: center">Simula</span>
+              </button>
               <section style="display: flex; flex-direction: column; gap: 12px">
                 <div style="font-size: 20px; font-weight: 600">Prodotti</div>
                 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
@@ -1024,6 +1112,95 @@ window.GURRO_LANGS = {"sq": "./", "en": "en.html", "it": "it.html", "fr": "fr.ht
               <div style="padding: 32px 24px; text-align: center; color: #5B6478; font-size: 14px">{{ mEmptyText }}</div>
             </sc-if>
           </section>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isSim }}" hint-placeholder-val="{{ false }}">
+        <div data-k="dSim" style="display: flex; flex-direction: column; gap: 20px">
+          <div>
+            <h1 style="margin: 0; font-size: 32px; font-weight: 700; letter-spacing: -0.9px">Simulatore</h1>
+            <div style="font-size: 15px; color: #5B6478; margin-top: 4px">Quanto potrebbe crescere il tuo investimento?</div>
+          </div>
+          <div style="display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 20px; align-items: start">
+            <div style="display: flex; flex-direction: column; gap: 20px">
+              <section style="padding: 20px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E3E8F0; display: flex; flex-direction: column; gap: 18px">
+                <sc-for list="{{ simSliders }}" as="s" hint-placeholder-count="3">
+                  <div style="display: flex; flex-direction: column; gap: 8px">
+                    <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 14px; color: #5B6478">{{ s.label }}</span><b style="font-size: 18px">{{ s.value }}</b></div>
+                    <input type="range" min="{{ s.min }}" max="{{ s.max }}" step="{{ s.step }}" value="{{ s.val }}" onInput="{{ s.set }}" aria-label="{{ s.label }}" style="width: 100%; margin: 0; accent-color: #1E4FD8">
+                  </div>
+                </sc-for>
+                <div style="display: flex; gap: 6px">
+                  <sc-for list="{{ simYears }}" as="c" hint-placeholder-count="6">
+                    <button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.pressed }}" style="{{ c.style }}">{{ c.label }}</button>
+                  </sc-for>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px"><span style="color: #3B4458">In termini reali (dopo il 2% di inflazione)</span><button type="button" role="switch" aria-checked="{{ simRealOn }}" aria-label="In termini reali (dopo il 2% di inflazione)" onClick="{{ simRealToggle }}" style="{{ simRealTrack }}"><span style="{{ simRealKnob }}"></span></button></div>
+              </section>
+              <section style="display: flex; flex-direction: column; gap: 8px">
+                <div style="font-size: 17px; font-weight: 600">Scegli il portafoglio</div>
+                <sc-for list="{{ simPfs }}" as="p" hint-placeholder-count="5">
+                  <button type="button" onClick="{{ p.pick }}" aria-pressed="{{ p.pressed }}" style="{{ p.style }}">
+                    <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+                      <span style="font-size: 15px; font-weight: 600">{{ p.n }}</span>
+                      <span style="font-size: 12.5px; color: #5B6478">{{ p.mix }}</span>
+                      <span style="font-size: 12.5px; color: #8A93A6">{{ p.d }}</span>
+                    </span>
+                    <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px">
+                      <span style="display: flex; gap: 3px"><sc-for list="{{ p.dots }}" as="d" hint-placeholder-count="5"><span style="{{ d.st }}"></span></sc-for></span>
+                      <span style="font-size: 12.5px; font-weight: 600; color: #3B4458">{{ p.ret }}</span>
+                    </span>
+                  </button>
+                </sc-for>
+              </section>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 20px">
+              <section style="padding: 24px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E3E8F0; display: flex; flex-direction: column; gap: 16px">
+                <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px">
+                  <div>
+                    <div style="font-size: 13px; color: #5B6478">Valore atteso · {{ simHovTxt }} · {{ simPfName }}</div>
+                    <div style="font-size: 42px; font-weight: 700; letter-spacing: -1.4px; line-height: 1.15">{{ simHovVal }}</div>
+                    <div style="font-size: 14px; color: #5B6478">8 scenari su 10: {{ simHovRange }}</div>
+                  </div>
+                  <div style="display: flex; gap: 14px; font-size: 12px; color: #5B6478">
+                    <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 14px; height: 3px; border-radius: 2px; background: #1E4FD8"></span>Mediana</span>
+                    <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 14px; height: 10px; border-radius: 3px; background: rgba(30,79,216,0.15)"></span>8 scenari su 10</span>
+                    <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 14px; height: 0; border-top: 2px dashed #8A93A6"></span>Versato</span>
+                  </div>
+                </div>
+                <div role="img" aria-label="Grafico della simulazione" onPointerMove="{{ simScrub }}" onPointerDown="{{ simScrub }}" onPointerLeave="{{ simUnscrub }}" style="position: relative; height: 300px; cursor: crosshair; touch-action: none">
+                  <svg width="100%" height="300" viewBox="0 0 800 300" preserveAspectRatio="none" aria-hidden="true" style="display: block">
+                    <path d="{{ simBandD }}" fill="#1E4FD8" fill-opacity="0.12"></path>
+                    <path d="{{ simDepLineD }}" fill="none" stroke="#8A93A6" stroke-width="1.5" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"></path>
+                    <path d="{{ simLineD }}" fill="none" stroke="#1E4FD8" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linejoin="round"></path>
+                  </svg>
+                  <span style="{{ simGuideD }}"></span><span style="{{ simDotD }}"></span>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px; background: #E3E8F0; border: 1px solid #E3E8F0; border-radius: 12px; overflow: hidden">
+                  <div style="background: #FFFFFF; padding: 12px"><div style="font-size: 12px; color: #5B6478">Versato</div><div style="font-size: 16px; font-weight: 700">{{ simDep }}</div></div>
+                  <div style="background: #FFFFFF; padding: 12px"><div style="font-size: 12px; color: #5B6478">Guadagno atteso</div><div style="{{ simGainStyle }}">{{ simGain }}</div></div>
+                  <div style="background: #FFFFFF; padding: 12px"><div style="font-size: 12px; color: #5B6478">Scenario negativo (1 su 10)</div><div style="font-size: 16px; font-weight: 700">{{ simLow }}</div></div>
+                  <div style="background: #FFFFFF; padding: 12px"><div style="font-size: 12px; color: #5B6478">Scenario positivo (1 su 10)</div><div style="font-size: 16px; font-weight: 700">{{ simHigh }}</div></div>
+                  <div style="background: #FFFFFF; padding: 12px"><div style="font-size: 12px; color: #5B6478">Probabilità di chiudere in perdita</div><div style="font-size: 16px; font-weight: 700">{{ simLoss }}</div></div>
+                  <div style="background: #FFFFFF; padding: 12px"><div style="font-size: 12px; color: #5B6478">Un anno negativo (1 su 20)</div><div style="font-size: 16px; font-weight: 700; color: #D93A49">{{ simBad }}</div></div>
+                </div>
+              </section>
+              <section style="padding: 18px 20px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E3E8F0; display: flex; flex-direction: column; gap: 4px">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px">
+                  <div style="font-size: 17px; font-weight: 600">Confronta i portafogli · {{ simDur }}</div>
+                  <sc-if value="{{ hasSimPlan }}" hint-placeholder-val="{{ true }}">
+                    <button type="button" onClick="{{ simPlan }}" style="height: 40px; padding: 0 16px; border-radius: 11px; border: 0; background: #1E4FD8; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Avvia un piano mensile da {{ simPlanLabel }}</button>
+                  </sc-if>
+                </div>
+                <div style="display: grid; grid-template-columns: minmax(0, 1.3fr) 1fr 1fr 0.7fr; gap: 8px; padding: 0 12px 6px; font-size: 11.5px; font-weight: 600; color: #5B6478; text-transform: uppercase; letter-spacing: 0.4px"><span>Portafoglio</span><span>Mediana</span><span>Negativo</span><span>Perdita</span></div>
+                <sc-for list="{{ simCmp }}" as="c" hint-placeholder-count="5">
+                  <button type="button" onClick="{{ c.pick }}" style="{{ c.style }}"><span>{{ c.n }}</span><span>{{ c.mid }}</span><span>{{ c.low }}</span><span>{{ c.loss }}</span></button>
+                </sc-for>
+                <div style="display: grid; grid-template-columns: minmax(0, 1.3fr) 1fr 1fr 0.7fr; gap: 8px; padding: 10px 12px; font-size: 13.5px; color: #5B6478; border-top: 1px solid #E9EDF3"><span>Banca 0,5%</span><span>{{ simBankMid }}</span><span>{{ simBankLow }}</span><span>{{ simBankLoss }}</span></div>
+              </section>
+              <p style="margin: 0; font-size: 12.5px; line-height: 1.5; color: #8A93A6">Ipotesi di lungo periodo, non promesse: azioni 7% l'anno (volatilità 16%), obbligazioni 2,8% (5%), oro 4% (15%), meno i costi degli ETF. L'intervallo mostra 8 risultati possibili su 10. Il valore degli investimenti può scendere.</p>
+            </div>
+          </div>
         </div>
       </sc-if>
 
@@ -1447,10 +1624,17 @@ class Component extends DCLogic {
       IEAC: Object.assign({ n: 'Obbligazioni societarie €', full: 'iShares Core € Corp Bond UCITS ETF (Dist)', k: 'etf', lab: 'ETF', cls: 'bond', x: 'Euronext Amsterdam', c: 'EUR', p: 121.40, pc: 121.32, v: 0.0025, pf: [0.1, 0.6, 4.1, -2.3], lo: 116.90, hi: 122.10, ter: '0,20%', terN: 0.20, isin: 'IE00B3F81R35', aum: '> 5 mld €', cnt: '≈ 3.500 obbligazioni', dist: '2 volte l\'anno', rep: 'Fisica (campionamento)', dom: 'Irlanda', us: 0, about: 'Obbligazioni di grandi società europee con rating investment grade (BBB e superiore).' }, iS),
       SGLD: { n: 'Oro fisico', full: 'Invesco Physical Gold ETC', k: 'etf', lab: 'ETC', cls: 'gold', x: 'London SE', c: 'USD', p: 395.60, pc: 392.10, v: 0.009, pf: [1.6, 6.8, 48.5, 128], lo: 262.40, hi: 402.80, bg: '#0A3D91', fg: '#FFFFFF', ab: 'IV', ter: '0,12%', terN: 0.12, isin: 'IE00B579F325', aum: '> 15 mld $', cnt: 'Lingotti d\'oro', dist: 'Nessun dividendo', rep: 'Oro in caveau', dom: 'Irlanda', us: 0, about: 'Ogni quota è garantita da oro fisico custodito in un caveau a Londra.' }
     };
+    this.PF = [
+      { n: 'Difensivo', w: [0.15, 0.75, 0.10], d: 'Soprattutto obbligazioni. Si muove poco.' },
+      { n: 'Conservativo', w: [0.35, 0.55, 0.10], d: 'Più sicurezza, un po\' di crescita.' },
+      { n: 'Bilanciato', w: [0.55, 0.35, 0.10], d: 'Crescita e tranquillità in equilibrio.' },
+      { n: 'Crescita', w: [0.75, 0.15, 0.10], d: 'Più azioni, più oscillazioni.' },
+      { n: 'Dinamico', w: [0.95, 0, 0.05], d: 'Quasi solo azioni, per il lungo periodo.' }
+    ];
     const px = {}, sel = st === 'asset' ? 'NVDA' : st === 'order' ? 'AAPL' : null;
     Object.keys(this.I).forEach((t) => { px[t] = this.I[t].p; });
     this.state = {
-      tab: ['mkt', 'orders', 'pika', 'acct'].indexOf(st) >= 0 ? st : st === 'asset' || st === 'order' || st === 'cat' ? 'mkt' : 'port',
+      tab: ['mkt', 'orders', 'pika', 'acct', 'sim'].indexOf(st) >= 0 ? st : st === 'asset' || st === 'order' || st === 'cat' ? 'mkt' : 'port',
       sel, ord: null, px, dir: {},
       idx: [{ n: 'S&P 500', v: 6842.10, ch: 0.58 }, { n: 'Nasdaq 100', v: 25410.50, ch: 0.91 }, { n: 'Euro Stoxx 50', v: 5712.40, ch: -0.22 }, { n: 'DAX', v: 24381.70, ch: 0.14 }, { n: 'SMI', v: 12940.20, ch: -0.31 }, { n: 'Oro · $/oz', v: 4210.50, ch: 0.82 }, { n: 'EUR/USD', v: 1.1620, ch: -0.08, d: 4 }],
       hold: { IWDA: { q: 42.37, a: 92.10 }, CSPX: { q: 6, a: 598.40 }, EIMI: { q: 60.84, a: 36.10 }, IEGA: { q: 20, a: 103.40 }, SGLD: { q: 8, a: 281.50 }, AAPL: { q: 5, a: 212.00 }, ASML: { q: 2, a: 655.00 }, NESN: { q: 10, a: 86.90 } },
@@ -1469,7 +1653,7 @@ class Component extends DCLogic {
       pr: '1M', ar: '1D', phov: null, ahov: null,
       hide: false, sheet: null, dep: 250, wd: 100,
       plan: { on: true, m: 200 }, report: 'idle', ask: null, learn: null,
-      faceid: true, alerts: true, toast: '', theme: props.theme === 'dark' ? 'dark' : 'light'
+      faceid: true, alerts: true, sim: { init: 1000, mon: 200, months: 120, lv: 3, real: false }, simhov: null, toast: '', theme: props.theme === 'dark' ? 'dark' : 'light'
     };
     if (st === 'order') this.state.ord = Object.assign(this.newOrd('AAPL', 'buy', px.AAPL), { qty: 3 });
     this.bt = setTimeout(() => this.beat(), 2400);
@@ -1545,6 +1729,24 @@ class Component extends DCLogic {
     const hist = [{ k: side, when: this.now(), title: (side === 'buy' ? 'Acquistate ' : 'Vendute ') + q + ' ' + t + ' @ ' + this.money(price, a.c), sub, amt: side === 'buy' ? -(eur + fee) : eur - fee }].concat(S.hist);
     return { hold, cash, hist, fees: S.fees + fee };
   }
+  pfStats(w) {
+    const MU = [0.07, 0.028, 0.04], SD = [0.16, 0.05, 0.15], TER = [0.0019, 0.0008, 0.0012], R = [[1, 0.1, 0.05], [0.1, 1, 0.25], [0.05, 0.25, 1]];
+    let mu = 0, v = 0;
+    for (let i = 0; i < 3; i++) { mu += w[i] * (MU[i] - TER[i]); for (let j = 0; j < 3; j++) v += w[i] * w[j] * SD[i] * SD[j] * R[i][j]; }
+    return { mu, sd: Math.sqrt(v) };
+  }
+  sim(init, mon, T, mu, sd) {
+    // monthly compounding; wealth moments are exact, each month is then fitted with a lognormal for the percentiles
+    const s = sd / Math.sqrt(12), m = Math.log(1 + mu) / 12 - s * s / 2, g1 = Math.exp(m + s * s / 2), g2 = Math.exp(2 * m + 2 * s * s);
+    let M = init, S2 = init * init; const raw = [{ M, S2, D: init }];
+    for (let t = 1; t <= T; t++) { const S2n = (S2 + 2 * mon * M + mon * mon) * g2; M = (M + mon) * g1; S2 = S2n; raw.push({ M, S2, D: init + mon * t }); }
+    return raw.map((o) => {
+      if (o.M <= 0) return { p10: 0, p50: 0, p90: 0, D: o.D, ml: 0, sl: 0 };
+      const v = Math.max(1e-12, Math.log(o.S2 / (o.M * o.M))), sl = Math.sqrt(v), ml = Math.log(o.M) - v / 2;
+      return { p10: Math.exp(ml - 1.2816 * sl), p50: Math.exp(ml), p90: Math.exp(ml + 1.2816 * sl), D: o.D, ml, sl };
+    });
+  }
+  ncdf(x) { const t = 1 / (1 + 0.2316419 * Math.abs(x)), d = 0.3989423 * Math.exp(-x * x / 2), p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return x > 0 ? 1 - p : p; }
   openAsset(t) { this.setState({ sel: t, ahov: null, ar: '1D' }); }
   openOrder(t, side) { this.setState({ ord: this.newOrd(t, side, this.state.px[t]) }); }
   setOrd(patch) { this.setState({ ord: Object.assign({}, this.state.ord, patch) }); }
@@ -1667,6 +1869,25 @@ class Component extends DCLogic {
       ['I costi da controllare', 'La commissione dell\'ordine, il cambio valuta e il costo annuo dell\'ETF (TER). Gurro li mostra tutti e tre prima di ogni ordine.'],
       ['Diversificazione', 'Non mettere tutte le uova nello stesso paniere: regioni, settori e classi di attivi diversi. Un ETF globale ti dà migliaia di società con un solo acquisto.']
     ];
+    const SM = S.sim, T = SM.months, defl = (t) => (SM.real ? Math.pow(1.02, t / 12) : 1);
+    const PFs = this.PF.map((p) => Object.assign({}, p, this.pfStats(p.w)));
+    const runs = PFs.map((p) => this.sim(SM.init, SM.mon, T, p.mu, p.sd)), bankRun = this.sim(SM.init, SM.mon, T, 0.005, 0);
+    const simR = runs[SM.lv - 1], simE = simR[T], simP = PFs[SM.lv - 1];
+    const lossP = (e) => { const th = e.D * defl(T); return e.D <= 0 ? 0 : e.sl < 1e-5 ? (e.p50 < th ? 1 : 0) : this.ncdf((Math.log(th) - e.ml) / e.sl); };
+    const durTxt = (mm) => { const y = Math.floor(mm / 12), r = mm % 12; return [y ? y + (y === 1 ? ' anno' : ' anni') : '', r ? r + ' mesi' : ''].filter(Boolean).join(', ') || '0'; };
+    const simChart = (W, Hh, pad) => {
+      const ys = simR.map((o, t) => ({ a: o.p10 / defl(t), b: o.p50 / defl(t), c: o.p90 / defl(t), d: o.D / defl(t) }));
+      const ymax = Math.max(1, Math.max.apply(null, ys.map((o) => Math.max(o.c, o.d)))) * 1.06;
+      const X = (t) => (t / T) * W, Y = (v) => pad + (1 - v / ymax) * (Hh - 2 * pad);
+      const line = (k) => ys.map((o, t) => (t ? 'L' : 'M') + X(t).toFixed(1) + ' ' + Y(o[k]).toFixed(1)).join('');
+      const band = line('c') + ys.slice().reverse().map((o, i) => 'L' + X(T - i).toFixed(1) + ' ' + Y(o.a).toFixed(1)).join('') + 'Z';
+      return { band, mid: line('b'), dep: line('d'), X, Y, ys };
+    };
+    const scM = simChart(354, 170, 10), scD = simChart(800, 300, 14);
+    const sh = S.simhov === null ? null : Math.min(S.simhov, T), si = sh === null ? T : sh, sy = scM.ys[si];
+    const mixTxt = (w) => [[w[0], 'azioni'], [w[1], 'obbligazioni'], [w[2], 'oro']].filter((x) => x[0] > 0).map((x) => Math.round(x[0] * 100) + '% ' + x[1]).join(' · ');
+    const riskDots = (k) => [1, 2, 3, 4, 5].map((i) => ({ st: 'width: 7px; height: 7px; border-radius: 50%; background: ' + (i <= k ? '#1E4FD8' : '#D5DCE7') }));
+    const setSim = (patch) => this.setState({ sim: Object.assign({}, this.state.sim, patch), simhov: null });
     const NAV = [['port', 'Portafoglio', 'M4 19.5h16M5 15l4-4.5 3.5 3 6.5-7.5'], ['mkt', 'Investi', 'M4.5 4.5h6v6h-6zM13.5 4.5h6v6h-6zM4.5 13.5h6v6h-6zM13.5 13.5h6v6h-6z'], ['orders', 'Ordini', 'M6 3.5h12v17l-3-2-3 2-3-2-3 2zM9 8.5h6M9 12.5h6'], ['pika', 'Pika', 'M12 3.5S6 10 6 14.5a6 6 0 0 0 12 0C18 10 12 3.5 12 3.5z'], ['acct', 'Conto', 'M12 11.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c1.4-3.6 4.2-5.5 7.5-5.5s6.1 1.9 7.5 5.5']];
     const rp = S.report;
     const depList = [100, 250, 500, 1000], wdList = [100, 250, 500];
@@ -1678,7 +1899,7 @@ class Component extends DCLogic {
       pAreaD: pgD.area, pLineD: pgD.line, pDotD: dot(pD[0], pD[1], 800, 260, '#1E4FD8'), pGuideD: guide(pD[0], 800, ph !== null),
       aAreaD: agD.area, aLineD: agD.line, aDotD: dot(aD[0], aD[1], 800, 320, aColor), aGuideD: guide(aD[0], 800, ah !== null),
       aPrevD: 'position: absolute; left: 0; right: 0; top: ' + (agD.y(A.pc) / 320 * 100).toFixed(2) + '%; border-top: 1px dashed #8A93A6; opacity: ' + (S.ar === '1D' ? 0.8 : 0) + '; pointer-events: none',
-      navD: NAV.map((n) => ({ label: n[1], current: S.tab === n[0] && !S.sel ? 'page' : 'false', style: 'height: 100%; padding: 0 14px; border: 0; border-bottom: 2px solid ' + (S.tab === n[0] ? '#1E4FD8' : 'transparent') + '; background: transparent; cursor: pointer; font-family: inherit; font-size: 15px; font-weight: 600; color: ' + (S.tab === n[0] ? '#0A1633' : '#5B6478'), pick: () => this.setState({ tab: n[0], sel: null, cat: n[0] === 'mkt' && this.state.tab === 'mkt' ? null : this.state.cat }) })),
+      navD: NAV.slice(0, 2).concat([['sim', 'Simulatore', '']], NAV.slice(2)).map((n) => ({ label: n[1], current: S.tab === n[0] && !S.sel ? 'page' : 'false', style: 'height: 100%; padding: 0 11px; border: 0; border-bottom: 2px solid ' + (S.tab === n[0] ? '#1E4FD8' : 'transparent') + '; background: transparent; cursor: pointer; font-family: inherit; font-size: 15px; font-weight: 600; color: ' + (S.tab === n[0] ? '#0A1633' : '#5B6478'), pick: () => this.setState({ tab: n[0], sel: null, cat: n[0] === 'mkt' && this.state.tab === 'mkt' ? null : this.state.cat }) })),
       isPort: S.tab === 'port', isMkt: S.tab === 'mkt', isOrders: S.tab === 'orders', isPika: S.tab === 'pika', isAcct: S.tab === 'acct',
       toggleHide: () => this.setState({ hide: !this.state.hide }), hideLabel: S.hide ? 'Mostra importi' : 'Nascondi importi', hidePressed: S.hide ? 'true' : 'false', slashOp: S.hide ? 1 : 0,
       bell: () => this.toast('Nessuna nuova notifica.'), goAcct: () => this.setState({ tab: 'acct' }), goMkt: () => this.setState({ tab: 'mkt' }), goPika: () => this.setState({ tab: 'pika' }),
@@ -1802,6 +2023,29 @@ class Component extends DCLogic {
       wdStyle: 'height: 54px; border-radius: 14px; border: 0; font-family: inherit; font-size: 16px; font-weight: 700; ' + (S.wd > S.cash || S.wd < 1 ? 'background: #EEF2F7; color: #8A93A6; cursor: not-allowed' : 'background: #1E4FD8; color: #FFFFFF; cursor: pointer'),
       confirmWd: () => { const s = this.state, m = s.wd; if (m > s.cash || m < 1) return; this.setState({ sheet: null, cash: s.cash - m, hist: [{ k: 'wd', when: this.now(), title: 'Prelievo SEPA', sub: 'Verso IBAN •••• 4417', amt: -m }].concat(s.hist) }); this.toast(this.money(m, 'EUR', 0) + ' in arrivo sulla tua banca.'); },
 
+      isSim: S.tab === 'sim', goSim: () => this.setState({ tab: 'sim', sel: null }),
+      simSliders: [
+        { label: 'Importo iniziale', value: this.money(SM.init, 'EUR', 0), min: 0, max: 50000, step: 100, val: String(SM.init), set: (e) => setSim({ init: Number(e.target.value) }) },
+        { label: 'Ogni mese', value: this.money(SM.mon, 'EUR', 0), min: 0, max: 2000, step: 10, val: String(SM.mon), set: (e) => setSim({ mon: Number(e.target.value) }) },
+        { label: 'Durata', value: durTxt(T), min: 6, max: 360, step: 6, val: String(T), set: (e) => setSim({ months: Number(e.target.value) }) }
+      ],
+      simYears: [1, 3, 5, 10, 20, 30].map((y) => ({ label: y + 'A', pressed: T === y * 12 ? 'true' : 'false', style: 'flex: 1; height: 32px; min-width: 0; padding: 0; border-radius: 9px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; ' + (T === y * 12 ? 'background: #1E4FD8; color: #FFFFFF; border: 1px solid #1E4FD8;' : 'background: #FFFFFF; color: #0A1633; border: 1px solid #D5DCE7;'), pick: () => setSim({ months: y * 12 }) })),
+      simPfs: PFs.map((p, i) => ({ n: p.n, d: p.d, mix: mixTxt(p.w), ret: '≈ ' + this.fmt(p.mu * 100, 1) + '% / anno', dots: riskDots(i + 1), pressed: SM.lv === i + 1 ? 'true' : 'false', style: 'display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; border-radius: 14px; font-family: inherit; text-align: left; cursor: pointer; color: #0A1633; ' + (SM.lv === i + 1 ? 'background: #EEF3FF; border: 1.5px solid #1E4FD8;' : 'background: #FFFFFF; border: 1px solid #E3E8F0;'), pick: () => setSim({ lv: i + 1 }) })),
+      simPfName: simP.n, simPfMix: mixTxt(simP.w),
+      simMid: this.money(simE.p50 / defl(T), 'EUR', 0), simLow: this.money(simE.p10 / defl(T), 'EUR', 0), simHigh: this.money(simE.p90 / defl(T), 'EUR', 0),
+      simDep: this.money(simE.D, 'EUR', 0), simGain: this.sgn(simE.p50 / defl(T) - simE.D, 'EUR', 0), simGainStyle: 'font-size: 16px; font-weight: 700; color: ' + col(simE.p50 / defl(T) - simE.D),
+      simLoss: Math.round(lossP(simE) * 100) + '%', simBad: this.pct((Math.exp(Math.log(1 + simP.mu) - simP.sd * simP.sd / 2 - 1.645 * simP.sd) - 1) * 100, 0),
+      simDur: durTxt(T), simHovTxt: sh === null ? durTxt(T) : durTxt(si), simHovVal: this.money(sy.b, 'EUR', 0), simHovRange: this.money(sy.a, 'EUR', 0) + ' – ' + this.money(sy.c, 'EUR', 0),
+      simBand: scM.band, simLine: scM.mid, simDepLine: scM.dep, simDotX: scM.X(si).toFixed(1), simDotY: scM.Y(sy.b).toFixed(1), simGuideOp: sh === null ? 0 : 0.45,
+      simBandD: scD.band, simLineD: scD.mid, simDepLineD: scD.dep,
+      simDotD: 'position: absolute; left: ' + (scD.X(si) / 800 * 100).toFixed(2) + '%; top: ' + (scD.Y(sy.b) / 300 * 100).toFixed(2) + '%; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; box-sizing: border-box; border-radius: 50%; background: #1E4FD8; border: 2px solid #FFFFFF; box-shadow: 0 0 0 1px #1E4FD8; pointer-events: none',
+      simGuideD: 'position: absolute; top: 0; bottom: 0; left: ' + (scD.X(si) / 800 * 100).toFixed(2) + '%; width: 0; border-left: 1px dashed #5B6478; opacity: ' + (sh === null ? 0 : 0.6) + '; pointer-events: none',
+      simScrub: scrub('simhov', T + 1), simUnscrub: () => this.setState({ simhov: null }),
+      simRealOn: SM.real ? 'true' : 'false', simRealTrack: sw(SM.real).track, simRealKnob: sw(SM.real).knob, simRealToggle: () => setSim({ real: !this.state.sim.real }),
+      simCmp: runs.map((r, i) => ({ n: PFs[i].n, mid: this.money(r[T].p50 / defl(T), 'EUR', 0), low: this.money(r[T].p10 / defl(T), 'EUR', 0), loss: Math.round(lossP(r[T]) * 100) + '%', style: 'display: grid; grid-template-columns: minmax(0, 1.3fr) 1fr 1fr 0.7fr; gap: 8px; align-items: center; width: 100%; padding: 10px 12px; border: 0; border-radius: 10px; font-family: inherit; font-size: 13.5px; text-align: left; cursor: pointer; color: #0A1633; ' + (SM.lv === i + 1 ? 'background: #EEF3FF; font-weight: 600;' : 'background: transparent;'), pick: () => setSim({ lv: i + 1 }) })),
+      simBankMid: this.money(bankRun[T].p50 / defl(T), 'EUR', 0), simBankLow: this.money(bankRun[T].p10 / defl(T), 'EUR', 0), simBankLoss: Math.round(lossP(bankRun[T]) * 100) + '%',
+      hasSimPlan: SM.mon > 0, simPlanLabel: this.money(SM.mon, 'EUR', 0),
+      simPlan: () => { const m = this.state.sim.mon; this.setState({ plan: Object.assign({}, this.state.plan, { on: true, m }), tab: 'acct' }); this.toast('Piano mensile: ' + this.money(m, 'EUR', 0) + ' / mese, attivato.'); },
       isDark: S.theme === 'dark', isDarkStr: S.theme === 'dark' ? 'true' : 'false', themeTrack: sw(S.theme === 'dark').track, themeKnob: sw(S.theme === 'dark').knob,
       themeLabel: S.theme === 'dark' ? 'Passa al tema chiaro' : 'Passa al tema scuro',
       themeIcon: S.theme === 'dark' ? 'M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6 18 18M6 18l1.4-1.4M16.6 7.4 18 6M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6z' : 'M19.5 14.2A7.8 7.8 0 0 1 9.8 4.5a7.8 7.8 0 1 0 9.7 9.7z',
@@ -1815,7 +2059,7 @@ class Component extends DCLogic {
 
 (function () {
   const q = new URLSearchParams(location.search).get('start');
-  const ok = ['port', 'mkt', 'cat', 'asset', 'order', 'orders', 'pika', 'acct'];
+  const ok = ['port', 'mkt', 'cat', 'sim', 'asset', 'order', 'orders', 'pika', 'acct'];
   const app = window.mountDC(Component, document.getElementById('app'), { m: document.getElementById('tpl-m'), d: document.getElementById('tpl-d') }, { start: ok.indexOf(q) >= 0 ? q : 'port', theme: window.GURRO_THEME });
   if (!window.__wlShown) setTimeout(() => { if (!document.body.classList.contains('mode-d')) app.toast("Prototipo dimostrativo: prezzi e conto sono fittizi."); }, 600);
 })();
