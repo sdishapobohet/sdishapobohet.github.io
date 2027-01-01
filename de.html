@@ -1,0 +1,1824 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gurro · In Aktien, ETFs und Anleihen investieren</title>
+<meta name="description" content="Gurro-Prototyp: Investment-Plattform für Albanien mit Aktien, ETFs, Anleihen, Limit-Orders und Sparplan. Demo-Kurse.">
+<meta name="theme-color" content="#F4F6FA">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230A1633'/><path d='M16 6s-7 8-7 13a7 7 0 0 0 14 0c0-5-7-13-7-13z' fill='%231E4FD8'/></svg>">
+<link rel="alternate" hreflang="sq" href="https://sdishapobohet.github.io/">
+<link rel="alternate" hreflang="en" href="https://sdishapobohet.github.io/en.html">
+<link rel="alternate" hreflang="it" href="https://sdishapobohet.github.io/it.html">
+<link rel="alternate" hreflang="fr" href="https://sdishapobohet.github.io/fr.html">
+<link rel="alternate" hreflang="de" href="https://sdishapobohet.github.io/de.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+html, body { margin: 0; }
+body { background: #F4F6FA; color: #0A1633; font-family: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; }
+#app button:focus-visible, #app input:focus-visible, #app select:focus-visible { outline: 2px solid #1E4FD8; outline-offset: 2px; }
+body.mode-m { background: #E8ECF3; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+body.mode-m #app { position: relative; width: 390px; height: min(844px, calc(100vh - 48px)); border-radius: 46px; overflow: hidden; background: #F4F6FA; box-shadow: 0 0 0 10px #0A1633, 0 40px 90px rgba(10, 22, 51, 0.28); }
+body.mode-m #app > div { width: 100% !important; height: 100% !important; }
+body.mode-m #app svg[width="354"] { width: 100%; height: auto; }
+body.mode-m #app ::-webkit-scrollbar { width: 0; height: 0; }
+@media (max-width: 599px) {
+  body.mode-m { background: #F4F6FA; display: block; }
+  body.mode-m #app { width: 100%; height: 100vh; height: 100dvh; border-radius: 0; box-shadow: none; }
+}
+body.mode-d [data-row]:hover { background: #F7F9FC; }
+body.mode-d button:hover { filter: brightness(0.97); }
+body.theme-dark { background: #0B0F16; color: #EEF2F8; color-scheme: dark; }
+body.theme-dark.mode-m { background: #05070B; }
+body.theme-dark.mode-m #app { background: #0B0F16; box-shadow: 0 0 0 10px #1E2736, 0 40px 90px rgba(0, 0, 0, 0.6); }
+body.theme-dark.mode-d [data-row]:hover { background: #161D29; }
+body.theme-dark.mode-d button:hover { filter: brightness(1.12); }
+@media (max-width: 599px) { body.theme-dark.mode-m { background: #0B0F16; } }
+.wl { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(10, 22, 51, 0.55); font-family: 'IBM Plex Sans', system-ui, sans-serif; }
+.wl[hidden] { display: none; }
+.wl-card { width: min(1080px, 100%); display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); align-items: stretch; background: #FFFFFF; color: #0A1633; border-radius: 22px; overflow: hidden; box-shadow: 0 40px 100px rgba(10, 22, 51, 0.35); }
+.wl-v { width: 100%; height: 100%; display: block; background: #0A1633; object-fit: contain; }
+.wl-b { padding: 28px 28px 26px; display: flex; flex-direction: column; gap: 14px; position: relative; }
+.wl-brand { display: flex; align-items: center; gap: 7px; font-size: 20px; font-weight: 700; letter-spacing: -0.6px; }
+.wl-b h2 { margin: 0; font-size: 28px; line-height: 1.12; letter-spacing: -0.8px; }
+.wl-b p { margin: 0; font-size: 15px; line-height: 1.55; color: #3B4458; }
+.wl-b .wl-n { font-size: 12.5px; color: #5B6478; border-left: 3px solid #1E4FD8; padding-left: 10px; }
+.wl-acts { margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap; }
+.wl-acts button { height: 46px; padding: 0 18px; border-radius: 12px; font: 600 15px 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer; }
+.wl-go { border: 0; background: #1E4FD8; color: #FFFFFF; flex: 1; }
+.wl-snd { border: 1px solid #D5DCE7; background: #FFFFFF; color: #0A1633; display: inline-flex; align-items: center; gap: 8px; }
+.wl-x { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 10px; border: 1px solid #D5DCE7; background: #FFFFFF; color: #0A1633; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.wl button:focus-visible { outline: 2px solid #1E4FD8; outline-offset: 2px; }
+body.theme-dark .wl-card { background: #131A25; color: #EEF2F8; }
+body.theme-dark .wl-b p { color: #C3CAD6; } body.theme-dark .wl-b .wl-n { color: #8C97AB; }
+body.theme-dark .wl-snd, body.theme-dark .wl-x { background: #131A25; color: #EEF2F8; border-color: #2A3447; }
+@media (max-width: 760px) {
+  .wl { padding: 0; align-items: stretch; }
+  .wl-card { grid-template-columns: 1fr; grid-template-rows: auto 1fr; border-radius: 0; height: 100%; overflow-y: auto; }
+  .wl-v { height: auto; aspect-ratio: 16 / 9; }
+  .wl-x { top: 10px; right: 10px; background: rgba(255,255,255,0.92); }
+  .wl-b { padding: 22px 20px 24px; }
+}
+@media (max-width: 1379px) { body.mode-d [data-hide="sm"] { display: none !important; } }
+@media (max-width: 1199px) { body.mode-d [data-hide="md"] { display: none !important; } }
+</style>
+<script>
+(function () { var t = null; try { t = localStorage.getItem('gurro-theme'); } catch (e) {} if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; window.GURRO_THEME = t; document.documentElement.style.background = t === 'dark' ? '#0B0F16' : '#F4F6FA'; })();
+window.GURRO_LANGS = {"sq": "./", "en": "en.html", "it": "it.html", "fr": "fr.html", "de": "de.html"};
+</script>
+</head>
+<body class="mode-m">
+<div id="app"></div>
+<div class="wl" id="wl" role="dialog" aria-modal="true" aria-labelledby="wl-t" hidden>
+  <div class="wl-card">
+    <video class="wl-v" id="wl-v" src="gurro-video-de.mp4" poster="gurro-video-de.jpg" muted loop playsinline controls preload="metadata" aria-label="Video: Gurro in 35 Sekunden"><track kind="captions" src="gurro-video-de.vtt" srclang="de" label="DE" default></video>
+    <div class="wl-b">
+      <button type="button" class="wl-x" id="wl-x" aria-label="Schließen"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path></svg></button>
+      <div class="wl-brand"><svg width="17" height="21" viewBox="0 0 24 28" aria-hidden="true"><path d="M12 2S3 12 3 18a9 9 0 0 0 18 0C21 12 12 2 12 2z" fill="#1E4FD8"></path></svg>gurro</div>
+      <h2 id="wl-t">Willkommen bei Gurro</h2>
+      <p>Gurro ist eine Investment-App für Albanien: Aktien, ETFs und Anleihen von Börsen in den USA, Europa und der Schweiz, mit klaren Kosten vor jeder Order, provisionsfreiem Sparplan und jährlichem Steuerbericht für das e-Filing.</p>
+      <p class="wl-n">Demo-Prototyp: Kurse und Konto sind fiktiv.</p>
+      <div class="wl-acts"><button type="button" class="wl-snd" id="wl-snd"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg>Mit Ton abspielen</button><button type="button" class="wl-go" id="wl-go">Demo öffnen</button></div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var wl = document.getElementById('wl'), v = document.getElementById('wl-v'), last = null;
+  function close() { wl.hidden = true; v.pause(); try { localStorage.setItem('gurro-welcome-seen', '1'); } catch (e) {} if (last && last.focus) last.focus(); }
+  window.gurroWelcome = function () { last = document.activeElement; wl.hidden = false; v.muted = true; v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); document.getElementById('wl-go').focus(); };
+  document.getElementById('wl-go').onclick = close; document.getElementById('wl-x').onclick = close;
+  wl.addEventListener('click', function (e) { if (e.target === wl) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !wl.hidden) close(); });
+  document.getElementById('wl-snd').onclick = function () { v.muted = false; v.currentTime = 0; v.play(); };
+  var seen = null; try { seen = localStorage.getItem('gurro-welcome-seen'); } catch (e) {}
+  if (!seen && !/[?&]start=/.test(location.search)) { window.__wlShown = true; window.gurroWelcome(); }
+})();
+</script>
+<template id="tpl-m">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F4F6FA; color: #0A1633; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-variant-numeric: tabular-nums; display: flex; flex-direction: column; position: relative; overflow: hidden">
+
+<sc-if value="{{ isPort }}" hint-placeholder-val="{{ true }}">
+<div data-k="isPort" style="flex: 1; overflow-y: auto; padding: 14px 18px 24px; display: flex; flex-direction: column; gap: 18px">
+  <div style="display: flex; align-items: center; justify-content: space-between">
+    <div style="display: flex; align-items: center; gap: 7px">
+      <svg width="17" height="21" viewBox="0 0 24 28" aria-hidden="true"><path d="M12 2S3 12 3 18a9 9 0 0 0 18 0C21 12 12 2 12 2z" fill="#1E4FD8"></path></svg>
+      <span style="font-size: 21px; font-weight: 700; letter-spacing: -0.6px">gurro</span>
+    </div>
+    <div style="display: flex; gap: 8px">
+      <button type="button" onClick="{{ toggleHide }}" aria-label="{{ hideLabel }}" aria-pressed="{{ hidePressed }}" style="width: 40px; height: 40px; border-radius: 12px; border: 1px solid #D5DCE7; background: #FFFFFF; color: #0A1633; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="1.8"></circle><path d="M4 4l16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-opacity="{{ slashOp }}"></path></svg>
+      </button>
+      <button type="button" onClick="{{ bell }}" aria-label="Benachrichtigungen" style="width: 40px; height: 40px; border-radius: 12px; border: 1px solid #D5DCE7; background: #FFFFFF; color: #0A1633; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; position: relative">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>
+      </button>
+      <button type="button" onClick="{{ goAcct }}" aria-label="Konto" style="width: 40px; height: 40px; border-radius: 50%; border: 0; background: #1E4FD8; color: #FFFFFF; cursor: pointer; font-family: inherit; font-size: 14px; font-weight: 700; padding: 0">AK</button>
+    </div>
+  </div>
+
+  <section style="display: flex; flex-direction: column; gap: 2px">
+    <div style="font-size: 13px; color: #5B6478">{{ pTop }}</div>
+    <div style="font-size: 38px; font-weight: 700; letter-spacing: -1.3px; line-height: 1.15">{{ pShown }}</div>
+    <div style="{{ pChStyle }}">{{ pCh }}<span style="color: #5B6478; font-weight: 400"> {{ pChLab }}</span></div>
+    <svg width="354" height="130" viewBox="0 0 354 130" role="img" aria-label="Chart des Kontowerts" onPointerMove="{{ pScrub }}" onPointerDown="{{ pScrub }}" onPointerLeave="{{ pUnscrub }}" style="margin-top: 10px; touch-action: none; cursor: crosshair; display: block">
+      <defs><linearGradient id="pgrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E4FD8" stop-opacity="0.26"></stop><stop offset="1" stop-color="#1E4FD8" stop-opacity="0"></stop></linearGradient></defs>
+      <path d="{{ pArea }}" fill="url(#pgrad)"></path>
+      <path d="{{ pLine }}" fill="none" stroke="#1E4FD8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+      <line x1="{{ pDotX }}" x2="{{ pDotX }}" y1="0" y2="130" stroke="#0A1633" stroke-opacity="{{ pGuideOp }}" stroke-dasharray="3 4"></line>
+      <circle cx="{{ pDotX }}" cy="{{ pDotY }}" r="4.5" fill="#1E4FD8" stroke="#F4F6FA" stroke-width="2"></circle>
+    </svg>
+    <div style="display: flex; justify-content: space-between; margin-top: 6px">
+      <sc-for list="{{ pRanges }}" as="r" hint-placeholder-count="5">
+        <button type="button" onClick="{{ r.pick }}" aria-pressed="{{ r.pressed }}" style="{{ r.style }}">{{ r.lab }}</button>
+      </sc-for>
+    </div>
+  </section>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 16px">
+    <div style="padding: 12px 12px; border-right: 1px solid #E3E8F0"><div style="font-size: 12px; color: #5B6478">Verfügbar</div><div style="font-size: 15px; font-weight: 600; margin-top: 3px">{{ cashTxt }}</div></div>
+    <div style="padding: 12px 12px; border-right: 1px solid #E3E8F0"><div style="font-size: 12px; color: #5B6478">Investiert</div><div style="font-size: 15px; font-weight: 600; margin-top: 3px">{{ invTxt }}</div></div>
+    <div style="padding: 12px 12px"><div style="font-size: 12px; color: #5B6478">Gewinn</div><div style="{{ plStyle }}">{{ plTxt }}</div></div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+    <button type="button" onClick="{{ openDep }}" style="height: 48px; border-radius: 14px; border: 0; background: #1E4FD8; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px">
+      <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14M6 12l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Einzahlen</button>
+    <button type="button" onClick="{{ openWd }}" style="height: 48px; border-radius: 14px; border: 1px solid #D5DCE7; background: #FFFFFF; color: #0A1633; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px">
+      <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V6M6 12l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Auszahlen</button>
+    <button type="button" onClick="{{ goMkt }}" style="height: 48px; border-radius: 14px; border: 1px solid #D5DCE7; background: #FFFFFF; color: #0A1633; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px">
+      <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Investieren</button>
+  </div>
+
+  <section style="display: flex; flex-direction: column; gap: 10px">
+    <div style="font-size: 17px; font-weight: 600">Aufteilung</div>
+    <div style="display: flex; height: 10px; border-radius: 999px; overflow: hidden; gap: 2px; background: #FFFFFF">
+      <sc-for list="{{ alloc }}" as="s" hint-placeholder-count="5">
+        <span style="{{ s.style }}"></span>
+      </sc-for>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 6px 16px">
+      <sc-for list="{{ alloc }}" as="s" hint-placeholder-count="5">
+        <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #5B6478"><span style="{{ s.dot }}"></span>{{ s.name }} <b style="color: #0A1633; font-weight: 600">{{ s.pct }}</b></span>
+      </sc-for>
+    </div>
+  </section>
+
+  <button type="button" onClick="{{ goPika }}" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; border: 1px solid #D6E0FB; background: #EEF3FF; color: #0A1633; cursor: pointer; text-align: left; font-family: inherit">
+    <span aria-hidden="true" style="flex-shrink: 0; width: 34px; height: 34px; border-radius: 10px; background: #EAF0FE; display: inline-flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 3.5S6 10 6 14.5a6 6 0 0 0 12 0C18 10 12 3.5 12 3.5z" fill="#1E4FD8"></path></svg></span>
+    <span style="flex: 1; font-size: 14px; line-height: 1.35">{{ pikaLine }}</span>
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink: 0"><path d="M9 5l7 7-7 7" fill="none" stroke="#1E4FD8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+  </button>
+
+  <section style="display: flex; flex-direction: column; gap: 4px">
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px">
+      <div style="font-size: 17px; font-weight: 600">Positionen <span style="color: #5B6478; font-weight: 400">{{ posCount }}</span></div>
+      <div style="display: flex; gap: 2px; background: #E6EAF2; border-radius: 10px; padding: 3px">
+        <sc-for list="{{ sortBtns }}" as="b" hint-placeholder-count="3">
+          <button type="button" onClick="{{ b.pick }}" aria-pressed="{{ b.pressed }}" style="{{ b.style }}">{{ b.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+    <sc-for list="{{ posRows }}" as="r" hint-placeholder-count="8">
+      <button type="button" onClick="{{ r.open }}" style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border: 0; border-bottom: 1px solid #E9EDF3; background: transparent; color: #0A1633; cursor: pointer; text-align: left; font-family: inherit">
+        <span style="{{ r.av }}">{{ r.ab }}</span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 15px; font-weight: 600">{{ r.t }} <span style="color: #5B6478; font-weight: 400; font-size: 13px">{{ r.name }}</span></span>
+          <span style="font-size: 13px; color: #5B6478">{{ r.sub }}</span>
+        </span>
+        <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px">
+          <span style="font-size: 15px; font-weight: 600">{{ r.val }}</span>
+          <span style="{{ r.mStyle }}">{{ r.metric }}</span>
+        </span>
+      </button>
+    </sc-for>
+  </section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isMkt }}" hint-placeholder-val="{{ false }}">
+<div data-k="isMkt" style="flex: 1; overflow-y: auto; padding: 14px 18px 24px; display: flex; flex-direction: column; gap: 16px">
+  <div style="display: flex; align-items: center; justify-content: space-between; height: 40px">
+    <h1 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.6px">Investieren</h1>
+    <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #5B6478"><span style="width: 7px; height: 7px; border-radius: 50%; background: #0E9F6E"></span>Live · Demo-Kurse</span>
+  </div>
+  <label style="display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #D5DCE7">
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink: 0"><circle cx="11" cy="11" r="6.5" fill="none" stroke="#5B6478" stroke-width="2"></circle><path d="M16 16l4.5 4.5" stroke="#5B6478" stroke-width="2" stroke-linecap="round"></path></svg>
+    <input type="search" aria-label="Aktien, ETFs, Anleihen suchen" placeholder="Suche: Apple, NVDA, MSCI World" value="{{ q }}" onInput="{{ setQ }}" style="flex: 1; min-width: 0; height: 100%; border: 0; outline: none; background: transparent; color: #0A1633; font-family: inherit; font-size: 16px">
+  </label>
+
+  <sc-if value="{{ showHome }}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; flex-direction: column; gap: 20px">
+      <div style="display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; margin: 0 -18px; padding: 0 18px 2px">
+        <sc-for list="{{ idxRows }}" as="x" hint-placeholder-count="7">
+          <div style="flex: 0 0 auto; min-width: 112px; padding: 10px 12px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E3E8F0; display: flex; flex-direction: column; gap: 3px">
+            <span style="font-size: 12px; color: #5B6478; white-space: nowrap">{{ x.n }}</span>
+            <span style="font-size: 15px; font-weight: 600; white-space: nowrap">{{ x.val }}</span>
+            <span style="{{ x.chStyle }}">{{ x.ch }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <section style="display: flex; flex-direction: column; gap: 10px">
+        <div style="font-size: 17px; font-weight: 600">Produkte</div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+          <sc-for list="{{ catCards }}" as="k" hint-placeholder-count="6">
+            <button type="button" onClick="{{ k.pick }}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px; border-radius: 16px; border: 1px solid #E3E8F0; background: #FFFFFF; color: #0A1633; cursor: pointer; text-align: left; font-family: inherit">
+              <span style="width: 36px; height: 36px; border-radius: 10px; background: #EAF0FE; color: #1E4FD8; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ k.ic }}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+              <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">{{ k.title }}</span><span style="font-size: 12.5px; line-height: 1.35; color: #5B6478">{{ k.sub }}</span></span>
+            </button>
+          </sc-for>
+        </div>
+      </section>
+      <section style="display: flex; flex-direction: column; gap: 10px">
+        <div style="font-size: 17px; font-weight: 600">Anlagethemen</div>
+        <div style="display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; margin: 0 -18px; padding: 0 18px 2px">
+          <sc-for list="{{ themeCards }}" as="k" hint-placeholder-count="4">
+            <button type="button" onClick="{{ k.pick }}" style="flex: 0 0 156px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px; border-radius: 16px; border: 0; background: #0A1633; color: #FFFFFF; cursor: pointer; text-align: left; font-family: inherit">
+              <span style="font-size: 15px; font-weight: 600; line-height: 1.25">{{ k.title }}</span>
+              <span style="font-size: 12px; color: #AEB8CC">{{ k.sub }}</span>
+              <span style="{{ k.chStyle }}">{{ k.ch }}</span>
+            </button>
+          </sc-for>
+        </div>
+      </section>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ hasCat }}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <button type="button" onClick="{{ backCat }}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 10px 0 4px; border-radius: 9px; border: 0; background: transparent; color: #1E4FD8; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Produkte</button>
+      <div>
+        <h2 style="margin: 0; font-size: 23px; font-weight: 700; letter-spacing: -0.5px">{{ catTitle }}</h2>
+        <p style="margin: 4px 0 0; font-size: 14px; line-height: 1.45; color: #3B4458">{{ catDesc }}</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: #E3E8F0; border: 1px solid #E3E8F0; border-radius: 14px; overflow: hidden">
+        <sc-for list="{{ catFacts }}" as="f" hint-placeholder-count="3">
+          <div style="background: #FFFFFF; padding: 10px"><div style="font-size: 11.5px; color: #5B6478">{{ f.k }}</div><div style="font-size: 13px; font-weight: 600; margin-top: 2px">{{ f.v }}</div></div>
+        </sc-for>
+      </div>
+      <sc-if value="{{ hasFilters }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; gap: 8px; overflow-x: auto">
+          <sc-for list="{{ catFilters }}" as="c" hint-placeholder-count="4">
+            <button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.pressed }}" style="{{ c.style }}">{{ c.label }}</button>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <div style="display: flex; flex-direction: column">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px"><span style="font-size: 17px; font-weight: 600">{{ mHeading }}</span><span style="font-size: 12px; color: #5B6478">{{ mSubHead }}</span></div>
+    <sc-for list="{{ mRows }}" as="r" hint-placeholder-count="5">
+      <button type="button" onClick="{{ r.open }}" style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border: 0; border-bottom: 1px solid #E9EDF3; background: transparent; color: #0A1633; cursor: pointer; text-align: left; font-family: inherit">
+        <span style="{{ r.av }}">{{ r.ab }}</span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 15px; font-weight: 600">{{ r.t }}</span>
+          <span style="font-size: 13px; color: #5B6478; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ r.name }}</span>
+        </span>
+        <svg width="60" height="28" viewBox="0 0 64 28" aria-hidden="true" style="flex-shrink: 0"><path d="{{ r.spark }}" fill="none" stroke="{{ r.sparkCol }}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"></path></svg>
+        <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px; min-width: 86px">
+          <span style="{{ r.pStyle }}">{{ r.price }}</span>
+          <span style="{{ r.chStyle }}">{{ r.ch }}</span>
+        </span>
+      </button>
+    </sc-for>
+    <sc-if value="{{ mEmpty }}" hint-placeholder-val="{{ false }}">
+      <div style="padding: 28px 8px; text-align: center; color: #5B6478; font-size: 14px">{{ mEmptyText }}</div>
+    </sc-if>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isOrders }}" hint-placeholder-val="{{ false }}">
+<div data-k="isOrders" style="flex: 1; overflow-y: auto; padding: 14px 18px 24px; display: flex; flex-direction: column; gap: 16px">
+  <div style="display: flex; align-items: center; height: 40px"><h1 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.6px">Orders</h1></div>
+  <div style="display: flex; gap: 2px; background: #E6EAF2; border-radius: 12px; padding: 3px">
+    <sc-for list="{{ oTabs }}" as="b" hint-placeholder-count="2">
+      <button type="button" onClick="{{ b.pick }}" aria-pressed="{{ b.pressed }}" style="{{ b.style }}">{{ b.label }}</button>
+    </sc-for>
+  </div>
+
+  <sc-if value="{{ isOpenTab }}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <sc-for list="{{ openRows }}" as="o" hint-placeholder-count="2">
+        <div style="padding: 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E3E8F0; display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; align-items: center; gap: 12px">
+            <span style="{{ o.av }}">{{ o.ab }}</span>
+            <div style="flex: 1; min-width: 0">
+              <div style="display: flex; align-items: center; gap: 8px"><span style="{{ o.sideStyle }}">{{ o.sideTxt }}</span><span style="font-size: 16px; font-weight: 600">{{ o.title }}</span></div>
+              <div style="font-size: 13px; color: #5B6478; margin-top: 3px">{{ o.sub }}</div>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+            <span style="font-size: 13px; color: #5B6478">{{ o.dist }}</span>
+            <div style="display: flex; gap: 8px">
+              <button type="button" onClick="{{ o.open }}" style="height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid #D5DCE7; background: transparent; color: #0A1633; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Chart</button>
+              <button type="button" onClick="{{ o.cancel }}" style="height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid #F3C4C9; background: rgba(217,58,73,0.08); color: #D93A49; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Stornieren</button>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+      <sc-if value="{{ noOpen }}" hint-placeholder-val="{{ false }}">
+        <div style="padding: 30px 10px; text-align: center; color: #5B6478; font-size: 14px; line-height: 1.5">Keine offenen Orders.<br>Limit- und Stop-Loss-Orders erscheinen hier, bis sie ausgeführt werden.</div>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isHistTab }}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; flex-direction: column">
+      <sc-for list="{{ histRows }}" as="h" hint-placeholder-count="6">
+        <div style="display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid #E9EDF3">
+          <span style="{{ h.icStyle }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ h.ic }}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+          <div style="flex: 1; min-width: 0">
+            <div style="font-size: 15px; font-weight: 600">{{ h.title }}</div>
+            <div style="{{ h.subStyle }}">{{ h.sub }}</div>
+          </div>
+          <span style="{{ h.amtStyle }}">{{ h.amt }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isPika }}" hint-placeholder-val="{{ false }}">
+<div data-k="isPika" style="flex: 1; overflow-y: auto; padding: 14px 18px 24px; display: flex; flex-direction: column; gap: 18px">
+  <div style="display: flex; align-items: center; gap: 12px">
+    <span aria-hidden="true" style="flex-shrink: 0; width: 46px; height: 46px; border-radius: 14px; background: #EAF0FE; display: inline-flex; align-items: center; justify-content: center"><svg width="25" height="25" viewBox="0 0 24 24"><path d="M12 3.5S6 10 6 14.5a6 6 0 0 0 12 0C18 10 12 3.5 12 3.5z" fill="#1E4FD8"></path></svg></span>
+    <div>
+      <h1 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.6px">Pika AI</h1>
+      <div style="font-size: 13px; color: #5B6478">Analysiert dein Depot · gibt keine Kaufempfehlungen</div>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+    <sc-for list="{{ insights }}" as="c" hint-placeholder-count="4">
+      <div style="padding: 13px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E3E8F0; display: flex; flex-direction: column; gap: 5px">
+        <span style="font-size: 12px; color: #5B6478">{{ c.title }}</span>
+        <span style="font-size: 18px; font-weight: 700; letter-spacing: -0.3px; color: #1E4FD8">{{ c.big }}</span>
+        <span style="font-size: 12.5px; line-height: 1.4; color: #3B4458">{{ c.sub }}</span>
+      </div>
+    </sc-for>
+  </div>
+
+  <section style="display: flex; flex-direction: column; gap: 10px">
+    <div style="font-size: 17px; font-weight: 600">Frag Pika</div>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px">
+      <sc-for list="{{ askChips }}" as="a" hint-placeholder-count="5">
+        <button type="button" onClick="{{ a.pick }}" aria-pressed="{{ a.pressed }}" style="{{ a.style }}">{{ a.label }}</button>
+      </sc-for>
+    </div>
+    <sc-if value="{{ hasAsk }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px">
+        <div style="align-self: flex-end; max-width: 80%; padding: 9px 13px; border-radius: 16px 16px 4px 16px; background: #E6EAF2; font-size: 14px">{{ askQ }}</div>
+        <div style="display: flex; gap: 8px; align-items: flex-end">
+          <span aria-hidden="true" style="flex-shrink: 0; width: 28px; height: 28px; border-radius: 10px; background: #EAF0FE; display: inline-flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M12 3.5S6 10 6 14.5a6 6 0 0 0 12 0C18 10 12 3.5 12 3.5z" fill="#1E4FD8"></path></svg></span>
+          <div style="max-width: 86%; padding: 10px 13px; border-radius: 16px 16px 16px 4px; background: #EEF3FF; border: 1px solid #D6E0FB; font-size: 14px; line-height: 1.45">{{ askA }}</div>
+        </div>
+      </div>
+    </sc-if>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 8px">
+    <div style="font-size: 17px; font-weight: 600">In 2 Minuten erklärt</div>
+    <sc-for list="{{ learnRows }}" as="l" hint-placeholder-count="4">
+      <div style="border-radius: 14px; background: #FFFFFF; border: 1px solid #E3E8F0">
+        <button type="button" onClick="{{ l.toggle }}" aria-expanded="{{ l.expanded }}" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 14px; border: 0; background: transparent; color: #0A1633; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; text-align: left">{{ l.title }}<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="{{ l.rot }}"><path d="M6 9l6 6 6-6" fill="none" stroke="#5B6478" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+        <sc-if value="{{ l.shown }}" hint-placeholder-val="{{ false }}">
+          <div style="padding: 0 14px 14px; font-size: 14px; line-height: 1.5; color: #3B4458">{{ l.body }}</div>
+        </sc-if>
+      </div>
+    </sc-for>
+  </section>
+  <p style="margin: 0; font-size: 12px; line-height: 1.45; color: #8A93A6">Pika liefert Informationen, keine Anlageberatung. Die Entscheidungen triffst du.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{ isAcct }}" hint-placeholder-val="{{ false }}">
+<div data-k="isAcct" style="flex: 1; overflow-y: auto; padding: 14px 18px 24px; display: flex; flex-direction: column; gap: 16px">
+  <div style="display: flex; align-items: center; gap: 12px">
+    <div style="width: 52px; height: 52px; border-radius: 50%; background: #1E4FD8; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700">AK</div>
+    <div style="flex: 1">
+      <div style="font-size: 20px; font-weight: 700">Ardit Kola</div>
+      <div style="font-size: 13px; color: #5B6478">Einzelkonto · GUR-204118</div>
+    </div>
+    <span style="display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 9px; border-radius: 8px; background: rgba(14,159,110,0.10); color: #0E9F6E; font-size: 12px; font-weight: 600"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>Verifiziert</span>
+  </div>
+
+  <div style="padding: 16px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E3E8F0; display: flex; flex-direction: column; gap: 12px">
+    <div><div style="font-size: 13px; color: #5B6478">Verfügbar in EUR</div><div style="font-size: 28px; font-weight: 700; letter-spacing: -0.8px">{{ cashTxt }}</div></div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <button type="button" onClick="{{ openDep }}" style="height: 44px; border-radius: 12px; border: 0; background: #1E4FD8; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Einzahlen</button>
+      <button type="button" onClick="{{ openWd }}" style="height: 44px; border-radius: 12px; border: 1px solid #D5DCE7; background: transparent; color: #0A1633; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Auszahlen</button>
+    </div>
+  </div>
+
+  <div style="padding: 16px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E3E8F0; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+      <div><div style="font-size: 16px; font-weight: 600">ETF-Sparplan</div><div style="font-size: 13px; color: #5B6478">70% IWDA · 30% EIMI · provisionsfrei</div></div>
+      <button type="button" role="switch" aria-checked="{{ planOnStr }}" aria-label="Sparplan" onClick="{{ planToggle }}" style="{{ planTrack }}"><span style="{{ planKnob }}"></span></button>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+      <sc-for list="{{ planAmts }}" as="a" hint-placeholder-count="4">
+        <button type="button" onClick="{{ a.pick }}" aria-pressed="{{ a.pressed }}" style="{{ a.style }}">{{ a.label }}</button>
+      </sc-for>
+    </div>
+    <div style="font-size: 13px; color: #5B6478">{{ planNext }}</div>
+  </div>
+
+  <section style="display: flex; flex-direction: column; gap: 6px">
+    <div style="font-size: 13px; font-weight: 600; color: #5B6478; text-transform: uppercase; letter-spacing: 0.6px">Dokumente</div>
+    <button type="button" onClick="{{ makeReport }}" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 14px; border-radius: 14px; border: 1px solid #E3E8F0; background: #FFFFFF; color: #0A1633; font-family: inherit; font-size: 15px; cursor: pointer; text-align: left"><span>Steuerbericht 2026</span><span style="{{ reportStyle }}">{{ reportLabel }}</span></button>
+    <button type="button" onClick="{{ statement }}" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 14px; border-radius: 14px; border: 1px solid #E3E8F0; background: #FFFFFF; color: #0A1633; font-family: inherit; font-size: 15px; cursor: pointer; text-align: left"><span>Monatsauszug · Dezember</span><span style="color: #5B6478; font-size: 13px">PDF</span></button>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 6px">
+    <div style="font-size: 13px; font-weight: 600; color: #5B6478; text-transform: uppercase; letter-spacing: 0.6px">Gebühren</div>
+    <div style="border-radius: 14px; border: 1px solid #E3E8F0; background: #FFFFFF; padding: 4px 14px">
+      <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #EEF2F7; font-size: 14px"><span style="color: #3B4458">Aktien &amp; ETFs</span><span style="font-weight: 600">1 € pro Order</span></div>
+      <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #EEF2F7; font-size: 14px"><span style="color: #3B4458">ETF-Sparplan</span><span style="font-weight: 600">€0</span></div>
+      <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #EEF2F7; font-size: 14px"><span style="color: #3B4458">Währungstausch (USD, CHF)</span><span style="font-weight: 600">0,25 %</span></div>
+      <div style="display: flex; justify-content: space-between; padding: 10px 0; font-size: 14px"><span style="color: #3B4458">Konto, Ein- und Auszahlungen</span><span style="font-weight: 600">€0</span></div>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 6px">
+    <div style="font-size: 13px; font-weight: 600; color: #5B6478; text-transform: uppercase; letter-spacing: 0.6px">Sicherheit</div>
+    <div style="border-radius: 14px; border: 1px solid #E3E8F0; background: #FFFFFF; padding: 4px 14px">
+      <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #EEF2F7; font-size: 14px"><span style="color: #3B4458">Verwahrstelle</span><span style="font-weight: 600; text-align: right">Interactive Brokers Ireland</span></div>
+      <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #EEF2F7; font-size: 14px"><span style="color: #3B4458">Wertpapiere</span><span style="font-weight: 600; text-align: right">Getrennt, auf deinen Namen</span></div>
+      <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #EEF2F7; font-size: 14px"><span style="color: #3B4458">AMF-Lizenz (Albanien)</span><span style="font-weight: 600; text-align: right; color: #B7791F">Antrag läuft</span></div>
+      <sc-for list="{{ switches }}" as="w" hint-placeholder-count="2">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; font-size: 14px"><span style="color: #3B4458">{{ w.label }}</span><button type="button" role="switch" aria-checked="{{ w.on }}" aria-label="{{ w.label }}" onClick="{{ w.flip }}" style="{{ w.track }}"><span style="{{ w.knob }}"></span></button></div>
+      </sc-for>
+    </div>
+  </section>
+  <section style="display: flex; flex-direction: column; gap: 6px">
+    <div style="font-size: 13px; font-weight: 600; color: #5B6478; text-transform: uppercase; letter-spacing: 0.6px">Sprache und Darstellung</div>
+    <div style="border-radius: 14px; border: 1px solid #E3E8F0; background: #FFFFFF; padding: 4px 14px">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid #EEF2F7; font-size: 14px"><span style="color: #3B4458">Sprache</span><select aria-label="Sprache" onChange="{{ setLang }}" style="height: 36px; padding: 0 8px; border-radius: 10px; border: 1px solid #D5DCE7; background: #FFFFFF; color: #0A1633; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer"><option value="sq">SQ · Shqip</option><option value="en">EN · English</option><option value="it">IT · Italiano</option><option value="fr">FR · Français</option><option value="de" selected>DE · Deutsch</option></select></div>
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; font-size: 14px"><span style="color: #3B4458">Dunkler Modus</span><button type="button" role="switch" aria-checked="{{ isDarkStr }}" aria-label="Dunkler Modus" onClick="{{ themeToggle }}" style="{{ themeTrack }}"><span style="{{ themeKnob }}"></span></button></div>
+      <button type="button" onClick="{{ openWelcome }}" style="width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 0; border: 0; border-top: 1px solid #EEF2F7; background: transparent; color: #1E4FD8; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; text-align: left">Über Gurro · Video<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z" fill="currentColor"></path></svg></button>
+    </div>
+  </section>
+  <button type="button" onClick="{{ logout }}" style="height: 46px; border-radius: 14px; border: 1px solid #D5DCE7; background: transparent; color: #D93A49; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Abmelden</button>
+</div>
+</sc-if>
+
+<nav style="display: flex; padding: 8px 6px 18px; border-top: 1px solid #E3E8F0; background: #FFFFFF">
+  <sc-for list="{{ nav }}" as="n" hint-placeholder-count="5">
+    <button type="button" onClick="{{ n.pick }}" aria-current="{{ n.current }}" style="{{ n.style }}">
+      <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ n.d }}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      <span>{{ n.label }}</span>
+    </button>
+  </sc-for>
+</nav>
+
+<sc-if value="{{ isAsset }}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="{{ aFull }}" style="position: absolute; inset: 0; z-index: 20; background: #F4F6FA; display: flex; flex-direction: column">
+  <div style="display: flex; align-items: center; gap: 8px; padding: 12px 14px 4px">
+    <button type="button" onClick="{{ closeAsset }}" aria-label="Zurück" style="width: 40px; height: 40px; border-radius: 12px; border: 1px solid #D5DCE7; background: #FFFFFF; color: #0A1633; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+    <div style="flex: 1; text-align: center; min-width: 0"><div style="font-size: 16px; font-weight: 700">{{ aT }}</div><div style="font-size: 12px; color: #5B6478; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ aSub }}</div></div>
+    <button type="button" onClick="{{ aBell }}" aria-label="Kursalarm erstellen" style="width: 40px; height: 40px; border-radius: 12px; border: 1px solid #D5DCE7; background: #FFFFFF; color: #0A1633; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg></button>
+    <button type="button" onClick="{{ aStar }}" aria-label="{{ aStarLabel }}" aria-pressed="{{ aWatched }}" style="width: 40px; height: 40px; border-radius: 12px; border: 1px solid #D5DCE7; background: #FFFFFF; color: #1E4FD8; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="{{ aStarFill }}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg></button>
+  </div>
+
+  <div style="flex: 1; overflow-y: auto; padding: 10px 18px 20px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <span style="{{ aAv }}">{{ aAb }}</span>
+      <div style="min-width: 0"><div style="font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ aFull }}</div><div style="font-size: 12px; color: #5B6478">{{ aType }}</div></div>
+    </div>
+    <div>
+      <div style="{{ aPStyle }}">{{ aPrice }}</div>
+      <div style="{{ aChStyle }}">{{ aCh }}<span style="color: #5B6478; font-weight: 400"> {{ aChLab }}</span></div>
+    </div>
+    <div>
+      <svg width="354" height="170" viewBox="0 0 354 170" role="img" aria-label="Kurschart" onPointerMove="{{ aScrub }}" onPointerDown="{{ aScrub }}" onPointerLeave="{{ aUnscrub }}" style="touch-action: none; cursor: crosshair; display: block">
+        <defs><linearGradient id="agrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{{ aStroke }}" stop-opacity="0.24"></stop><stop offset="1" stop-color="{{ aStroke }}" stop-opacity="0"></stop></linearGradient></defs>
+        <line x1="0" x2="354" y1="{{ aPrevY }}" y2="{{ aPrevY }}" stroke="#5B6478" stroke-opacity="{{ aPrevOp }}" stroke-dasharray="2 4"></line>
+        <path d="{{ aArea }}" fill="url(#agrad)"></path>
+        <path d="{{ aLine }}" fill="none" stroke="{{ aStroke }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+        <line x1="{{ aDotX }}" x2="{{ aDotX }}" y1="0" y2="170" stroke="#0A1633" stroke-opacity="{{ aGuideOp }}" stroke-dasharray="3 4"></line>
+        <circle cx="{{ aDotX }}" cy="{{ aDotY }}" r="4.5" fill="{{ aStroke }}" stroke="#F4F6FA" stroke-width="2"></circle>
+      </svg>
+      <div style="display: flex; justify-content: space-between; margin-top: 8px">
+        <sc-for list="{{ aRanges }}" as="r" hint-placeholder-count="5">
+          <button type="button" onClick="{{ r.pick }}" aria-pressed="{{ r.pressed }}" style="{{ r.style }}">{{ r.lab }}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <sc-if value="{{ hasPos }}" hint-placeholder-val="{{ false }}">
+      <div style="padding: 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E3E8F0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+        <div style="grid-column: 1 / -1; font-size: 15px; font-weight: 600">Deine Position</div>
+        <div><div style="font-size: 12px; color: #5B6478">Anzahl</div><div style="font-size: 15px; font-weight: 600">{{ posQ }}</div></div>
+        <div><div style="font-size: 12px; color: #5B6478">Wert</div><div style="font-size: 15px; font-weight: 600">{{ posVal }}</div></div>
+        <div><div style="font-size: 12px; color: #5B6478">Einstandskurs</div><div style="font-size: 15px; font-weight: 600">{{ posAvg }}</div></div>
+        <div><div style="font-size: 12px; color: #5B6478">Gewinn</div><div style="{{ posPlStyle }}">{{ posPl }}</div></div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ aHasOrders }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <div style="font-size: 15px; font-weight: 600">Offene Orders</div>
+        <sc-for list="{{ aOrders }}" as="o" hint-placeholder-count="1">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E3E8F0">
+            <div><div style="font-size: 14px; font-weight: 600">{{ o.title }}</div><div style="font-size: 12px; color: #5B6478">{{ o.sub }}</div></div>
+            <button type="button" onClick="{{ o.cancel }}" style="height: 34px; padding: 0 12px; border-radius: 10px; border: 1px solid #F3C4C9; background: transparent; color: #D93A49; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Stornieren</button>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="font-size: 15px; font-weight: 600">Kennzahlen</div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #E3E8F0; border: 1px solid #E3E8F0; border-radius: 14px; overflow: hidden">
+        <sc-for list="{{ aStats }}" as="s" hint-placeholder-count="6">
+          <div style="background: #FFFFFF; padding: 10px 12px"><div style="font-size: 12px; color: #5B6478">{{ s.k }}</div><div style="font-size: 14px; font-weight: 600; margin-top: 2px">{{ s.v }}</div></div>
+        </sc-for>
+      </div>
+      <div style="padding: 12px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E3E8F0">
+        <div style="display: flex; justify-content: space-between; font-size: 12px; color: #5B6478"><span>52-Wochen-Tief</span><span>52-Wochen-Hoch</span></div>
+        <div style="position: relative; height: 6px; border-radius: 999px; background: #D5DCE7; margin: 9px 0">
+          <span style="{{ aMark }}"></span>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 600"><span>{{ aLo }}</span><span>{{ aHi }}</span></div>
+      </div>
+      <sc-if value="{{ aIsEtf }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 11px 12px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E3E8F0; font-size: 13px"><span style="color: #5B6478">ISIN · UCITS · KID</span><span style="font-weight: 600">{{ aIsin }}</span></div>
+      </sc-if>
+      <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3B4458">{{ aAbout }}</p>
+    </div>
+  </div>
+
+  <div style="display: flex; gap: 10px; padding: 12px 18px 20px; border-top: 1px solid #E3E8F0; background: #FFFFFF">
+    <button type="button" onClick="{{ sell }}" disabled="{{ sellDisabled }}" style="{{ sellStyle }}">Verkaufen</button>
+    <button type="button" onClick="{{ buy }}" style="flex: 1; height: 52px; border-radius: 14px; border: 0; background: #1E4FD8; color: #FFFFFF; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer">Kaufen</button>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isOrder }}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="{{ oTitle }}" style="position: absolute; inset: 0; z-index: 30; background: #F4F6FA; display: flex; flex-direction: column">
+  <div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px 8px">
+    <button type="button" onClick="{{ closeOrder }}" aria-label="Order schließen" style="width: 40px; height: 40px; border-radius: 12px; border: 1px solid #D5DCE7; background: #FFFFFF; color: #0A1633; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path></svg></button>
+    <span style="{{ oAv }}">{{ oAb }}</span>
+    <div style="flex: 1; min-width: 0"><div style="font-size: 17px; font-weight: 700">{{ oTitle }}</div><div style="{{ oLiveStyle }}">{{ oLive }}</div></div>
+  </div>
+
+  <sc-if value="{{ isEdit }}" hint-placeholder-val="{{ true }}">
+    <div style="flex: 1; overflow-y: auto; padding: 8px 18px 16px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; gap: 4px; background: #E6EAF2; border-radius: 13px; padding: 4px">
+        <sc-for list="{{ sideBtns }}" as="b" hint-placeholder-count="2">
+          <button type="button" onClick="{{ b.pick }}" aria-pressed="{{ b.pressed }}" style="{{ b.style }}">{{ b.label }}</button>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <div style="font-size: 13px; color: #5B6478">Ordertyp</div>
+        <div style="display: flex; gap: 2px; background: #E6EAF2; border-radius: 12px; padding: 3px">
+          <sc-for list="{{ typeBtns }}" as="b" hint-placeholder-count="3">
+            <button type="button" onClick="{{ b.pick }}" aria-pressed="{{ b.pressed }}" style="{{ b.style }}">{{ b.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="padding: 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E3E8F0; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; align-items: center; justify-content: space-between">
+          <span style="font-size: 13px; color: #5B6478">Anzahl (Stück)</span>
+          <span style="font-size: 13px; color: #5B6478">{{ qtyHint }}</span>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between">
+          <button type="button" onClick="{{ qtyDec }}" aria-label="Weniger" style="width: 48px; height: 48px; border-radius: 14px; border: 1px solid #D5DCE7; background: #EEF2F7; color: #0A1633; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path></svg></button>
+          <span style="font-size: 34px; font-weight: 700; letter-spacing: -1px">{{ qty }}</span>
+          <button type="button" onClick="{{ qtyInc }}" aria-label="Mehr" style="width: 48px; height: 48px; border-radius: 14px; border: 1px solid #D5DCE7; background: #EEF2F7; color: #0A1633; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path></svg></button>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+          <sc-for list="{{ qtyChips }}" as="c" hint-placeholder-count="4">
+            <button type="button" onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+
+      <sc-if value="{{ showLim }}" hint-placeholder-val="{{ false }}">
+        <div style="padding: 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E3E8F0; display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; align-items: center; justify-content: space-between"><span style="font-size: 13px; color: #5B6478">{{ limLabel }}</span><span style="font-size: 13px; color: #5B6478">{{ limHint }}</span></div>
+          <div style="display: flex; align-items: center; justify-content: space-between">
+            <button type="button" onClick="{{ limDec }}" aria-label="Kurs senken" style="width: 48px; height: 48px; border-radius: 14px; border: 1px solid #D5DCE7; background: #EEF2F7; color: #0A1633; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path></svg></button>
+            <span style="font-size: 26px; font-weight: 700; letter-spacing: -0.6px">{{ lim }}</span>
+            <button type="button" onClick="{{ limInc }}" aria-label="Kurs erhöhen" style="width: 48px; height: 48px; border-radius: 14px; border: 1px solid #D5DCE7; background: #EEF2F7; color: #0A1633; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path></svg></button>
+          </div>
+          <div style="display: flex; gap: 2px; background: #E6EAF2; border-radius: 11px; padding: 3px">
+            <sc-for list="{{ durBtns }}" as="b" hint-placeholder-count="2">
+              <button type="button" onClick="{{ b.pick }}" aria-pressed="{{ b.pressed }}" style="{{ b.style }}">{{ b.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <div style="padding: 4px 14px; border-radius: 16px; border: 1px solid #E3E8F0">
+        <sc-for list="{{ sumRows }}" as="s" hint-placeholder-count="5">
+          <div style="display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid #E9EDF3; font-size: 14px"><span style="color: #5B6478">{{ s.k }}</span><span style="font-weight: 500">{{ s.v }}</span></div>
+        </sc-for>
+        <div style="display: flex; justify-content: space-between; gap: 10px; padding: 11px 0; font-size: 16px; font-weight: 700"><span>{{ totLabel }}</span><span>{{ totVal }}</span></div>
+      </div>
+      <div style="font-size: 13px; color: #5B6478">{{ cashAfter }}</div>
+      <sc-if value="{{ hasErr }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 13px; border-radius: 14px; background: rgba(217,58,73,0.08); border: 1px solid #F3C4C9">
+          <span style="font-size: 14px; color: #B4232F">{{ err }}</span>
+          <sc-if value="{{ showErrDep }}" hint-placeholder-val="{{ false }}">
+            <button type="button" onClick="{{ openDep }}" style="flex-shrink: 0; height: 34px; padding: 0 12px; border-radius: 10px; border: 0; background: #1E4FD8; color: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer">Einzahlen</button>
+          </sc-if>
+        </div>
+      </sc-if>
+    </div>
+    <div style="padding: 10px 18px 20px; border-top: 1px solid #E9EDF3">
+      <button type="button" onClick="{{ toReview }}" disabled="{{ noReview }}" style="{{ reviewStyle }}">Order prüfen</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isReview }}" hint-placeholder-val="{{ false }}">
+    <div style="flex: 1; overflow-y: auto; padding: 12px 18px 16px; display: flex; flex-direction: column; gap: 16px">
+      <div style="padding: 18px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E3E8F0; display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 13px; color: #5B6478">Du bestätigst</span>
+        <span style="font-size: 26px; font-weight: 700; letter-spacing: -0.6px">{{ rvHead }}</span>
+        <span style="font-size: 14px; color: #3B4458">{{ rvSub }}</span>
+      </div>
+      <div style="padding: 4px 14px; border-radius: 16px; border: 1px solid #E3E8F0">
+        <sc-for list="{{ sumRows }}" as="s" hint-placeholder-count="5">
+          <div style="display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid #E9EDF3; font-size: 14px"><span style="color: #5B6478">{{ s.k }}</span><span style="font-weight: 500">{{ s.v }}</span></div>
+        </sc-for>
+        <div style="display: flex; justify-content: space-between; gap: 10px; padding: 11px 0; font-size: 16px; font-weight: 700"><span>{{ totLabel }}</span><span>{{ totVal }}</span></div>
+      </div>
+      <p style="margin: 0; font-size: 12.5px; line-height: 1.5; color: #5B6478">Die Order geht an Interactive Brokers. Bei einer Market-Order kann der Ausführungskurs leicht abweichen. Der Wert von Anlagen kann fallen.</p>
+    </div>
+    <div style="display: flex; gap: 10px; padding: 10px 18px 20px; border-top: 1px solid #E9EDF3">
+      <button type="button" onClick="{{ backEdit }}" style="width: 110px; height: 54px; border-radius: 14px; border: 1px solid #D5DCE7; background: transparent; color: #0A1633; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Ändern</button>
+      <button type="button" onClick="{{ place }}" style="{{ confirmStyle }}">{{ confirmLabel }}</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+    <div style="flex: 1; padding: 40px 24px 20px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px">
+      <div style="{{ doneIcon }}"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ doneD }}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+      <div style="font-size: 26px; font-weight: 700; letter-spacing: -0.6px">{{ doneTitle }}</div>
+      <div style="font-size: 15px; line-height: 1.5; color: #3B4458; max-width: 300px">{{ doneSub }}</div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px; padding: 10px 18px 22px">
+      <button type="button" onClick="{{ doneToPort }}" style="height: 54px; border-radius: 14px; border: 0; background: #1E4FD8; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">{{ doneCta }}</button>
+      <button type="button" onClick="{{ closeOrder }}" style="height: 48px; border-radius: 14px; border: 1px solid #D5DCE7; background: transparent; color: #0A1633; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Schließen</button>
+    </div>
+  </sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ sheetOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 40; display: flex; flex-direction: column; justify-content: flex-end">
+  <button type="button" onClick="{{ closeSheet }}" aria-label="Schließen" style="position: absolute; inset: 0; border: 0; padding: 0; background: rgba(10,22,51,0.45); cursor: pointer"></button>
+  <div role="dialog" aria-label="{{ sheetTitle }}" style="position: relative; background: #FFFFFF; border-top: 1px solid #D5DCE7; border-radius: 24px 24px 0 0; padding: 10px 18px 24px; display: flex; flex-direction: column; gap: 14px">
+    <span style="align-self: center; width: 38px; height: 4px; border-radius: 999px; background: #CBD3E0"></span>
+    <div style="font-size: 20px; font-weight: 700">{{ sheetTitle }}</div>
+
+    <sc-if value="{{ isDep }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+          <sc-for list="{{ depAmts }}" as="a" hint-placeholder-count="4">
+            <button type="button" onClick="{{ a.pick }}" aria-pressed="{{ a.pressed }}" style="{{ a.style }}">{{ a.label }}</button>
+          </sc-for>
+        </div>
+        <div style="border-radius: 14px; background: #F4F6FA; border: 1px solid #E3E8F0; padding: 4px 14px">
+          <div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #E9EDF3; font-size: 14px"><span style="color: #5B6478">Empfänger</span><span style="font-weight: 600">Gurro Clients · IBKR</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #E9EDF3; font-size: 14px"><span style="color: #5B6478">IBAN</span><span style="font-weight: 600">IE•• IBKR •••• 2041</span></div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; font-size: 14px"><span style="color: #5B6478">Verwendungszweck</span><button type="button" onClick="{{ copyRef }}" style="display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 9px; border: 1px solid #D5DCE7; background: transparent; color: #0A1633; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">GUR-204118<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button></div>
+        </div>
+        <div style="font-size: 13px; line-height: 1.45; color: #5B6478">SEPA Instant kommt meist innerhalb von 10 Sekunden an. Von einer albanischen Bank: 1–2 Werktage.</div>
+        <button type="button" onClick="{{ confirmDep }}" style="height: 54px; border-radius: 14px; border: 0; background: #1E4FD8; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">{{ depLabel }} überwiesen</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isWd }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <div style="font-size: 14px; color: #5B6478">Verfügbar: <b style="color: #0A1633">{{ cashTxt }}</b></div>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+          <sc-for list="{{ wdAmts }}" as="a" hint-placeholder-count="4">
+            <button type="button" onClick="{{ a.pick }}" aria-pressed="{{ a.pressed }}" disabled="{{ a.disabled }}" style="{{ a.style }}">{{ a.label }}</button>
+          </sc-for>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 12px 14px; border-radius: 14px; background: #F4F6FA; border: 1px solid #E3E8F0; font-size: 14px"><span style="color: #5B6478">An</span><span style="font-weight: 600">Deine Bank · IBAN •••• 4417</span></div>
+        <button type="button" onClick="{{ confirmWd }}" disabled="{{ wdDisabled }}" style="{{ wdStyle }}">{{ wdLabel }} auszahlen</button>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+  <div role="status" style="position: absolute; left: 18px; right: 18px; bottom: 92px; z-index: 50; padding: 12px 14px; border-radius: 14px; background: #0A1633; color: #F4F6FA; font-size: 14px; font-weight: 500; line-height: 1.4; box-shadow: 0 10px 30px rgba(10,22,51,0.28)">{{ toast }}</div>
+</sc-if>
+
+</div>
+</template>
+<template id="tpl-d">
+<div style="min-height: 100vh; background: #F4F6FA; color: #0A1633; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-variant-numeric: tabular-nums">
+  <div style="background: #0A1633; color: #C9D3E8; font-size: 12.5px; text-align: center; padding: 7px 16px">Demo-Prototyp · Kurse, Konto und Orders sind fiktiv · kein Angebot und keine Anlageberatung</div>
+  <header style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid #E3E8F0">
+    <div style="max-width: 1320px; margin: 0 auto; padding: 0 32px; height: 68px; display: flex; align-items: center; gap: 28px">
+      <button type="button" onClick="{{ openWelcome }}" aria-label="Über Gurro" style="display: flex; align-items: center; gap: 8px; flex-shrink: 0; border: 0; padding: 0; background: transparent; color: #0A1633; cursor: pointer; font-family: inherit">
+        <svg width="20" height="25" viewBox="0 0 24 28" aria-hidden="true"><path d="M12 2S3 12 3 18a9 9 0 0 0 18 0C21 12 12 2 12 2z" fill="#1E4FD8"></path></svg>
+        <span style="font-size: 23px; font-weight: 700; letter-spacing: -0.7px">gurro</span>
+      </button>
+      <nav aria-label="Bereiche" style="display: flex; gap: 2px; height: 100%">
+        <sc-for list="{{ navD }}" as="n" hint-placeholder-count="5">
+          <button type="button" onClick="{{ n.pick }}" aria-current="{{ n.current }}" style="{{ n.style }}">{{ n.label }}</button>
+        </sc-for>
+      </nav>
+      <label data-hide="md" style="flex: 1; min-width: 160px; max-width: 340px; display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 14px; border-radius: 12px; background: #F4F6FA; border: 1px solid #E3E8F0">
+        <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink: 0"><circle cx="11" cy="11" r="6.5" fill="none" stroke="#5B6478" stroke-width="2"></circle><path d="M16 16l4.5 4.5" stroke="#5B6478" stroke-width="2" stroke-linecap="round"></path></svg>
+        <input type="search" aria-label="Aktien, ETFs, Anleihen suchen" placeholder="Aktien, ETFs, Anleihen suchen" value="{{ q }}" onInput="{{ setQD }}" style="flex: 1; min-width: 0; height: 100%; border: 0; outline: none; background: transparent; color: #0A1633; font-family: inherit; font-size: 15px">
+      </label>
+      <div style="margin-left: auto; display: flex; align-items: center; gap: 14px; flex-shrink: 0">
+        <div data-hide="sm" style="text-align: right">
+          <div style="font-size: 12px; color: #5B6478">Kontowert</div>
+          <div style="font-size: 16px; font-weight: 700">{{ totTxt }}<span style="{{ dayStyleH }}">{{ dayTxt }}</span></div>
+        </div>
+        <select aria-label="Sprache" onChange="{{ setLang }}" style="height: 42px; padding: 0 8px; border-radius: 12px; border: 1px solid #D5DCE7; background: #FFFFFF; color: #0A1633; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer"><option value="sq">SQ</option><option value="en">EN</option><option value="it">IT</option><option value="fr">FR</option><option value="de" selected>DE</option></select>
+        <button type="button" onClick="{{ themeToggle }}" aria-label="{{ themeLabel }}" aria-pressed="{{ isDarkStr }}" style="width: 42px; height: 42px; border-radius: 12px; border: 1px solid #D5DCE7; background: #FFFFFF; color: #0A1633; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ themeIcon }}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+        <button type="button" onClick="{{ openDep }}" style="height: 42px; padding: 0 18px; border-radius: 12px; border: 0; background: #1E4FD8; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Einzahlen</button>
+        <button type="button" onClick="{{ toggleHide }}" aria-label="{{ hideLabel }}" aria-pressed="{{ hidePressed }}" style="width: 42px; height: 42px; border-radius: 12px; border: 1px solid #D5DCE7; background: #FFFFFF; color: #0A1633; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="1.8"></circle><path d="M4 4l16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-opacity="{{ slashOp }}"></path></svg>
+        </button>
+        <button type="button" onClick="{{ goAcct }}" aria-label="Konto" style="width: 42px; height: 42px; border-radius: 50%; border: 0; background: #0A1633; color: #FFFFFF; cursor: pointer; font-family: inherit; font-size: 14px; font-weight: 700; padding: 0">AK</button>
+      </div>
+    </div>
+  </header>
+
+  <main style="max-width: 1320px; margin: 0 auto; padding: 28px 32px 56px">
+
+    <sc-if value="{{ isAsset }}" hint-placeholder-val="{{ false }}">
+      <div data-k="dAsset" style="display: flex; flex-direction: column; gap: 18px">
+        <button type="button" onClick="{{ closeAsset }}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; height: 34px; padding: 0 10px 0 4px; border-radius: 9px; border: 0; background: transparent; color: #1E4FD8; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Zurück</button>
+        <div style="display: grid; grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr); gap: 20px; align-items: start">
+          <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+            <div style="display: flex; align-items: center; gap: 14px">
+              <span style="{{ aAv }}">{{ aAb }}</span>
+              <div style="flex: 1; min-width: 0">
+                <div style="font-size: 20px; font-weight: 700">{{ aT }} <span style="font-weight: 400; color: #5B6478; font-size: 16px">{{ aFull }}</span></div>
+                <div style="font-size: 13px; color: #5B6478">{{ aType }} · {{ aExch }}</div>
+              </div>
+              <button type="button" onClick="{{ aBell }}" aria-label="Kursalarm erstellen" style="width: 40px; height: 40px; border-radius: 12px; border: 1px solid #D5DCE7; background: #FFFFFF; color: #0A1633; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg></button>
+              <button type="button" onClick="{{ aStar }}" aria-label="{{ aStarLabel }}" aria-pressed="{{ aWatched }}" style="width: 40px; height: 40px; border-radius: 12px; border: 1px solid #D5DCE7; background: #FFFFFF; color: #1E4FD8; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="{{ aStarFill }}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg></button>
+            </div>
+            <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px">
+              <div>
+                <div style="{{ aPStyle }}">{{ aPrice }}</div>
+                <div style="{{ aChStyle }}">{{ aCh }}<span style="color: #5B6478; font-weight: 400"> {{ aChLab }}</span></div>
+              </div>
+              <div style="display: flex; gap: 4px">
+                <sc-for list="{{ aRanges }}" as="r" hint-placeholder-count="5">
+                  <button type="button" onClick="{{ r.pick }}" aria-pressed="{{ r.pressed }}" style="{{ r.style }}">{{ r.lab }}</button>
+                </sc-for>
+              </div>
+            </div>
+            <div role="img" aria-label="Kurschart" onPointerMove="{{ aScrub }}" onPointerDown="{{ aScrub }}" onPointerLeave="{{ aUnscrub }}" style="position: relative; height: 320px; cursor: crosshair; touch-action: none">
+              <svg width="100%" height="320" viewBox="0 0 800 320" preserveAspectRatio="none" aria-hidden="true" style="display: block">
+                <defs><linearGradient id="agradD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{{ aStroke }}" stop-opacity="0.18"></stop><stop offset="1" stop-color="{{ aStroke }}" stop-opacity="0"></stop></linearGradient></defs>
+                <path d="{{ aAreaD }}" fill="url(#agradD)"></path>
+                <path d="{{ aLineD }}" fill="none" stroke="{{ aStroke }}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"></path>
+              </svg>
+              <span style="{{ aPrevD }}"></span><span style="{{ aGuideD }}"></span><span style="{{ aDotD }}"></span>
+            </div>
+          </section>
+
+          <div style="display: flex; flex-direction: column; gap: 20px">
+            <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
+                <button type="button" onClick="{{ sell }}" disabled="{{ sellDisabled }}" style="{{ sellStyle }}">Verkaufen</button>
+                <button type="button" onClick="{{ buy }}" style="height: 52px; border-radius: 14px; border: 0; background: #1E4FD8; color: #FFFFFF; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer">Kaufen</button>
+              </div>
+              <sc-if value="{{ hasPos }}" hint-placeholder-val="{{ false }}">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-top: 14px; border-top: 1px solid #E9EDF3">
+                  <div style="grid-column: 1 / -1; font-size: 15px; font-weight: 600">Deine Position</div>
+                  <div><div style="font-size: 12px; color: #5B6478">Anzahl</div><div style="font-size: 15px; font-weight: 600">{{ posQ }}</div></div>
+                  <div><div style="font-size: 12px; color: #5B6478">Wert</div><div style="font-size: 15px; font-weight: 600">{{ posVal }}</div></div>
+                  <div><div style="font-size: 12px; color: #5B6478">Einstandskurs</div><div style="font-size: 15px; font-weight: 600">{{ posAvg }}</div></div>
+                  <div><div style="font-size: 12px; color: #5B6478">Gewinn</div><div style="{{ posPlStyle }}">{{ posPl }}</div></div>
+                </div>
+              </sc-if>
+            </section>
+            <sc-if value="{{ aHasOrders }}" hint-placeholder-val="{{ false }}">
+              <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
+                <div style="font-size: 15px; font-weight: 600">Offene Orders</div>
+                <sc-for list="{{ aOrders }}" as="o" hint-placeholder-count="1">
+                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+                    <div><div style="font-size: 14px; font-weight: 600">{{ o.title }}</div><div style="font-size: 12px; color: #5B6478">{{ o.sub }}</div></div>
+                    <button type="button" onClick="{{ o.cancel }}" style="height: 32px; padding: 0 12px; border-radius: 9px; border: 1px solid #F3C4C9; background: transparent; color: #D93A49; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Stornieren</button>
+                  </div>
+                </sc-for>
+              </section>
+            </sc-if>
+            <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 18px 20px">
+              <div style="display: flex; justify-content: space-between; font-size: 12px; color: #5B6478"><span>52-Wochen-Tief</span><span>52-Wochen-Hoch</span></div>
+              <div style="position: relative; height: 6px; border-radius: 999px; background: #E3E8F0; margin: 10px 0"><span style="{{ aMark }}"></span></div>
+              <div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 600"><span>{{ aLo }}</span><span>{{ aHi }}</span></div>
+            </section>
+          </div>
+
+          <section style="grid-column: 1 / -1; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 22px 24px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 28px">
+            <div style="display: flex; flex-direction: column; gap: 12px">
+              <div style="font-size: 17px; font-weight: 600">Kennzahlen</div>
+              <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: #E3E8F0; border: 1px solid #E3E8F0; border-radius: 14px; overflow: hidden">
+                <sc-for list="{{ aStats }}" as="s" hint-placeholder-count="6">
+                  <div style="background: #FFFFFF; padding: 12px 14px"><div style="font-size: 12px; color: #5B6478">{{ s.k }}</div><div style="font-size: 15px; font-weight: 600; margin-top: 2px">{{ s.v }}</div></div>
+                </sc-for>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 12px">
+              <div style="font-size: 17px; font-weight: 600">Über</div>
+              <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3B4458">{{ aAbout }}</p>
+              <sc-if value="{{ aIsEtf }}" hint-placeholder-val="{{ false }}">
+                <div style="font-size: 13px; color: #5B6478">ISIN <b style="color: #0A1633">{{ aIsin }}</b> · UCITS · KID auf der Website des Emittenten</div>
+              </sc-if>
+            </div>
+          </section>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ notAsset }}" hint-placeholder-val="{{ true }}">
+      <div>
+
+      <sc-if value="{{ isPort }}" hint-placeholder-val="{{ true }}">
+        <div data-k="dPort" style="display: grid; grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr); gap: 20px; align-items: start">
+          <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+            <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px">
+              <div>
+                <div style="font-size: 13px; color: #5B6478">{{ pTop }}</div>
+                <div style="font-size: 40px; font-weight: 700; letter-spacing: -1.4px; line-height: 1.15">{{ pShown }}</div>
+                <div style="{{ pChStyle }}">{{ pCh }}<span style="color: #5B6478; font-weight: 400"> {{ pChLab }}</span></div>
+              </div>
+              <div style="display: flex; gap: 4px">
+                <sc-for list="{{ pRanges }}" as="r" hint-placeholder-count="5">
+                  <button type="button" onClick="{{ r.pick }}" aria-pressed="{{ r.pressed }}" style="{{ r.style }}">{{ r.lab }}</button>
+                </sc-for>
+              </div>
+            </div>
+            <div role="img" aria-label="Chart des Kontowerts" onPointerMove="{{ pScrub }}" onPointerDown="{{ pScrub }}" onPointerLeave="{{ pUnscrub }}" style="position: relative; height: 260px; cursor: crosshair; touch-action: none">
+              <svg width="100%" height="260" viewBox="0 0 800 260" preserveAspectRatio="none" aria-hidden="true" style="display: block">
+                <defs><linearGradient id="pgradD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E4FD8" stop-opacity="0.18"></stop><stop offset="1" stop-color="#1E4FD8" stop-opacity="0"></stop></linearGradient></defs>
+                <path d="{{ pAreaD }}" fill="url(#pgradD)"></path>
+                <path d="{{ pLineD }}" fill="none" stroke="#1E4FD8" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"></path>
+              </svg>
+              <span style="{{ pGuideD }}"></span><span style="{{ pDotD }}"></span>
+            </div>
+          </section>
+
+          <div style="display: flex; flex-direction: column; gap: 20px">
+            <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+              <div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #5B6478">Verfügbar</span><b>{{ cashTxt }}</b></div>
+              <div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #5B6478">Investiert</span><b>{{ invTxt }}</b></div>
+              <div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #5B6478">Unrealisierter Gewinn</span><span style="{{ plStyle }}">{{ plTxt }}</span></div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px">
+                <button type="button" onClick="{{ openDep }}" style="height: 44px; border-radius: 12px; border: 0; background: #1E4FD8; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Einzahlen</button>
+                <button type="button" onClick="{{ openWd }}" style="height: 44px; border-radius: 12px; border: 1px solid #D5DCE7; background: #FFFFFF; color: #0A1633; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Auszahlen</button>
+              </div>
+            </section>
+            <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+              <div style="font-size: 16px; font-weight: 600">Aufteilung</div>
+              <div style="display: flex; height: 10px; border-radius: 999px; overflow: hidden; gap: 2px">
+                <sc-for list="{{ alloc }}" as="s" hint-placeholder-count="5"><span style="{{ s.style }}"></span></sc-for>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px">
+                <sc-for list="{{ alloc }}" as="s" hint-placeholder-count="5">
+                  <span style="display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: #5B6478"><span style="{{ s.dot }}"></span>{{ s.name }} <b style="color: #0A1633; font-weight: 600; margin-left: auto">{{ s.pct }}</b></span>
+                </sc-for>
+              </div>
+            </section>
+            <button type="button" onClick="{{ goPika }}" style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 18px; border: 1px solid #D6E0FB; background: #EEF3FF; color: #0A1633; cursor: pointer; text-align: left; font-family: inherit">
+              <span aria-hidden="true" style="flex-shrink: 0; width: 34px; height: 34px; border-radius: 10px; background: #FFFFFF; display: inline-flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 3.5S6 10 6 14.5a6 6 0 0 0 12 0C18 10 12 3.5 12 3.5z" fill="#1E4FD8"></path></svg></span>
+              <span style="flex: 1; font-size: 14px; line-height: 1.4">{{ pikaLine }}</span>
+            </button>
+          </div>
+
+          <section style="grid-column: 1 / -1; background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 8px 0 6px">
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 24px">
+              <div style="font-size: 18px; font-weight: 600">Positionen <span style="color: #5B6478; font-weight: 400">{{ posCount }}</span></div>
+              <div style="display: flex; gap: 2px; background: #E6EAF2; border-radius: 10px; padding: 3px">
+                <sc-for list="{{ sortBtns }}" as="b" hint-placeholder-count="3">
+                  <button type="button" onClick="{{ b.pick }}" aria-pressed="{{ b.pressed }}" style="{{ b.style }}">{{ b.label }}</button>
+                </sc-for>
+              </div>
+            </div>
+            <div style="display: grid; grid-template-columns: minmax(240px, 2.2fr) 0.8fr 1fr 0.9fr 1.1fr 1.4fr 148px; gap: 12px; padding: 10px 24px; font-size: 12px; font-weight: 600; color: #5B6478; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid #E9EDF3">
+              <span>Instrument</span><span style="text-align: right">Anzahl</span><span style="text-align: right">Kurs</span><span style="text-align: right">Heute</span><span style="text-align: right">Wert</span><span style="text-align: right">Gewinn</span><span></span>
+            </div>
+            <sc-for list="{{ posRows }}" as="r" hint-placeholder-count="8">
+              <div data-row="1" style="display: grid; grid-template-columns: minmax(240px, 2.2fr) 0.8fr 1fr 0.9fr 1.1fr 1.4fr 148px; gap: 12px; align-items: center; padding: 10px 24px; border-bottom: 1px solid #F0F3F7; font-size: 14px">
+                <button type="button" onClick="{{ r.open }}" style="display: flex; align-items: center; gap: 12px; border: 0; padding: 0; background: transparent; color: #0A1633; cursor: pointer; text-align: left; font-family: inherit; min-width: 0">
+                  <span style="{{ r.av }}">{{ r.ab }}</span>
+                  <span style="min-width: 0"><span style="display: block; font-size: 15px; font-weight: 600">{{ r.t }}</span><span style="display: block; font-size: 13px; color: #5B6478; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ r.name }}</span></span>
+                </button>
+                <span style="text-align: right">{{ r.q }}</span>
+                <span style="text-align: right"><span style="{{ r.pStyle }}">{{ r.price }}</span></span>
+                <span style="text-align: right"><span style="{{ r.dayStyle }}">{{ r.day }}</span></span>
+                <span style="text-align: right; font-weight: 600">{{ r.val }}</span>
+                <span style="text-align: right"><span style="{{ r.plStyle }}">{{ r.pl }}</span></span>
+                <span style="display: flex; gap: 6px; justify-content: flex-end">
+                  <button type="button" onClick="{{ r.sell }}" style="height: 32px; padding: 0 12px; border-radius: 9px; border: 1px solid #F3C4C9; background: #FFFFFF; color: #D93A49; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Verkaufen</button>
+                  <button type="button" onClick="{{ r.buy }}" style="height: 32px; padding: 0 14px; border-radius: 9px; border: 0; background: #1E4FD8; color: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Kaufen</button>
+                </span>
+              </div>
+            </sc-for>
+          </section>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isMkt }}" hint-placeholder-val="{{ false }}">
+        <div data-k="dMkt" style="display: flex; flex-direction: column; gap: 24px">
+          <div style="display: flex; align-items: flex-end; justify-content: space-between">
+            <div>
+              <h1 style="margin: 0; font-size: 32px; font-weight: 700; letter-spacing: -0.9px">Investieren</h1>
+              <div style="font-size: 15px; color: #5B6478; margin-top: 4px">Aktien, ETFs, Anleihen und Gold von Börsen in den USA, Europa und der Schweiz.</div>
+            </div>
+            <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #5B6478"><span style="width: 8px; height: 8px; border-radius: 50%; background: #0E9F6E"></span>Live · Demo-Kurse</span>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px">
+            <sc-for list="{{ idxRows }}" as="x" hint-placeholder-count="7">
+              <div style="padding: 12px 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E3E8F0; display: flex; flex-direction: column; gap: 3px; min-width: 0">
+                <span style="font-size: 12px; color: #5B6478; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ x.n }}</span>
+                <span style="font-size: 16px; font-weight: 600">{{ x.val }}</span>
+                <span style="{{ x.chStyle }}">{{ x.ch }}</span>
+              </div>
+            </sc-for>
+          </div>
+
+          <sc-if value="{{ showHome }}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; flex-direction: column; gap: 24px">
+              <section style="display: flex; flex-direction: column; gap: 12px">
+                <div style="font-size: 20px; font-weight: 600">Produkte</div>
+                <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+                  <sc-for list="{{ catCards }}" as="k" hint-placeholder-count="6">
+                    <button type="button" onClick="{{ k.pick }}" style="display: flex; align-items: center; gap: 16px; padding: 18px; border-radius: 16px; border: 1px solid #E3E8F0; background: #FFFFFF; color: #0A1633; cursor: pointer; text-align: left; font-family: inherit">
+                      <span style="flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; background: #EAF0FE; color: #1E4FD8; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ k.ic }}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+                      <span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 16px; font-weight: 600">{{ k.title }}</span><span style="font-size: 13px; color: #5B6478">{{ k.sub }}</span></span>
+                    </button>
+                  </sc-for>
+                </div>
+              </section>
+              <section style="display: flex; flex-direction: column; gap: 12px">
+                <div style="font-size: 20px; font-weight: 600">Anlagethemen</div>
+                <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px">
+                  <sc-for list="{{ themeCards }}" as="k" hint-placeholder-count="4">
+                    <button type="button" onClick="{{ k.pick }}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 18px; min-height: 120px; border-radius: 16px; border: 0; background: #0A1633; color: #FFFFFF; cursor: pointer; text-align: left; font-family: inherit">
+                      <span style="font-size: 17px; font-weight: 600">{{ k.title }}</span>
+                      <span style="font-size: 13px; color: #AEB8CC">{{ k.sub }}</span>
+                      <span style="{{ k.chStyle }}">{{ k.ch }}</span>
+                    </button>
+                  </sc-for>
+                </div>
+              </section>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ hasCat }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 14px">
+              <button type="button" onClick="{{ backCat }}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 10px 0 4px; border-radius: 9px; border: 0; background: transparent; color: #1E4FD8; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Produkte</button>
+              <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 28px; align-items: end">
+                <div>
+                  <h2 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.7px">{{ catTitle }}</h2>
+                  <p style="margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: #3B4458">{{ catDesc }}</p>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: #E3E8F0; border: 1px solid #E3E8F0; border-radius: 14px; overflow: hidden">
+                  <sc-for list="{{ catFacts }}" as="f" hint-placeholder-count="3">
+                    <div style="background: #FFFFFF; padding: 12px 14px"><div style="font-size: 12px; color: #5B6478">{{ f.k }}</div><div style="font-size: 14px; font-weight: 600; margin-top: 2px">{{ f.v }}</div></div>
+                  </sc-for>
+                </div>
+              </div>
+              <sc-if value="{{ hasFilters }}" hint-placeholder-val="{{ true }}">
+                <div style="display: flex; gap: 8px">
+                  <sc-for list="{{ catFilters }}" as="c" hint-placeholder-count="4">
+                    <button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.pressed }}" style="{{ c.style }}">{{ c.label }}</button>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </div>
+          </sc-if>
+
+          <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 8px 0 6px">
+            <div style="display: flex; align-items: baseline; justify-content: space-between; padding: 12px 24px"><span style="font-size: 18px; font-weight: 600">{{ mHeading }}</span><span style="font-size: 13px; color: #5B6478">{{ mSubHead }}</span></div>
+            <div style="display: grid; grid-template-columns: minmax(260px, 2.4fr) 1.4fr 1fr 0.9fr 110px 90px; gap: 12px; padding: 10px 24px; font-size: 12px; font-weight: 600; color: #5B6478; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid #E9EDF3">
+              <span>Instrument</span><span>Börse</span><span style="text-align: right">Kurs</span><span style="text-align: right">Heute</span><span style="text-align: center">1 Tag</span><span></span>
+            </div>
+            <sc-for list="{{ mRows }}" as="r" hint-placeholder-count="6">
+              <div data-row="1" style="display: grid; grid-template-columns: minmax(260px, 2.4fr) 1.4fr 1fr 0.9fr 110px 90px; gap: 12px; align-items: center; padding: 10px 24px; border-bottom: 1px solid #F0F3F7; font-size: 14px">
+                <button type="button" onClick="{{ r.open }}" style="display: flex; align-items: center; gap: 12px; border: 0; padding: 0; background: transparent; color: #0A1633; cursor: pointer; text-align: left; font-family: inherit; min-width: 0">
+                  <span style="{{ r.av }}">{{ r.ab }}</span>
+                  <span style="min-width: 0"><span style="display: block; font-size: 15px; font-weight: 600">{{ r.t }} <span style="font-weight: 400; color: #5B6478; font-size: 13px">{{ r.name }}</span></span><span style="display: block; font-size: 12px; color: #8A93A6">{{ r.lab }}</span></span>
+                </button>
+                <span style="color: #3B4458; font-size: 13px">{{ r.exch }}</span>
+                <span style="text-align: right"><span style="{{ r.pStyle }}">{{ r.price }}</span></span>
+                <span style="text-align: right"><span style="{{ r.chStyle }}">{{ r.ch }}</span></span>
+                <span style="display: flex; justify-content: center"><svg width="96" height="30" viewBox="0 0 64 28" preserveAspectRatio="none" aria-hidden="true"><path d="{{ r.spark }}" fill="none" stroke="{{ r.sparkCol }}" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round"></path></svg></span>
+                <span style="display: flex; justify-content: flex-end"><button type="button" onClick="{{ r.buy }}" style="height: 32px; padding: 0 16px; border-radius: 9px; border: 0; background: #1E4FD8; color: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Kaufen</button></span>
+              </div>
+            </sc-for>
+            <sc-if value="{{ mEmpty }}" hint-placeholder-val="{{ false }}">
+              <div style="padding: 32px 24px; text-align: center; color: #5B6478; font-size: 14px">{{ mEmptyText }}</div>
+            </sc-if>
+          </section>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isOrders }}" hint-placeholder-val="{{ false }}">
+        <div data-k="dOrders" style="display: flex; flex-direction: column; gap: 20px">
+          <h1 style="margin: 0; font-size: 32px; font-weight: 700; letter-spacing: -0.9px">Orders</h1>
+          <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start">
+            <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+              <div style="font-size: 18px; font-weight: 600">Offen</div>
+              <sc-for list="{{ openRows }}" as="o" hint-placeholder-count="2">
+                <div style="padding: 14px; border-radius: 14px; border: 1px solid #E3E8F0; display: flex; align-items: center; gap: 14px">
+                  <span style="{{ o.av }}">{{ o.ab }}</span>
+                  <div style="flex: 1; min-width: 0">
+                    <div style="display: flex; align-items: center; gap: 8px"><span style="{{ o.sideStyle }}">{{ o.sideTxt }}</span><span style="font-size: 16px; font-weight: 600">{{ o.title }}</span></div>
+                    <div style="font-size: 13px; color: #5B6478; margin-top: 3px">{{ o.sub }} · {{ o.dist }}</div>
+                  </div>
+                  <button type="button" onClick="{{ o.open }}" style="height: 34px; padding: 0 12px; border-radius: 9px; border: 1px solid #D5DCE7; background: #FFFFFF; color: #0A1633; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Chart</button>
+                  <button type="button" onClick="{{ o.cancel }}" style="height: 34px; padding: 0 12px; border-radius: 9px; border: 1px solid #F3C4C9; background: #FFFFFF; color: #D93A49; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Stornieren</button>
+                </div>
+              </sc-for>
+              <sc-if value="{{ noOpen }}" hint-placeholder-val="{{ false }}">
+                <div style="padding: 24px 10px; text-align: center; color: #5B6478; font-size: 14px">Keine offenen Orders. Limit- und Stop-Loss-Orders erscheinen hier, bis sie ausgeführt werden.</div>
+              </sc-if>
+            </section>
+            <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 20px; display: flex; flex-direction: column">
+              <div style="font-size: 18px; font-weight: 600; margin-bottom: 6px">Verlauf</div>
+              <sc-for list="{{ histRows }}" as="h" hint-placeholder-count="6">
+                <div style="display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid #F0F3F7">
+                  <span style="{{ h.icStyle }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ h.ic }}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+                  <div style="flex: 1; min-width: 0"><div style="font-size: 15px; font-weight: 600">{{ h.title }}</div><div style="{{ h.subStyle }}">{{ h.sub }}</div></div>
+                  <span style="{{ h.amtStyle }}">{{ h.amt }}</span>
+                </div>
+              </sc-for>
+            </section>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isPika }}" hint-placeholder-val="{{ false }}">
+        <div data-k="dPika" style="display: flex; flex-direction: column; gap: 22px">
+          <div style="display: flex; align-items: center; gap: 14px">
+            <span aria-hidden="true" style="width: 52px; height: 52px; border-radius: 14px; background: #EAF0FE; display: inline-flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M12 3.5S6 10 6 14.5a6 6 0 0 0 12 0C18 10 12 3.5 12 3.5z" fill="#1E4FD8"></path></svg></span>
+            <div><h1 style="margin: 0; font-size: 32px; font-weight: 700; letter-spacing: -0.9px">Pika AI</h1><div style="font-size: 14px; color: #5B6478">Analysiert dein Depot · gibt keine Kaufempfehlungen</div></div>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px">
+            <sc-for list="{{ insights }}" as="c" hint-placeholder-count="4">
+              <div style="padding: 18px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E3E8F0; display: flex; flex-direction: column; gap: 6px">
+                <span style="font-size: 13px; color: #5B6478">{{ c.title }}</span>
+                <span style="font-size: 22px; font-weight: 700; letter-spacing: -0.4px; color: #1E4FD8">{{ c.big }}</span>
+                <span style="font-size: 13.5px; line-height: 1.45; color: #3B4458">{{ c.sub }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start">
+            <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+              <div style="font-size: 18px; font-weight: 600">Frag Pika</div>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px">
+                <sc-for list="{{ askChips }}" as="a" hint-placeholder-count="5">
+                  <button type="button" onClick="{{ a.pick }}" aria-pressed="{{ a.pressed }}" style="{{ a.style }}">{{ a.label }}</button>
+                </sc-for>
+              </div>
+              <sc-if value="{{ hasAsk }}" hint-placeholder-val="{{ false }}">
+                <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px">
+                  <div style="align-self: flex-end; max-width: 80%; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: #E6EAF2; font-size: 14px">{{ askQ }}</div>
+                  <div style="max-width: 90%; padding: 12px 14px; border-radius: 16px 16px 16px 4px; background: #EEF3FF; border: 1px solid #D6E0FB; font-size: 14.5px; line-height: 1.5">{{ askA }}</div>
+                </div>
+              </sc-if>
+            </section>
+            <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+              <div style="font-size: 18px; font-weight: 600; margin-bottom: 4px">In 2 Minuten erklärt</div>
+              <sc-for list="{{ learnRows }}" as="l" hint-placeholder-count="4">
+                <div style="border-radius: 12px; border: 1px solid #E3E8F0">
+                  <button type="button" onClick="{{ l.toggle }}" aria-expanded="{{ l.expanded }}" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border: 0; background: transparent; color: #0A1633; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; text-align: left">{{ l.title }}<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="{{ l.rot }}"><path d="M6 9l6 6 6-6" fill="none" stroke="#5B6478" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+                  <sc-if value="{{ l.shown }}" hint-placeholder-val="{{ false }}">
+                    <div style="padding: 0 14px 14px; font-size: 14px; line-height: 1.55; color: #3B4458">{{ l.body }}</div>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </section>
+          </div>
+          <p style="margin: 0; font-size: 12.5px; color: #8A93A6">Pika liefert Informationen, keine Anlageberatung. Die Entscheidungen triffst du.</p>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isAcct }}" hint-placeholder-val="{{ false }}">
+        <div data-k="dAcct" style="display: flex; flex-direction: column; gap: 20px">
+          <div style="display: flex; align-items: center; gap: 16px">
+            <div style="width: 60px; height: 60px; border-radius: 50%; background: #0A1633; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700">AK</div>
+            <div style="flex: 1"><h1 style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -0.8px">Ardit Kola</h1><div style="font-size: 14px; color: #5B6478">Einzelkonto · GUR-204118 · verifiziert</div></div>
+            <button type="button" onClick="{{ logout }}" style="height: 40px; padding: 0 16px; border-radius: 12px; border: 1px solid #D5DCE7; background: #FFFFFF; color: #D93A49; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Abmelden</button>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start">
+            <div style="display: flex; flex-direction: column; gap: 20px">
+              <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+                <div><div style="font-size: 13px; color: #5B6478">Verfügbar in EUR</div><div style="font-size: 30px; font-weight: 700; letter-spacing: -0.8px">{{ cashTxt }}</div></div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
+                  <button type="button" onClick="{{ openDep }}" style="height: 44px; border-radius: 12px; border: 0; background: #1E4FD8; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Einzahlen</button>
+                  <button type="button" onClick="{{ openWd }}" style="height: 44px; border-radius: 12px; border: 1px solid #D5DCE7; background: #FFFFFF; color: #0A1633; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Auszahlen</button>
+                </div>
+              </section>
+              <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+                <div style="font-size: 16px; font-weight: 600; margin-bottom: 4px">Dokumente</div>
+                <button type="button" onClick="{{ makeReport }}" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 12px; border: 1px solid #E3E8F0; background: #FFFFFF; color: #0A1633; font-family: inherit; font-size: 14px; cursor: pointer; text-align: left"><span>Steuerbericht 2026</span><span style="{{ reportStyle }}">{{ reportLabel }}</span></button>
+                <button type="button" onClick="{{ statement }}" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 12px; border: 1px solid #E3E8F0; background: #FFFFFF; color: #0A1633; font-family: inherit; font-size: 14px; cursor: pointer; text-align: left"><span>Monatsauszug · Dezember</span><span style="color: #5B6478; font-size: 13px">PDF</span></button>
+              </section>
+            </div>
+            <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+                <div><div style="font-size: 16px; font-weight: 600">ETF-Sparplan</div><div style="font-size: 13px; color: #5B6478">70% IWDA · 30% EIMI · provisionsfrei</div></div>
+                <button type="button" role="switch" aria-checked="{{ planOnStr }}" aria-label="Sparplan" onClick="{{ planToggle }}" style="{{ planTrack }}"><span style="{{ planKnob }}"></span></button>
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+                <sc-for list="{{ planAmts }}" as="a" hint-placeholder-count="4">
+                  <button type="button" onClick="{{ a.pick }}" aria-pressed="{{ a.pressed }}" style="{{ a.style }}">{{ a.label }}</button>
+                </sc-for>
+              </div>
+              <div style="font-size: 13px; color: #5B6478">{{ planNext }}</div>
+              <div style="border-top: 1px solid #E9EDF3; padding-top: 12px; display: flex; flex-direction: column">
+                <div style="font-size: 16px; font-weight: 600; margin-bottom: 4px">Gebühren</div>
+                <div style="display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #F0F3F7; font-size: 14px"><span style="color: #3B4458">Aktien &amp; ETFs</span><b>1 € pro Order</b></div>
+                <div style="display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #F0F3F7; font-size: 14px"><span style="color: #3B4458">ETF-Sparplan</span><b>€0</b></div>
+                <div style="display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #F0F3F7; font-size: 14px"><span style="color: #3B4458">Währungstausch (USD, CHF)</span><b>0,25 %</b></div>
+                <div style="display: flex; justify-content: space-between; padding: 9px 0; font-size: 14px"><span style="color: #3B4458">Konto, Ein- und Auszahlungen</span><b>€0</b></div>
+              </div>
+            </section>
+            <section style="background: #FFFFFF; border: 1px solid #E3E8F0; border-radius: 18px; padding: 20px; display: flex; flex-direction: column">
+              <div style="font-size: 16px; font-weight: 600; margin-bottom: 4px">Sicherheit</div>
+              <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #F0F3F7; font-size: 14px"><span style="color: #3B4458">Verwahrstelle</span><b style="text-align: right">Interactive Brokers Ireland</b></div>
+              <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #F0F3F7; font-size: 14px"><span style="color: #3B4458">Wertpapiere</span><b style="text-align: right">Getrennt, auf deinen Namen</b></div>
+              <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #F0F3F7; font-size: 14px"><span style="color: #3B4458">AMF-Lizenz (Albanien)</span><b style="text-align: right; color: #B7791F">Antrag läuft</b></div>
+              <sc-for list="{{ switches }}" as="w" hint-placeholder-count="2">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 0; font-size: 14px"><span style="color: #3B4458">{{ w.label }}</span><button type="button" role="switch" aria-checked="{{ w.on }}" aria-label="{{ w.label }}" onClick="{{ w.flip }}" style="{{ w.track }}"><span style="{{ w.knob }}"></span></button></div>
+              </sc-for>
+            </section>
+          </div>
+        </div>
+      </sc-if>
+
+      </div>
+    </sc-if>
+  </main>
+<sc-if value="{{ isOrder }}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 50"><button type="button" onClick="{{ closeOrder }}" aria-label="Order schließen" style="position: absolute; inset: 0; border: 0; padding: 0; background: rgba(10,22,51,0.35); cursor: pointer"></button><div role="dialog" aria-label="{{ oTitle }}" style="position: absolute; top: 0; right: 0; bottom: 0; width: 440px; background: #F4F6FA; display: flex; flex-direction: column; box-shadow: -20px 0 60px rgba(10,22,51,0.18)">
+  <div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px 8px">
+    <button type="button" onClick="{{ closeOrder }}" aria-label="Order schließen" style="width: 40px; height: 40px; border-radius: 12px; border: 1px solid #D5DCE7; background: #FFFFFF; color: #0A1633; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path></svg></button>
+    <span style="{{ oAv }}">{{ oAb }}</span>
+    <div style="flex: 1; min-width: 0"><div style="font-size: 17px; font-weight: 700">{{ oTitle }}</div><div style="{{ oLiveStyle }}">{{ oLive }}</div></div>
+  </div>
+
+  <sc-if value="{{ isEdit }}" hint-placeholder-val="{{ true }}">
+    <div style="flex: 1; overflow-y: auto; padding: 8px 18px 16px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; gap: 4px; background: #E6EAF2; border-radius: 13px; padding: 4px">
+        <sc-for list="{{ sideBtns }}" as="b" hint-placeholder-count="2">
+          <button type="button" onClick="{{ b.pick }}" aria-pressed="{{ b.pressed }}" style="{{ b.style }}">{{ b.label }}</button>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <div style="font-size: 13px; color: #5B6478">Ordertyp</div>
+        <div style="display: flex; gap: 2px; background: #E6EAF2; border-radius: 12px; padding: 3px">
+          <sc-for list="{{ typeBtns }}" as="b" hint-placeholder-count="3">
+            <button type="button" onClick="{{ b.pick }}" aria-pressed="{{ b.pressed }}" style="{{ b.style }}">{{ b.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="padding: 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E3E8F0; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; align-items: center; justify-content: space-between">
+          <span style="font-size: 13px; color: #5B6478">Anzahl (Stück)</span>
+          <span style="font-size: 13px; color: #5B6478">{{ qtyHint }}</span>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between">
+          <button type="button" onClick="{{ qtyDec }}" aria-label="Weniger" style="width: 48px; height: 48px; border-radius: 14px; border: 1px solid #D5DCE7; background: #EEF2F7; color: #0A1633; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path></svg></button>
+          <span style="font-size: 34px; font-weight: 700; letter-spacing: -1px">{{ qty }}</span>
+          <button type="button" onClick="{{ qtyInc }}" aria-label="Mehr" style="width: 48px; height: 48px; border-radius: 14px; border: 1px solid #D5DCE7; background: #EEF2F7; color: #0A1633; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path></svg></button>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+          <sc-for list="{{ qtyChips }}" as="c" hint-placeholder-count="4">
+            <button type="button" onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+
+      <sc-if value="{{ showLim }}" hint-placeholder-val="{{ false }}">
+        <div style="padding: 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E3E8F0; display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; align-items: center; justify-content: space-between"><span style="font-size: 13px; color: #5B6478">{{ limLabel }}</span><span style="font-size: 13px; color: #5B6478">{{ limHint }}</span></div>
+          <div style="display: flex; align-items: center; justify-content: space-between">
+            <button type="button" onClick="{{ limDec }}" aria-label="Kurs senken" style="width: 48px; height: 48px; border-radius: 14px; border: 1px solid #D5DCE7; background: #EEF2F7; color: #0A1633; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path></svg></button>
+            <span style="font-size: 26px; font-weight: 700; letter-spacing: -0.6px">{{ lim }}</span>
+            <button type="button" onClick="{{ limInc }}" aria-label="Kurs erhöhen" style="width: 48px; height: 48px; border-radius: 14px; border: 1px solid #D5DCE7; background: #EEF2F7; color: #0A1633; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path></svg></button>
+          </div>
+          <div style="display: flex; gap: 2px; background: #E6EAF2; border-radius: 11px; padding: 3px">
+            <sc-for list="{{ durBtns }}" as="b" hint-placeholder-count="2">
+              <button type="button" onClick="{{ b.pick }}" aria-pressed="{{ b.pressed }}" style="{{ b.style }}">{{ b.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <div style="padding: 4px 14px; border-radius: 16px; border: 1px solid #E3E8F0">
+        <sc-for list="{{ sumRows }}" as="s" hint-placeholder-count="5">
+          <div style="display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid #E9EDF3; font-size: 14px"><span style="color: #5B6478">{{ s.k }}</span><span style="font-weight: 500">{{ s.v }}</span></div>
+        </sc-for>
+        <div style="display: flex; justify-content: space-between; gap: 10px; padding: 11px 0; font-size: 16px; font-weight: 700"><span>{{ totLabel }}</span><span>{{ totVal }}</span></div>
+      </div>
+      <div style="font-size: 13px; color: #5B6478">{{ cashAfter }}</div>
+      <sc-if value="{{ hasErr }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 13px; border-radius: 14px; background: rgba(217,58,73,0.08); border: 1px solid #F3C4C9">
+          <span style="font-size: 14px; color: #B4232F">{{ err }}</span>
+          <sc-if value="{{ showErrDep }}" hint-placeholder-val="{{ false }}">
+            <button type="button" onClick="{{ openDep }}" style="flex-shrink: 0; height: 34px; padding: 0 12px; border-radius: 10px; border: 0; background: #1E4FD8; color: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer">Einzahlen</button>
+          </sc-if>
+        </div>
+      </sc-if>
+    </div>
+    <div style="padding: 10px 18px 20px; border-top: 1px solid #E9EDF3">
+      <button type="button" onClick="{{ toReview }}" disabled="{{ noReview }}" style="{{ reviewStyle }}">Order prüfen</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isReview }}" hint-placeholder-val="{{ false }}">
+    <div style="flex: 1; overflow-y: auto; padding: 12px 18px 16px; display: flex; flex-direction: column; gap: 16px">
+      <div style="padding: 18px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E3E8F0; display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 13px; color: #5B6478">Du bestätigst</span>
+        <span style="font-size: 26px; font-weight: 700; letter-spacing: -0.6px">{{ rvHead }}</span>
+        <span style="font-size: 14px; color: #3B4458">{{ rvSub }}</span>
+      </div>
+      <div style="padding: 4px 14px; border-radius: 16px; border: 1px solid #E3E8F0">
+        <sc-for list="{{ sumRows }}" as="s" hint-placeholder-count="5">
+          <div style="display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid #E9EDF3; font-size: 14px"><span style="color: #5B6478">{{ s.k }}</span><span style="font-weight: 500">{{ s.v }}</span></div>
+        </sc-for>
+        <div style="display: flex; justify-content: space-between; gap: 10px; padding: 11px 0; font-size: 16px; font-weight: 700"><span>{{ totLabel }}</span><span>{{ totVal }}</span></div>
+      </div>
+      <p style="margin: 0; font-size: 12.5px; line-height: 1.5; color: #5B6478">Die Order geht an Interactive Brokers. Bei einer Market-Order kann der Ausführungskurs leicht abweichen. Der Wert von Anlagen kann fallen.</p>
+    </div>
+    <div style="display: flex; gap: 10px; padding: 10px 18px 20px; border-top: 1px solid #E9EDF3">
+      <button type="button" onClick="{{ backEdit }}" style="width: 110px; height: 54px; border-radius: 14px; border: 1px solid #D5DCE7; background: transparent; color: #0A1633; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Ändern</button>
+      <button type="button" onClick="{{ place }}" style="{{ confirmStyle }}">{{ confirmLabel }}</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+    <div style="flex: 1; padding: 40px 24px 20px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px">
+      <div style="{{ doneIcon }}"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ doneD }}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+      <div style="font-size: 26px; font-weight: 700; letter-spacing: -0.6px">{{ doneTitle }}</div>
+      <div style="font-size: 15px; line-height: 1.5; color: #3B4458; max-width: 300px">{{ doneSub }}</div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px; padding: 10px 18px 22px">
+      <button type="button" onClick="{{ doneToPort }}" style="height: 54px; border-radius: 14px; border: 0; background: #1E4FD8; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">{{ doneCta }}</button>
+      <button type="button" onClick="{{ closeOrder }}" style="height: 48px; border-radius: 14px; border: 1px solid #D5DCE7; background: transparent; color: #0A1633; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Schließen</button>
+    </div>
+  </sc-if>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ sheetOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center">
+  <button type="button" onClick="{{ closeSheet }}" aria-label="Schließen" style="position: absolute; inset: 0; border: 0; padding: 0; background: rgba(10,22,51,0.45); cursor: pointer"></button>
+  <div role="dialog" aria-label="{{ sheetTitle }}" style="position: relative; width: 460px; background: #FFFFFF; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 30px 80px rgba(10,22,51,0.25)">
+    <div style="display: flex; align-items: center; justify-content: space-between"><div style="font-size: 20px; font-weight: 700">{{ sheetTitle }}</div><button type="button" onClick="{{ closeSheet }}" aria-label="Fenster schließen" style="width: 36px; height: 36px; border-radius: 10px; border: 1px solid #D5DCE7; background: #FFFFFF; color: #0A1633; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path></svg></button></div>
+
+    <sc-if value="{{ isDep }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+          <sc-for list="{{ depAmts }}" as="a" hint-placeholder-count="4">
+            <button type="button" onClick="{{ a.pick }}" aria-pressed="{{ a.pressed }}" style="{{ a.style }}">{{ a.label }}</button>
+          </sc-for>
+        </div>
+        <div style="border-radius: 14px; background: #F4F6FA; border: 1px solid #E3E8F0; padding: 4px 14px">
+          <div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #E9EDF3; font-size: 14px"><span style="color: #5B6478">Empfänger</span><span style="font-weight: 600">Gurro Clients · IBKR</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #E9EDF3; font-size: 14px"><span style="color: #5B6478">IBAN</span><span style="font-weight: 600">IE•• IBKR •••• 2041</span></div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; font-size: 14px"><span style="color: #5B6478">Verwendungszweck</span><button type="button" onClick="{{ copyRef }}" style="display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 9px; border: 1px solid #D5DCE7; background: transparent; color: #0A1633; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">GUR-204118<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button></div>
+        </div>
+        <div style="font-size: 13px; line-height: 1.45; color: #5B6478">SEPA Instant kommt meist innerhalb von 10 Sekunden an. Von einer albanischen Bank: 1–2 Werktage.</div>
+        <button type="button" onClick="{{ confirmDep }}" style="height: 54px; border-radius: 14px; border: 0; background: #1E4FD8; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">{{ depLabel }} überwiesen</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isWd }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <div style="font-size: 14px; color: #5B6478">Verfügbar: <b style="color: #0A1633">{{ cashTxt }}</b></div>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+          <sc-for list="{{ wdAmts }}" as="a" hint-placeholder-count="4">
+            <button type="button" onClick="{{ a.pick }}" aria-pressed="{{ a.pressed }}" disabled="{{ a.disabled }}" style="{{ a.style }}">{{ a.label }}</button>
+          </sc-for>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 12px 14px; border-radius: 14px; background: #F4F6FA; border: 1px solid #E3E8F0; font-size: 14px"><span style="color: #5B6478">An</span><span style="font-weight: 600">Deine Bank · IBAN •••• 4417</span></div>
+        <button type="button" onClick="{{ confirmWd }}" disabled="{{ wdDisabled }}" style="{{ wdStyle }}">{{ wdLabel }} auszahlen</button>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</sc-if>
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+  <div role="status" style="position: fixed; right: 28px; bottom: 28px; width: 380px; z-index: 50; padding: 12px 14px; border-radius: 14px; background: #0A1633; color: #F4F6FA; font-size: 14px; font-weight: 500; line-height: 1.4; box-shadow: 0 10px 30px rgba(10,22,51,0.28)">{{ toast }}</div>
+</sc-if>
+</div>
+
+</template>
+<script>
+/* Mini runtime: renders the template with {{ holes }}, sc-if and sc-for, and patches the page in place. */
+class DCLogic {
+  constructor(props) { this.props = props || {}; this.state = {}; }
+  setState(patch) { Object.assign(this.state, typeof patch === 'function' ? patch(this.state) : patch); if (this.__render) this.__render(); }
+}
+(function () {
+  const HOLE = /\{\{\s*([\w.]+)\s*\}\}/g, WHOLE = /^\{\{\s*([\w.]+)\s*\}\}$/;
+  const look = (path, scope) => path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), path.split('.')[0] in scope ? scope : scope.__v);
+  let DARK = false;
+  const BG = { F4F6FA: '#0B0F16', FFFFFF: '#131A25', FFFFFE: '#EEF2F8', FFFFFD: '#2A3447', EEF2F7: '#1B2432', E3E8F0: '#1E2736', E9EDF3: '#1A2230', F0F3F7: '#18202C', EDF0F5: '#18202C', D5DCE7: '#2A3447', E6EAF2: '#1B2432', CBD3E0: '#2A3447', EAF0FE: '#182547', EEF3FF: '#131D36', D6E0FB: '#24335A', F3C4C9: '#4A2530', F7F9FC: '#161D29', '0A1633': '#22304F', '1E4FD8': '#3D6BFF', D93A49: '#E5485B', '0E9F6E': '#1FC28A', '111111': '#2B2F36', '1F2633': '#2A3447', E8ECF3: '#0B0F16' };
+  const FG = { '0A1633': '#EEF2F8', '5B6478': '#8C97AB', '8A93A6': '#6B7689', '3B4458': '#C3CAD6', '7A8498': '#6B7689', A9B1C0: '#3E4859', '1E4FD8': '#7EA2FF', D93A49: '#FF6B7D', '0E9F6E': '#22C891', B4232F: '#FF8796', B7791F: '#F2B544' };
+  const HEX6 = /#([0-9A-Fa-f]{6})\b/g, cache = new Map();
+  const swap = (v, map) => v.replace(HEX6, (m, h) => map[h.toUpperCase()] || m);
+  function dk(name, v) {
+    if (v.indexOf('#') < 0) return v;
+    if (name === 'fill' || name === 'stroke' || name === 'stop-color') return swap(v, FG);
+    if (name !== 'style') return v;
+    let r = cache.get(v);
+    if (r === undefined) { r = v.split(';').map((d) => { const i = d.indexOf(':'); if (i < 0) return d; return d.slice(0, i) + ':' + swap(d.slice(i + 1), d.slice(0, i).trim() === 'color' ? FG : BG); }).join(';'); cache.set(v, r); }
+    return r;
+  }
+  const txt = (v) => (v === undefined || v === null || v === false ? '' : String(v));
+  function listen(el, type, fn) {
+    el.__h = el.__h || {}; el.__t = el.__t || {};
+    el.__h[type] = fn;
+    if (!el.__t[type]) { el.__t[type] = true; el.addEventListener(type, (e) => { const h = el.__h[type]; if (typeof h === 'function') h(e); }); }
+  }
+  function build(node, scope, out) {
+    if (node.nodeType === 3) { out.push(document.createTextNode(node.nodeValue.replace(HOLE, (m, p) => txt(look(p, scope))))); return; }
+    if (node.nodeType !== 1) return;
+    const tag = node.localName;
+    if (tag === 'sc-if') { const m = WHOLE.exec(node.getAttribute('value') || ''); if (m && look(m[1], scope)) node.childNodes.forEach((c) => build(c, scope, out)); return; }
+    if (tag === 'sc-for') {
+      const m = WHOLE.exec(node.getAttribute('list') || ''), as = node.getAttribute('as'), list = m ? look(m[1], scope) : null;
+      (Array.isArray(list) ? list : []).forEach((item) => { const s = Object.create(scope); s[as] = item; node.childNodes.forEach((c) => build(c, s, out)); });
+      return;
+    }
+    const el = node.cloneNode(false);
+    for (const a of Array.from(el.attributes)) el.removeAttribute(a.name);
+    const hs = {};
+    for (const a of Array.from(node.attributes)) {
+      const name = a.name, m = WHOLE.exec(a.value);
+      if (name.indexOf('hint-') === 0) continue;
+      if (name.slice(0, 2) === 'on') { const fn = m ? look(m[1], scope) : null; if (fn) hs[name.slice(2)] = fn; continue; }
+      if (m) {
+        const v = look(m[1], scope);
+        if (name === 'value' && el.localName === 'input') { el.__value = txt(v); continue; }
+        if (v === false || v === undefined || v === null) continue;
+        const sv = v === true ? '' : String(v); el.setAttribute(name, DARK ? dk(name, sv) : sv);
+      } else { const sv = a.value.replace(HOLE, (mm, p) => txt(look(p, scope))); el.setAttribute(name, DARK ? dk(name, sv) : sv); }
+    }
+    el.__h = {}; el.__t = {};
+    Object.keys(hs).forEach((t) => listen(el, t, hs[t]));
+    if (el.__value !== undefined) el.value = el.__value;
+    const kids = [];
+    (node.content || node).childNodes.forEach((c) => build(c, scope, kids));
+    kids.forEach((k) => el.appendChild(k));
+    out.push(el);
+  }
+  function same(l, f) { return l.nodeType === f.nodeType && l.nodeName === f.nodeName && (l.nodeType !== 1 || (l.getAttribute('data-k') || '') === (f.getAttribute('data-k') || '')); }
+  function morph(live, fresh) {
+    for (const a of Array.from(live.attributes)) if (!fresh.hasAttribute(a.name)) live.removeAttribute(a.name);
+    for (const a of Array.from(fresh.attributes)) if (live.getAttribute(a.name) !== a.value) live.setAttribute(a.name, a.value);
+    const h = fresh.__h || {}; live.__h = live.__h || {};
+    Object.keys(live.__h).forEach((t) => { if (!h[t]) live.__h[t] = null; });
+    Object.keys(h).forEach((t) => listen(live, t, h[t]));
+    if (live.localName === 'input' && fresh.__value !== undefined && live.value !== fresh.__value && document.activeElement !== live) live.value = fresh.__value;
+    patch(live, Array.from(fresh.childNodes));
+  }
+  function patch(parent, fresh) {
+    const cur = Array.from(parent.childNodes);
+    fresh.forEach((f, i) => {
+      const l = cur[i];
+      if (!l) parent.appendChild(f);
+      else if (!same(l, f)) parent.replaceChild(f, l);
+      else if (f.nodeType === 3) { if (l.nodeValue !== f.nodeValue) l.nodeValue = f.nodeValue; }
+      else morph(l, f);
+    });
+    for (let i = fresh.length; i < cur.length; i++) parent.removeChild(cur[i]);
+  }
+  window.mountDC = function (Comp, root, tpls, props) {
+    const c = new Comp(props), mq = window.matchMedia('(min-width: 1024px)'); let queued = false, mode = null;
+    const draw = () => {
+      queued = false;
+      const m = mq.matches ? 'd' : 'm';
+      if (m !== mode) { mode = m; root.innerHTML = ''; document.body.classList.remove('mode-m', 'mode-d'); document.body.classList.add('mode-' + m); }
+      const dark = c.state.theme === 'dark';
+      if (dark !== DARK || !document.body.classList.contains(dark ? 'theme-dark' : 'theme-light')) { DARK = dark; document.body.classList.toggle('theme-dark', dark); document.body.classList.toggle('theme-light', !dark); try { localStorage.setItem('gurro-theme', dark ? 'dark' : 'light'); } catch (e) {} const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute('content', dark ? '#0B0F16' : '#F4F6FA'); }
+      const vals = c.renderVals(), out = [], scope = { __v: vals };
+      tpls[m].content.childNodes.forEach((n) => build(n, scope, out));
+      patch(root, out.filter((n) => n.nodeType === 1));
+    };
+    c.__render = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
+    if (mq.addEventListener) mq.addEventListener('change', c.__render); else mq.addListener(c.__render);
+    draw();
+    return c;
+  };
+})();
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const st = props.start || 'port';
+    this.RG = { '1D': { n: 48, s: 0.35, days: 0 }, '1J': { n: 36, s: 0.6, days: 7 }, '1M': { n: 31, s: 1, days: 30 }, '1V': { n: 53, s: 3, days: 365 }, '5V': { n: 61, s: 6, days: 1826 }, 'Max': { n: 61, s: 5, days: 730 } };
+    const iS = { bg: '#1F2633', fg: '#FFFFFF', ab: 'iS' };
+    this.I = {
+      AAPL: { n: 'Apple', full: 'Apple Inc.', k: 'stock', x: 'NASDAQ', c: 'USD', p: 248.30, pc: 245.10, v: 0.012, pf: [1.8, 4.2, 14.6, 88], lo: 169.21, hi: 260.10, bg: '#111111', fg: '#FFFFFF', ab: 'A', sec: 'Technologie', cap: '3,71 Bio. $', pe: '33,1', dy: '0,42 %', us: 1, about: 'iPhone, Mac und Dienste wie App Store und iCloud. Rund die Hälfte des Umsatzes kommt vom iPhone.' },
+      MSFT: { n: 'Microsoft', full: 'Microsoft Corp.', k: 'stock', x: 'NASDAQ', c: 'USD', p: 512.40, pc: 515.80, v: 0.011, pf: [-1.2, -3.1, 12.4, 131], lo: 344.79, hi: 555.45, bg: '#2B7DE9', fg: '#FFFFFF', ab: 'M', sec: 'Technologie', cap: '3,81 Bio. $', pe: '35,8', dy: '0,65 %', us: 1, about: 'Windows, Office und Azure. Das meiste Wachstum kommt aus dem Cloud-Geschäft.' },
+      NVDA: { n: 'NVIDIA', full: 'NVIDIA Corp.', k: 'stock', x: 'NASDAQ', c: 'USD', p: 186.20, pc: 181.35, v: 0.02, pf: [4.9, 7.5, 38.2, 1140], lo: 86.62, hi: 212.19, bg: '#76B900', fg: '#0B0F16', ab: 'N', sec: 'Halbleiter', cap: '4,53 Bio. $', pe: '52,4', dy: '0,02 %', us: 1, about: 'Grafikchips (GPUs), die Rechenzentren und künstliche Intelligenz antreiben.' },
+      TSLA: { n: 'Tesla', full: 'Tesla Inc.', k: 'stock', x: 'NASDAQ', c: 'USD', p: 412.50, pc: 423.90, v: 0.026, pf: [-6.3, -8.9, 9.8, 48], lo: 214.25, hi: 488.54, bg: '#E31937', fg: '#FFFFFF', ab: 'T', sec: 'Automobil', cap: '1,33 Bio. $', pe: '168,0', dy: '–', us: 1, about: 'Elektroautos, Batterien für Haus und Netz sowie Software für autonomes Fahren.' },
+      GOOGL: { n: 'Alphabet', full: 'Alphabet Inc. (A)', k: 'stock', x: 'NASDAQ', c: 'USD', p: 231.80, pc: 229.40, v: 0.013, pf: [1.1, 5.6, 31.5, 162], lo: 140.53, hi: 256.70, bg: '#4285F4', fg: '#FFFFFF', ab: 'G', sec: 'Kommunikation', cap: '2,81 Bio. $', pe: '24,6', dy: '0,36 %', us: 1, about: 'Google Search, YouTube, Android und Google Cloud. Der Großteil des Gewinns stammt aus Werbung.' },
+      AMZN: { n: 'Amazon', full: 'Amazon.com Inc.', k: 'stock', x: 'NASDAQ', c: 'USD', p: 228.60, pc: 227.95, v: 0.013, pf: [0.6, 2.4, 6.9, 41], lo: 161.38, hi: 242.52, bg: '#FF9900', fg: '#0B0F16', ab: 'Am', sec: 'Handel & Cloud', cap: '2,44 Bio. $', pe: '35,2', dy: '–', us: 1, about: 'Onlinehandel und AWS, die größte Cloud der Welt, die den Großteil des Gewinns bringt.' },
+      ASML: { n: 'ASML', full: 'ASML Holding N.V.', k: 'stock', x: 'Euronext Amsterdam', c: 'EUR', p: 842.10, pc: 829.60, v: 0.016, pf: [3.2, 9.4, 22.1, 93], lo: 508.40, hi: 882.00, bg: '#10069F', fg: '#FFFFFF', ab: 'AS', sec: 'Halbleiter', cap: '331 Mrd. €', pe: '34,7', dy: '0,76 %', us: 0, about: 'Weltweit einziger Hersteller von EUV-Maschinen für die modernsten Chips. Sitz in den Niederlanden.' },
+      MC: { n: 'LVMH', full: 'LVMH Moët Hennessy Louis Vuitton', k: 'stock', x: 'Euronext Paris', c: 'EUR', p: 612.40, pc: 618.90, v: 0.013, pf: [-1.9, -4.6, -8.4, 21], lo: 437.00, hi: 742.10, bg: '#1C1C1C', fg: '#E9D8A6', ab: 'LV', sec: 'Luxus', cap: '306 Mrd. €', pe: '26,3', dy: '2,12 %', us: 0, about: 'Der größte Luxuskonzern: Louis Vuitton, Dior, Moët, Tiffany und über 70 weitere Marken.' },
+      NESN: { n: 'Nestlé', full: 'Nestlé S.A.', k: 'stock', x: 'SIX Swiss Exchange', c: 'CHF', p: 81.40, pc: 81.02, v: 0.007, pf: [0.4, -1.8, -11.2, -24], lo: 72.82, hi: 101.08, bg: '#8A99AD', fg: '#0B0F16', ab: 'Ne', sec: 'Nahrungsmittel', cap: '211 Mrd. CHF', pe: '18,9', dy: '3,75 %', us: 0, about: 'Der größte Lebensmittelkonzern der Welt: Nescafé, KitKat, Purina. Sitz in Vevey, Schweiz.' },
+      NOVN: { n: 'Novartis', full: 'Novartis AG', k: 'stock', x: 'SIX Swiss Exchange', c: 'CHF', p: 98.70, pc: 99.40, v: 0.008, pf: [-0.9, 1.3, 6.2, 18], lo: 84.60, hi: 112.04, bg: '#0460A9', fg: '#FFFFFF', ab: 'No', sec: 'Pharma', cap: '197 Mrd. CHF', pe: '14,2', dy: '3,55 %', us: 0, about: 'Innovative Medikamente für Herz, Krebs und Immunologie. Sitz in Basel.' },
+      IWDA: Object.assign({ n: 'MSCI World', full: 'iShares Core MSCI World UCITS ETF (Acc)', k: 'etf', lab: 'ETF', cls: 'eq', x: 'Euronext Amsterdam', c: 'EUR', p: 108.42, pc: 107.95, v: 0.006, pf: [1.0, 2.6, 15.8, 74], lo: 88.10, hi: 110.24, ter: '0,20 %', terN: 0.20, isin: 'IE00B4L5Y983', aum: '> 80 Mrd. $', cnt: '≈ 1.300 Unternehmen', dist: 'Thesaurierend', rep: 'Physisch', dom: 'Irland', us: 0.72, about: 'Große und mittlere Unternehmen aus 23 Industrieländern mit einem einzigen Kauf.' }, iS),
+      CSPX: Object.assign({ n: 'S&P 500', full: 'iShares Core S&P 500 UCITS ETF (Acc)', k: 'etf', lab: 'ETF', cls: 'eq', x: 'London SE', c: 'USD', p: 689.20, pc: 684.35, v: 0.007, pf: [1.2, 3.0, 17.9, 92], lo: 540.30, hi: 701.50, ter: '0,07 %', terN: 0.07, isin: 'IE00B5BMR087', aum: '> 80 Mrd. $', cnt: '≈ 500 Unternehmen', dist: 'Thesaurierend', rep: 'Physisch', dom: 'Irland', us: 1, about: 'Die 500 größten US-Unternehmen zu einer der niedrigsten jährlichen Kosten am Markt.' }, iS),
+      EIMI: Object.assign({ n: 'Schwellenländer', full: 'iShares Core MSCI EM IMI UCITS ETF (Acc)', k: 'etf', lab: 'ETF', cls: 'eq', x: 'London SE', c: 'USD', p: 41.85, pc: 41.62, v: 0.008, pf: [0.8, 3.9, 19.4, 31], lo: 33.40, hi: 42.60, ter: '0,18 %', terN: 0.18, isin: 'IE00BKM4GZ66', aum: '> 15 Mrd. $', cnt: '≈ 3.000 Unternehmen', dist: 'Thesaurierend', rep: 'Physisch', dom: 'Irland', us: 0, about: 'Unternehmen aus China, Indien, Taiwan, Südkorea, Brasilien und mehr: die am schnellsten wachsenden Volkswirtschaften.' }, iS),
+      IEGA: Object.assign({ n: '€-Anleihen', full: 'iShares Core € Govt Bond UCITS ETF (Dist)', k: 'etf', lab: 'ETF', cls: 'bond', x: 'Euronext Amsterdam', c: 'EUR', p: 104.85, pc: 104.91, v: 0.002, pf: [-0.1, 0.3, 2.1, -9.8], lo: 101.20, hi: 106.40, ter: '0,07 %', terN: 0.07, isin: 'IE00B4WXJJ64', aum: '> 5 Mrd. €', cnt: '≈ 350 Anleihen', dist: '2-mal pro Jahr', rep: 'Physisch', dom: 'Irland', us: 0, about: 'Staatsanleihen aus der Eurozone. Sie schwanken wenig und stabilisieren das Depot, wenn Aktien fallen.' }, iS),
+      AGGH: Object.assign({ n: 'Globale Anleihen', full: 'iShares Core Global Aggregate Bond UCITS ETF EUR Hedged (Acc)', k: 'etf', lab: 'ETF', cls: 'bond', x: 'Euronext Amsterdam', c: 'EUR', p: 4.98, pc: 4.99, v: 0.002, pf: [-0.2, 0.4, 2.8, -6.5], lo: 4.78, hi: 5.06, ter: '0,10 %', terN: 0.10, isin: 'IE00BDBRDM35', aum: '> 5 Mrd. $', cnt: '> 10.000 Anleihen', dist: 'Thesaurierend', rep: 'Physisch (Sampling)', dom: 'Irland', us: 0.4, about: 'Staats- und Unternehmensanleihen aus aller Welt, Währungsrisiko in Euro abgesichert.' }, iS),
+      IEAC: Object.assign({ n: '€-Unternehmensanleihen', full: 'iShares Core € Corp Bond UCITS ETF (Dist)', k: 'etf', lab: 'ETF', cls: 'bond', x: 'Euronext Amsterdam', c: 'EUR', p: 121.40, pc: 121.32, v: 0.0025, pf: [0.1, 0.6, 4.1, -2.3], lo: 116.90, hi: 122.10, ter: '0,20 %', terN: 0.20, isin: 'IE00B3F81R35', aum: '> 5 Mrd. €', cnt: '≈ 3.500 Anleihen', dist: '2-mal pro Jahr', rep: 'Physisch (Sampling)', dom: 'Irland', us: 0, about: 'Anleihen großer europäischer Unternehmen mit Investment-Grade-Rating (BBB und besser).' }, iS),
+      SGLD: { n: 'Physisches Gold', full: 'Invesco Physical Gold ETC', k: 'etf', lab: 'ETC', cls: 'gold', x: 'London SE', c: 'USD', p: 395.60, pc: 392.10, v: 0.009, pf: [1.6, 6.8, 48.5, 128], lo: 262.40, hi: 402.80, bg: '#0A3D91', fg: '#FFFFFF', ab: 'IV', ter: '0,12 %', terN: 0.12, isin: 'IE00B579F325', aum: '> 15 Mrd. $', cnt: 'Goldbarren', dist: 'Keine Dividende', rep: 'Gold im Tresor', dom: 'Irland', us: 0, about: 'Jeder Anteil ist durch physisches Gold in einem Londoner Tresor gedeckt.' }
+    };
+    const px = {}, sel = st === 'asset' ? 'NVDA' : st === 'order' ? 'AAPL' : null;
+    Object.keys(this.I).forEach((t) => { px[t] = this.I[t].p; });
+    this.state = {
+      tab: ['mkt', 'orders', 'pika', 'acct'].indexOf(st) >= 0 ? st : st === 'asset' || st === 'order' || st === 'cat' ? 'mkt' : 'port',
+      sel, ord: null, px, dir: {},
+      idx: [{ n: 'S&P 500', v: 6842.10, ch: 0.58 }, { n: 'Nasdaq 100', v: 25410.50, ch: 0.91 }, { n: 'Euro Stoxx 50', v: 5712.40, ch: -0.22 }, { n: 'DAX', v: 24381.70, ch: 0.14 }, { n: 'SMI', v: 12940.20, ch: -0.31 }, { n: 'Gold · $/oz', v: 4210.50, ch: 0.82 }, { n: 'EUR/USD', v: 1.1620, ch: -0.08, d: 4 }],
+      hold: { IWDA: { q: 42.37, a: 92.10 }, CSPX: { q: 6, a: 598.40 }, EIMI: { q: 60.84, a: 36.10 }, IEGA: { q: 20, a: 103.40 }, SGLD: { q: 8, a: 281.50 }, AAPL: { q: 5, a: 212.00 }, ASML: { q: 2, a: 655.00 }, NESN: { q: 10, a: 86.90 } },
+      cash: 1240.55, fees: 20.85,
+      open: [{ id: 1, t: 'NVDA', side: 'buy', type: 'lmt', q: 4, lim: 178.00, dur: 'Bis auf Widerruf', when: '29. Dez.' }, { id: 2, t: 'ASML', side: 'sell', type: 'lmt', q: 1, lim: 900.00, dur: 'Bis auf Widerruf', when: '18. Dez.' }],
+      hist: [
+        { k: 'div', when: '15. Dez. 2026', title: 'Dividende · IEGA', sub: '20 Stück × 0,92 €', amt: 18.40 },
+        { k: 'plan', when: '1. Dez. 2026', title: 'Sparplan', sub: 'IWDA 1,31 · EIMI 1,63 Stück', amt: -200 },
+        { k: 'dep', when: '28. Nov. 2026', title: 'SEPA-Einzahlung', sub: 'Von IBAN •••• 4417', amt: 250 },
+        { k: 'buy', when: '14. Nov. 2026', title: 'Gekauft 2 ASML @ 655,00 €', sub: 'Provision 1,00 €', amt: -1311 },
+        { k: 'sell', when: '3. Nov. 2026', title: 'Verkauft 3 TSLA @ 401,20 $', sub: 'Gewinn +112,40 € · Gebühr 3,59 €', amt: 1032.23 },
+        { k: 'plan', when: '1. Nov. 2026', title: 'Sparplan', sub: 'IWDA 1,36 · EIMI 1,71 Stück', amt: -200 }
+      ],
+      watch: ['NVDA', 'MSFT', 'TSLA', 'MC', 'IWDA'],
+      mtab: 'watch', cat: st === 'cat' ? 'stock' : null, cf: 'all', q: '', sort: 'val', otab: 'open',
+      pr: '1M', ar: '1D', phov: null, ahov: null,
+      hide: false, sheet: null, dep: 250, wd: 100,
+      plan: { on: true, m: 200 }, report: 'idle', ask: null, learn: null,
+      faceid: true, alerts: true, toast: '', theme: props.theme === 'dark' ? 'dark' : 'light'
+    };
+    if (st === 'order') this.state.ord = Object.assign(this.newOrd('AAPL', 'buy', px.AAPL), { qty: 3 });
+    this.bt = setTimeout(() => this.beat(), 2400);
+  }
+  componentWillUnmount() { this.dead = true; clearTimeout(this.bt); clearTimeout(this.tt); clearTimeout(this.rt); clearTimeout(this.dt); }
+
+  beat() {
+    if (this.dead) return;
+    const S = this.state, px = Object.assign({}, S.px), dir = {}, keys = Object.keys(px);
+    for (let j = 0; j < 5; j++) {
+      const t = keys[Math.floor(Math.random() * keys.length)];
+      const np = px[t] * (1 + (Math.random() - 0.5) * 2 * this.I[t].v * 0.09);
+      dir[t] = np >= px[t] ? 1 : -1; px[t] = np;
+    }
+    const idx = S.idx.map((x) => { const m = (Math.random() - 0.5) * 0.0007; return Object.assign({}, x, { v: x.v * (1 + m), ch: x.ch + m * 100 }); });
+    let st = { hold: S.hold, cash: S.cash, hist: S.hist, fees: S.fees }; const keep = [], msgs = [];
+    S.open.forEach((o) => {
+      const p = px[o.t];
+      const hit = o.type === 'lmt' ? (o.side === 'buy' ? p <= o.lim : p >= o.lim) : p <= o.lim;
+      const can = o.side === 'buy' ? st.cash >= o.q * o.lim * this.fx(this.I[o.t].c) + 2 : st.hold[o.t] && st.hold[o.t].q >= o.q;
+      if (hit && can) { st = Object.assign(st, this.exec(st, o.t, o.side, o.q, o.type === 'lmt' ? o.lim : p)); msgs.push((o.side === 'buy' ? 'Gekauft: ' : 'Verkauft: ') + o.q + ' ' + o.t); }
+      else keep.push(o);
+    });
+    this.setState(Object.assign({ px, dir, idx, open: keep }, st));
+    if (msgs.length) this.toast('Order ausgeführt · ' + msgs.join(', '));
+    this.bt = setTimeout(() => this.beat(), 2600);
+  }
+  toast(msg) { clearTimeout(this.tt); this.setState({ toast: msg }); this.tt = setTimeout(() => this.setState({ toast: '' }), 2800); }
+  fmt(n, d) { const s = Math.abs(n).toFixed(d === undefined ? 2 : d); const parts = s.split('.'); return (n < 0 && Number(s) !== 0 ? '−' : '') + parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (parts[1] ? ',' + parts[1] : ''); }
+  sym(c) { return c === 'USD' ? '$' : c === 'CHF' ? 'CHF ' : '€'; }
+  money(n, c, d) { return (n < 0 ? '−' : '') + this.sym(c || 'EUR') + this.fmt(Math.abs(n), d); }
+  sgn(n, c, d) { return (n < 0 ? '−' : '+') + this.sym(c || 'EUR') + this.fmt(Math.abs(n), d); }
+  pct(n, d) { return (n < 0 ? '−' : '+') + this.fmt(Math.abs(n), d === undefined ? 2 : d) + '%'; }
+  fx(c) { return c === 'USD' ? 0.8606 : c === 'CHF' ? 1.0695 : 1; }
+  pstep(p) { return p >= 100 ? 0.5 : p >= 20 ? 0.1 : 0.01; }
+  snap(x, p) { const s = this.pstep(p); return Math.round(Math.round(x / s) * s * 100) / 100; }
+  now() { const d = new Date(); return 'Heute ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+  newOrd(t, side, p) { return { t, side, type: 'mkt', qty: 1, lim: this.snap(p * (side === 'buy' ? 0.99 : 1.01), p), dur: 'gtc', step: 'edit' }; }
+  rng(seed) {
+    let a = 7; for (let i = 0; i < seed.length; i++) a = (a * 31 + seed.charCodeAt(i)) | 0;
+    return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  walk(seed, n, start, end, vol) {
+    const r = this.rng(seed), w = [0];
+    for (let i = 1; i < n; i++) w.push(w[i - 1] + (r() + r() + r() - 1.5));
+    const last = w[n - 1];
+    return w.map((x, i) => { const t = i / (n - 1); return Math.max(start * 0.05, start + (end - start) * t + start * vol * (x - last * t)); });
+  }
+  iser(t, rg) {
+    const a = this.I[t], p = this.state.px[t];
+    const start = rg === '1D' ? a.pc : p / (1 + a.pf[['1J', '1M', '1V', '5V'].indexOf(rg)] / 100);
+    return this.walk(t + rg, this.RG[rg].n, start, p, a.v * this.RG[rg].s);
+  }
+  path(vals, W, H, pad, extra) {
+    let mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals);
+    if (extra !== null && extra !== undefined) { mn = Math.min(mn, extra); mx = Math.max(mx, extra); }
+    const span = mx - mn || 1, y = (v) => pad + (1 - (v - mn) / span) * (H - 2 * pad);
+    const pts = vals.map((v, i) => [(i / (vals.length - 1)) * W, y(v)]);
+    const line = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('');
+    return { pts, line, area: line + 'L' + W + ' ' + H + 'L0 ' + H + 'Z', y };
+  }
+  when(rg, t, usd) {
+    if (rg === '1D') { const m = Math.round((usd ? 930 : 540) + t * (usd ? 390 : 510)); return 'Heute ' + String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }
+    const M = ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sep.', 'Okt.', 'Nov.', 'Dez.'];
+    const d = new Date(Date.UTC(2026, 11, 31) - Math.round((1 - t) * this.RG[rg].days) * 864e5);
+    return d.getUTCDate() + '. ' + M[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+  }
+  exec(S, t, side, q, price) {
+    const a = this.I[t], f = this.fx(a.c), eur = q * price * f, fee = 1 + (a.c !== 'EUR' ? eur * 0.0025 : 0);
+    const hold = Object.assign({}, S.hold); let cash = S.cash, sub = 'Gebühr ' + this.money(fee);
+    if (side === 'buy') { const h = hold[t], nq = (h ? h.q : 0) + q; hold[t] = { q: Math.round(nq * 100) / 100, a: h ? (h.q * h.a + q * price) / nq : price }; cash -= eur + fee; }
+    else { const h = hold[t], rq = Math.round((h.q - q) * 100) / 100; sub = 'Gewinn ' + this.sgn((price - h.a) * q * f - fee) + ' · Gebühr ' + this.money(fee); if (rq <= 0) delete hold[t]; else hold[t] = { q: rq, a: h.a }; cash += eur - fee; }
+    const hist = [{ k: side, when: this.now(), title: (side === 'buy' ? 'Gekauft ' : 'Verkauft ') + q + ' ' + t + ' @ ' + this.money(price, a.c), sub, amt: side === 'buy' ? -(eur + fee) : eur - fee }].concat(S.hist);
+    return { hold, cash, hist, fees: S.fees + fee };
+  }
+  openAsset(t) { this.setState({ sel: t, ahov: null, ar: '1D' }); }
+  openOrder(t, side) { this.setState({ ord: this.newOrd(t, side, this.state.px[t]) }); }
+  setOrd(patch) { this.setState({ ord: Object.assign({}, this.state.ord, patch) }); }
+
+  renderVals() {
+    const S = this.state, I = this.I;
+    const UP = '#0E9F6E', DN = '#D93A49', TX = '#0A1633', GD = '#1E4FD8';
+    const col = (n) => (n >= 0 ? UP : DN);
+    const pill = (n) => 'display: inline-flex; align-items: center; justify-content: flex-end; height: 22px; padding: 0 7px; border-radius: 7px; font-size: 13px; font-weight: 600; ' + (n >= 0 ? 'color: #0E9F6E; background: rgba(14,159,110,0.10);' : 'color: #D93A49; background: rgba(217,58,73,0.08);');
+    const H = (s) => (S.hide ? '€ ••••' : s);
+    const av = (t, sz) => { const a = I[t]; return 'flex-shrink: 0; width: ' + sz + 'px; height: ' + sz + 'px; border-radius: ' + (a.k === 'etf' ? 11 : sz / 2) + 'px; background: ' + a.bg + '; color: ' + a.fg + '; display: inline-flex; align-items: center; justify-content: center; font-size: ' + Math.round(sz * 0.36) + 'px; font-weight: 700; letter-spacing: -0.3px'; };
+    const seg = (on) => 'flex: 1; height: 34px; padding: 0 8px; border: 0; border-radius: 9px; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; ' + (on ? 'background: #FFFFFD; color: #0A1633; box-shadow: 0 1px 3px rgba(10,22,51,0.14);' : 'background: transparent; color: #5B6478;');
+    const rchip = (on) => 'height: 32px; min-width: 50px; padding: 0 10px; border-radius: 999px; border: 0; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; ' + (on ? 'background: #1E4FD8; color: #FFFFFF;' : 'background: transparent; color: #5B6478;');
+    const pchip = (on, dis) => 'height: 40px; padding: 0 6px; border-radius: 11px; font-family: inherit; font-size: 14px; font-weight: 600; cursor: ' + (dis ? 'not-allowed' : 'pointer') + '; ' + (dis ? 'background: transparent; color: #8A93A6; border: 1px solid #E3E8F0;' : on ? 'background: rgba(30,79,216,0.09); color: #1E4FD8; border: 1px solid #1E4FD8;' : 'background: #EEF2F7; color: #0A1633; border: 1px solid #D5DCE7;');
+    const qf = (q) => (Number.isInteger(q) ? String(q) : this.fmt(q, 2));
+    const flash = (t) => 'color: ' + (S.dir[t] === 1 ? UP : S.dir[t] === -1 ? DN : TX) + '; transition: color 0.5s';
+    const sw = (on) => ({ track: 'width: 48px; height: 28px; flex-shrink: 0; box-sizing: border-box; border-radius: 999px; border: 0; padding: 3px; cursor: pointer; display: flex; justify-content: ' + (on ? 'flex-end' : 'flex-start') + '; background: ' + (on ? GD : '#CBD3E0'), knob: 'width: 22px; height: 22px; border-radius: 50%; background: #FFFFFE; box-shadow: 0 1px 2px rgba(10,22,51,0.25)' });
+    const scrub = (key, n) => (e) => { const b = e.currentTarget.getBoundingClientRect(); const x = Math.min(Math.max(0, (e.clientX - b.left) / b.width), 1); this.setState({ [key]: Math.round(x * (n - 1)) }); };
+
+    const rows = Object.keys(S.hold).map((t) => { const h = S.hold[t], a = I[t], p = S.px[t], f = this.fx(a.c); return { t, a, q: h.q, avg: h.a, p, val: h.q * p * f, cost: h.q * h.a * f }; });
+    const inv = rows.reduce((s, r) => s + r.val, 0), cost = rows.reduce((s, r) => s + r.cost, 0);
+    const day = rows.reduce((s, r) => s + r.q * (r.p - r.a.pc) * this.fx(r.a.c), 0);
+    const total = inv + S.cash, pl = inv - cost;
+
+    const PR = { '1D': day / Math.max(1, total - day), '1J': 0.011, '1M': 0.027, '1V': 0.142, 'Max': 0.36 };
+    const PL = { '1D': 'heute', '1J': '1 Woche', '1M': '1 Monat', '1V': '1 Jahr', 'Max': 'seit Eröffnung' };
+    const pn = this.RG[S.pr].n, pser = this.walk('port' + S.pr, pn, total / (1 + PR[S.pr]), total, 0.005 * this.RG[S.pr].s);
+    const pg = this.path(pser, 354, 130, 10), ph = S.phov === null ? null : Math.min(S.phov, pn - 1), pi = ph === null ? pn - 1 : ph;
+    const pd = pser[pi] - pser[0];
+
+    const pgD = this.path(pser, 800, 260, 16), pD = pgD.pts[pi];
+    const dot = (x, y, W, Hh, c) => 'position: absolute; left: ' + (x / W * 100).toFixed(2) + '%; top: ' + (y / Hh * 100).toFixed(2) + '%; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; box-sizing: border-box; border-radius: 50%; background: ' + c + '; border: 2px solid #FFFFFF; box-shadow: 0 0 0 1px ' + c + '; pointer-events: none';
+    const guide = (x, W, on) => 'position: absolute; top: 0; bottom: 0; left: ' + (x / W * 100).toFixed(2) + '%; width: 0; border-left: 1px dashed #5B6478; opacity: ' + (on ? 0.6 : 0) + '; pointer-events: none';
+    const CL = [['etfq', 'Aktien-ETFs', '#1E4FD8'], ['stock', 'Aktien', '#0A1633'], ['bond', 'Anleihen', '#8FA9EE'], ['gold', 'Gold', '#C9A24D'], ['cash', 'Cash', '#CBD3E0']];
+    const clsOf = (a) => (a.k === 'stock' ? 'stock' : a.cls === 'bond' ? 'bond' : a.cls === 'gold' ? 'gold' : 'etfq');
+    const by = { cash: S.cash }; rows.forEach((r) => { const c = clsOf(r.a); by[c] = (by[c] || 0) + r.val; });
+    const alloc = CL.filter((c) => by[c[0]] > 0).map((c) => ({ key: c[0], name: c[1], pct: Math.round(by[c[0]] / total * 100) + '%', dot: 'width: 9px; height: 9px; border-radius: 3px; background: ' + c[2] + '; flex-shrink: 0', style: 'height: 100%; width: ' + (by[c[0]] / total * 100).toFixed(2) + '%; background: ' + c[2] }));
+
+    const mval = (r) => (S.sort === 'pl' ? (r.val / r.cost - 1) * 100 : (r.p / r.a.pc - 1) * 100);
+    const sorted = rows.slice().sort((x, y) => (S.sort === 'val' ? y.val - x.val : mval(y) - mval(x)));
+    const posRows = sorted.map((r) => { const m = mval(r); const dc = (r.p / r.a.pc - 1) * 100, plv = r.val - r.cost; return { t: r.t, ab: r.a.ab, av: av(r.t, 40), name: r.a.n, sub: qf(r.q) + ' Stück · ' + this.money(r.p, r.a.c), val: H(this.money(r.val)), metric: this.pct(m), mStyle: pill(m), open: () => this.openAsset(r.t), q: qf(r.q), price: this.money(r.p, r.a.c), pStyle: 'font-weight: 500; ' + flash(r.t), day: this.pct(dc), dayStyle: 'font-weight: 600; color: ' + col(dc), pl: S.hide ? '••••' : this.sgn(plv) + ' (' + this.pct(plv / r.cost * 100) + ')', plStyle: 'font-weight: 600; color: ' + col(plv), buy: () => this.openOrder(r.t, 'buy'), sell: () => this.openOrder(r.t, 'sell') }; });
+
+    const usPct = inv ? Math.round(rows.reduce((s, r) => s + r.val * (r.a.us || 0), 0) / inv * 100) : 0;
+    const top = rows.slice().sort((x, y) => y.val - x.val)[0];
+    const topW = top ? Math.round(top.val / inv * 100) : 0;
+    const ccy = {}; rows.forEach((r) => { ccy[r.a.c] = (ccy[r.a.c] || 0) + r.val; });
+    const ccyTxt = ['EUR', 'USD', 'CHF'].filter((c) => ccy[c]).map((c) => c + ' ' + Math.round(ccy[c] / inv * 100) + '%').join(' · ');
+    const etfs = rows.filter((r) => r.a.k === 'etf'), etfV = etfs.reduce((s, r) => s + r.val, 0);
+    const wTer = etfV ? etfs.reduce((s, r) => s + r.val * r.a.terN, 0) / etfV : 0;
+
+    const all = Object.keys(I), q = S.q.trim().toLowerCase();
+    const dch = (t) => (S.px[t] / I[t].pc - 1) * 100;
+    const region = (t) => (I[t].c === 'USD' ? 'US' : I[t].c === 'CHF' ? 'CH' : 'EU');
+    const stocks = all.filter((t) => I[t].k === 'stock'), funds = all.filter((t) => I[t].k === 'etf');
+    const CATS = {
+      stock: { t: 'Aktien', ic: 'M4 19.5h16M6.5 16v-5M10.5 16V6.5M14.5 16v-3.5M18.5 16V9', sub: stocks.length + ' Unternehmen · USA, Europa, Schweiz', d: 'Werde Miteigentümer der größten Unternehmen der Welt. Schon ab 1 Aktie.', list: stocks, facts: [['Provision', '1 € / Order'], ['Börsen', 'NASDAQ · Euronext · SIX'], ['Orders', 'Market · Limit · Stop']], filters: [['all', 'Alle'], ['US', 'USA'], ['EU', 'Europa'], ['CH', 'Schweiz']], f: region },
+      etf: { t: 'ETF', ic: 'M12 3.5a8.5 8.5 0 1 0 8.5 8.5H12zM15 3v6h6a7 7 0 0 0-6-6z', sub: funds.length + ' UCITS-Fonds · ab 0,07 % pro Jahr', d: 'Hunderte oder Tausende Wertpapiere mit einem Kauf, zu niedrigen jährlichen Kosten.', list: funds, facts: [['Provision', '1 € · Sparplan 0 €'], ['Jährliche Kosten', '0,07–0,20%'], ['Regulierung', 'UCITS · Irland']], filters: [['all', 'Alle'], ['eq', 'Aktien'], ['bond', 'Anleihen'], ['gold', 'Gold']], f: (t) => I[t].cls },
+      bond: { t: 'Anleihen', ic: 'M5 4.5h10l4 4v11H5zM15 4.5v4h4M8.5 12.5h7M8.5 16h5', sub: 'Stetigere Erträge', d: 'Schulden von Staaten und Unternehmen mit hohem Rating. Sie schwanken weniger als Aktien.', list: funds.filter((t) => I[t].cls === 'bond'), facts: [['Instrument', 'Anleihen-ETFs'], ['Jährliche Kosten', '0,07–0,20%'], ['Risiko', 'Niedrig–mittel']] },
+      gold: { t: 'Gold', ic: 'M3.5 19.5l2.5-6h12l2.5 6zM7.5 13.5l2-5h5l2 5', sub: 'Physisches Gold im Tresor', d: 'Physisches Gold im Tresor als Schutz vor Inflation und Krisen.', list: funds.filter((t) => I[t].cls === 'gold'), facts: [['Instrument', 'ETC, physisches Gold'], ['Jährliche Kosten', '0,12 %'], ['Verwahrung', 'Tresor in London']] },
+      plan: { t: 'Sparplan', ic: 'M17 3l3 3-3 3M4 11V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3M20 13v2a3 3 0 0 1-3 3H4', sub: 'ETFs automatisch, provisionsfrei', go: 'acct' },
+      mov: { t: 'Top-Bewegungen', ic: 'M4 16.5l5-5 4 4 7-7M15 8.5h5v5', sub: 'Größte Gewinner und Verlierer heute', d: 'Die Instrumente mit der größten Bewegung heute, in beide Richtungen.', list: all.slice().sort((x, y) => Math.abs(dch(y)) - Math.abs(dch(x))).slice(0, 6), facts: [['Sortierung', 'Veränderung heute'], ['Kurse', 'Live · Demo'], ['Provision', '1 € / Order']] }
+    };
+    const THEMES = {
+      th_ai: { t: 'KI und Chips', d: 'Die Unternehmen hinter den Chips, Maschinen und der Cloud, auf denen künstliche Intelligenz läuft.', list: ['NVDA', 'ASML', 'MSFT', 'GOOGL'] },
+      th_us: { t: 'US-Giganten', d: 'Die größten US-Unternehmen und der S&P 500 an einem Ort.', list: ['AAPL', 'MSFT', 'NVDA', 'GOOGL', 'AMZN', 'TSLA', 'CSPX'] },
+      th_div: { t: 'Stabile Dividenden', d: 'Unternehmen und Fonds mit regelmäßigen Ausschüttungen.', list: ['NESN', 'NOVN', 'MC', 'IEGA', 'IEAC'] },
+      th_def: { t: 'Ruhiges Depot', d: 'Anleihen und Gold: der Teil, der sich kaum bewegt, wenn die Märkte fallen.', list: ['IEGA', 'AGGH', 'IEAC', 'SGLD'] }
+    };
+    const avg = (l) => l.reduce((s2, t) => s2 + dch(t), 0) / l.length;
+    Object.keys(THEMES).forEach((k) => { const th = THEMES[k], a2 = avg(th.list); th.facts = [['Instrumente', String(th.list.length)], ['Schnitt heute', this.pct(a2)], ['Provision', '1 € / Order']]; });
+    const C = S.cat ? CATS[S.cat] || THEMES[S.cat] : null;
+    const catList = C ? (C.filters && S.cf !== 'all' ? C.list.filter((t) => C.f(t) === S.cf) : C.list) : [];
+    const list = q ? all.filter((t) => t.toLowerCase().indexOf(q) >= 0 || I[t].n.toLowerCase().indexOf(q) >= 0 || I[t].full.toLowerCase().indexOf(q) >= 0) : C ? catList : S.watch.slice();
+    const mRows = list.map((t) => { const a = I[t], p = S.px[t], ch = (p / a.pc - 1) * 100; return { t, ab: a.ab, av: av(t, 40), name: a.n, price: this.money(p, a.c), pStyle: 'font-size: 15px; font-weight: 600; ' + flash(t), ch: this.pct(ch), chStyle: pill(ch), spark: this.path(this.iser(t, '1D'), 64, 28, 3).line, sparkCol: col(ch), open: () => this.openAsset(t), exch: a.x, lab: (a.k === 'stock' ? 'Aktie' : a.lab) + ' · ' + a.c, buy: () => this.openOrder(t, 'buy') }; });
+
+    const IC = { buy: 'M12 5v14M5 12h14', sell: 'M5 12h14', dep: 'M12 4v14M6 12l6 6 6-6', wd: 'M12 20V6M6 12l6-6 6 6', div: 'M12 6.5v11M9.5 9.2h3.8a1.8 1.8 0 0 1 0 3.6h-2.6a1.8 1.8 0 0 0 0 3.6h3.8', plan: 'M17 3l3 3-3 3M4 11V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3M20 13v2a3 3 0 0 1-3 3H4' };
+
+    const sel = S.sel || 'NVDA', A = I[sel], ap = S.px[sel], aser = this.iser(sel, S.ar), an = aser.length;
+    const ag = this.path(aser, 354, 170, 12, S.ar === '1D' ? A.pc : null);
+    const ah = S.ahov === null ? null : Math.min(S.ahov, an - 1), ai = ah === null ? an - 1 : ah, ad = aser[ai] - aser[0];
+    const aHeld = S.hold[sel], af = this.fx(A.c), aColor = col(ap - aser[0]);
+    const agD = this.path(aser, 800, 320, 16, S.ar === '1D' ? A.pc : null), aD = agD.pts[ai];
+    const AL = { '1D': 'heute', '1J': '1 Woche', '1M': '1 Monat', '1V': '1 Jahr', '5V': '5 Jahre' };
+    const aStats = (A.k === 'stock' ? [['Marktkapitalisierung', A.cap], ['P/E', A.pe], ['Dividendenrendite', A.dy], ['Sektor', A.sec]] : [['Laufende Kosten (TER)', A.ter], ['Fondsvolumen', A.aum], ['Bestand', A.cnt], ['Ertragsverwendung', A.dist], ['Replikation', A.rep], ['Domizil', A.dom]]).map((s) => ({ k: s[0], v: s[1] }));
+    const markL = Math.min(100, Math.max(0, (ap - A.lo) / (A.hi - A.lo) * 100));
+
+    const O = S.ord || this.newOrd('AAPL', 'buy', S.px.AAPL), OI = I[O.t], op = S.px[O.t], of = this.fx(OI.c);
+    const eP = O.type === 'mkt' ? op : O.lim, oval = O.qty * eP, oeur = oval * of, fxFee = OI.c !== 'EUR' ? oeur * 0.0025 : 0, ofee = 1 + fxFee;
+    const buying = O.side === 'buy', tot = buying ? oeur + ofee : oeur - ofee, oHeld = S.hold[O.t] ? S.hold[O.t].q : 0;
+    const maxQ = buying ? Math.max(0, Math.floor((S.cash - 1) / (eP * of * (OI.c !== 'EUR' ? 1.0025 : 1)))) : Math.floor(oHeld);
+    let err = '';
+    if (O.qty < 1) err = 'Wähle mindestens 1 Stück.';
+    else if (buying && tot > S.cash) err = 'Nicht genug Guthaben: es fehlen ' + this.money(tot - S.cash) + '.';
+    else if (!buying && O.qty > oHeld) err = oHeld ? 'Du hältst nur ' + qf(oHeld) + ' Stück.' : 'Du hältst dieses Instrument nicht.';
+    const sumRows = [['Kurs', O.type === 'mkt' ? 'Market · ≈ ' + this.money(op, OI.c) : this.money(O.lim, OI.c)], ['Wert', this.money(oval, OI.c)]]
+      .concat(OI.c !== 'EUR' ? [['Wechselkurs', '1 ' + OI.c + ' = ' + this.fmt(of, 4) + ' €']] : [])
+      .concat([['Provision', this.money(1)]])
+      .concat(OI.c !== 'EUR' ? [['Währungstausch 0,25 %', this.money(fxFee)]] : [])
+      .map((s) => ({ k: s[0], v: s[1] }));
+    const typeName = { mkt: 'zum Marktpreis', lmt: 'Limit', stp: 'Stop-Loss' };
+    const ordDur = O.dur === 'day' ? 'Nur heute' : 'Bis auf Widerruf';
+    const oCh = (op / OI.pc - 1) * 100;
+
+    const insights = [
+      { title: 'US-Anteil', big: usPct + '%', sub: 'deiner Anlagen. Der MSCI World selbst besteht zu rund 72 % aus den USA.' },
+      { title: 'Größte Position', big: top ? top.t + ' · ' + topW + '%' : '–', sub: topW > 30 ? 'Über 30 %: Klumpenrisiko.' : 'Unter 30 %: gut gestreut.' },
+      { title: 'Währungen', big: ccyTxt.split(' · ').slice(0, 2).join(' · '), sub: 'Wenn der Dollar schwächer wird, ist der USD-Teil in Euro weniger wert.' },
+      { title: 'ETF-Kosten', big: this.fmt(wTer, 2) + '% / Jahr', sub: 'gewichteter Schnitt. Ordergebühren 2026: ' + this.money(S.fees) + '.' }
+    ];
+    const QA = [
+      ['Was ist eine Limit-Order?', 'Du legst den Höchstpreis beim Kauf fest, oder den Mindestpreis beim Verkauf. Erreicht der Markt ihn nicht, wartet die Order: nur heute oder bis du sie storniert.'],
+      ['ETF oder Aktie?', 'Eine Aktie ist ein Unternehmen. Ein ETF sind Hunderte Unternehmen mit einem Kauf, für 0,07–0,20 % pro Jahr. Einzelaktien schwanken stärker, in beide Richtungen.'],
+      ['Warum 0,25 % für Währungen?', 'Kaufst du in USD oder CHF, tauscht Gurro deine Euro. 0,25 % sind die Tauschkosten, die du vor jeder Order siehst.'],
+      ['Ist mein Geld sicher?', 'Die Wertpapiere liegen bei Interactive Brokers Ireland, getrennt von Gurros Bilanz. Selbst wenn Gurro schließt, bleiben sie auf deinen Namen.'],
+      ['Wann sollte ich verkaufen?', 'Pika gibt keine Kauf- oder Verkaufssignale. Frag dich: Hat sich der Grund für den Kauf geändert? Ein fallender Kurs allein ist kein Grund.']
+    ];
+    const LR = [
+      ['Wie die Börse funktioniert', 'Mit einer Aktie besitzt du ein kleines Stück des Unternehmens. Der Kurs bewegt sich mit Angebot und Nachfrage, jede Sekunde, in der die Börse offen ist.'],
+      ['Market, Limit, Stop-Loss', 'Market: sofort zum aktuellen Kurs kaufen. Limit: nur zu deinem Preis oder besser. Stop-Loss: verkauft automatisch, wenn der Kurs unter eine Marke fällt.'],
+      ['Diese Kosten zählen', 'Orderprovision, Währungstausch und die laufenden Kosten des ETFs (TER). Gurro zeigt alle drei vor jeder Order.'],
+      ['Diversifikation', 'Leg nicht alle Eier in einen Korb: verschiedene Regionen, Sektoren und Anlageklassen. Ein globaler ETF bringt dir Tausende Unternehmen mit einem Kauf.']
+    ];
+    const NAV = [['port', 'Depot', 'M4 19.5h16M5 15l4-4.5 3.5 3 6.5-7.5'], ['mkt', 'Investieren', 'M4.5 4.5h6v6h-6zM13.5 4.5h6v6h-6zM4.5 13.5h6v6h-6zM13.5 13.5h6v6h-6z'], ['orders', 'Orders', 'M6 3.5h12v17l-3-2-3 2-3-2-3 2zM9 8.5h6M9 12.5h6'], ['pika', 'Pika', 'M12 3.5S6 10 6 14.5a6 6 0 0 0 12 0C18 10 12 3.5 12 3.5z'], ['acct', 'Konto', 'M12 11.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c1.4-3.6 4.2-5.5 7.5-5.5s6.1 1.9 7.5 5.5']];
+    const rp = S.report;
+    const depList = [100, 250, 500, 1000], wdList = [100, 250, 500];
+
+    const RL = {'1D': '1T', '1J': '1W', '1M': '1M', '1V': '1J', '5V': '5J', 'Max': 'Max'};
+    return {
+      notAsset: !S.sel, totTxt: H(this.money(total)), dayTxt: S.hide ? '' : this.pct(day / Math.max(1, total - day) * 100) + ' heute', dayStyleH: 'font-size: 13px; font-weight: 600; margin-left: 6px; color: ' + col(day),
+      setQD: (e) => this.setState({ q: e.target.value, tab: 'mkt', sel: null }),
+      pAreaD: pgD.area, pLineD: pgD.line, pDotD: dot(pD[0], pD[1], 800, 260, '#1E4FD8'), pGuideD: guide(pD[0], 800, ph !== null),
+      aAreaD: agD.area, aLineD: agD.line, aDotD: dot(aD[0], aD[1], 800, 320, aColor), aGuideD: guide(aD[0], 800, ah !== null),
+      aPrevD: 'position: absolute; left: 0; right: 0; top: ' + (agD.y(A.pc) / 320 * 100).toFixed(2) + '%; border-top: 1px dashed #8A93A6; opacity: ' + (S.ar === '1D' ? 0.8 : 0) + '; pointer-events: none',
+      navD: NAV.map((n) => ({ label: n[1], current: S.tab === n[0] && !S.sel ? 'page' : 'false', style: 'height: 100%; padding: 0 14px; border: 0; border-bottom: 2px solid ' + (S.tab === n[0] ? '#1E4FD8' : 'transparent') + '; background: transparent; cursor: pointer; font-family: inherit; font-size: 15px; font-weight: 600; color: ' + (S.tab === n[0] ? '#0A1633' : '#5B6478'), pick: () => this.setState({ tab: n[0], sel: null, cat: n[0] === 'mkt' && this.state.tab === 'mkt' ? null : this.state.cat }) })),
+      isPort: S.tab === 'port', isMkt: S.tab === 'mkt', isOrders: S.tab === 'orders', isPika: S.tab === 'pika', isAcct: S.tab === 'acct',
+      toggleHide: () => this.setState({ hide: !this.state.hide }), hideLabel: S.hide ? 'Beträge anzeigen' : 'Beträge ausblenden', hidePressed: S.hide ? 'true' : 'false', slashOp: S.hide ? 1 : 0,
+      bell: () => this.toast('Keine neuen Benachrichtigungen.'), goAcct: () => this.setState({ tab: 'acct' }), goMkt: () => this.setState({ tab: 'mkt' }), goPika: () => this.setState({ tab: 'pika' }),
+      pTop: ph === null ? 'Kontowert' : this.when(S.pr === 'Max' ? 'Max' : S.pr, pi / (pn - 1)),
+      pShown: H(this.money(pser[pi])),
+      pCh: S.hide ? '••••' : this.sgn(pd) + ' (' + this.pct(pd / pser[0] * 100) + ')', pChLab: ph === null ? PL[S.pr] : '',
+      pChStyle: 'font-size: 14px; font-weight: 600; color: ' + col(pd),
+      pArea: pg.area, pLine: pg.line, pDotX: pg.pts[pi][0].toFixed(1), pDotY: pg.pts[pi][1].toFixed(1), pGuideOp: ph === null ? 0 : 0.45,
+      pScrub: scrub('phov', pn), pUnscrub: () => this.setState({ phov: null }),
+      pRanges: ['1D', '1J', '1M', '1V', 'Max'].map((r) => ({ id: r, lab: RL[r], pressed: S.pr === r ? 'true' : 'false', style: rchip(S.pr === r), pick: () => this.setState({ pr: r, phov: null }) })),
+      cashTxt: H(this.money(S.cash)), invTxt: H(this.money(inv, 'EUR', 0)), plTxt: S.hide ? '••••' : this.sgn(pl, 'EUR', 0), plStyle: 'font-size: 15px; font-weight: 600; margin-top: 3px; color: ' + col(pl),
+      openDep: () => this.setState({ sheet: 'dep' }), openWd: () => this.setState({ sheet: 'wd', wd: Math.min(this.state.wd, Math.floor(this.state.cash)) }),
+      alloc, pikaLine: 'Pika: ' + usPct + '% deiner Anlagen hängen an den USA, und ' + (top ? top.t : '') + ' macht ' + topW + '% davon aus.',
+      posCount: String(rows.length),
+      sortBtns: [['val', 'Wert'], ['day', 'Heute'], ['pl', 'Gewinn']].map((b) => ({ label: b[1], pressed: S.sort === b[0] ? 'true' : 'false', style: seg(S.sort === b[0]).replace('flex: 1; height: 34px', 'height: 30px').replace('font-size: 14px', 'font-size: 13px'), pick: () => this.setState({ sort: b[0] }) })),
+      posRows,
+
+      q: S.q, setQ: (e) => this.setState({ q: e.target.value }), noQ: !q,
+      idxRows: S.idx.map((x) => ({ n: x.n, val: this.fmt(x.v, x.d === undefined ? 2 : x.d), ch: this.pct(x.ch), chStyle: 'font-size: 13px; font-weight: 600; color: ' + col(x.ch) })),
+      mTabs: [['watch', 'Watchlist'], ['stock', 'Aktien'], ['etf', 'ETF']].map((b) => ({ label: b[1], pressed: S.mtab === b[0] ? 'true' : 'false', style: seg(S.mtab === b[0]), pick: () => this.setState({ mtab: b[0] }) })),
+      mRows, mEmpty: list.length === 0, mEmptyText: q ? 'Keine Treffer für „' + S.q + '“.' : C ? 'Keine Instrumente mit diesem Filter.' : 'Füge Instrumente mit dem Stern auf ihrer Seite hinzu.',
+      showHome: !q && !C, hasCat: !q && !!C,
+      mHeading: q ? 'Ergebnisse' : C ? 'Instrumente' : 'Watchlist', mSubHead: q || C ? list.length + ' insgesamt' : 'Kurs · heute',
+      catCards: Object.keys(CATS).map((k) => ({ title: CATS[k].t, sub: CATS[k].sub, ic: CATS[k].ic, pick: () => (CATS[k].go ? this.setState({ tab: CATS[k].go }) : this.setState({ cat: k, cf: 'all' })) })),
+      themeCards: Object.keys(THEMES).map((k) => { const a2 = avg(THEMES[k].list); return { title: THEMES[k].t, sub: THEMES[k].list.length + ' Instrumente', ch: this.pct(a2) + ' heute', chStyle: 'font-size: 13px; font-weight: 600; color: ' + (a2 >= 0 ? '#4ADE9A' : '#FF8A95'), pick: () => this.setState({ cat: k, cf: 'all' }) }; }),
+      catTitle: C ? C.t : '', catDesc: C ? C.d : '', catFacts: (C ? C.facts : [['', ''], ['', ''], ['', '']]).map((f) => ({ k: f[0], v: f[1] })),
+      hasFilters: !!(C && C.filters), catFilters: (C && C.filters ? C.filters : []).map((f) => ({ label: f[1], pressed: S.cf === f[0] ? 'true' : 'false', style: 'flex-shrink: 0; height: 34px; padding: 0 14px; border-radius: 999px; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; ' + (S.cf === f[0] ? 'background: #0A1633; color: #FFFFFF; border: 1px solid #0A1633;' : 'background: #FFFFFF; color: #0A1633; border: 1px solid #D5DCE7;'), pick: () => this.setState({ cf: f[0] }) })),
+      backCat: () => this.setState({ cat: null, cf: 'all' }),
+
+      oTabs: [['open', 'Offen (' + S.open.length + ')'], ['hist', 'Verlauf']].map((b) => ({ label: b[1], pressed: S.otab === b[0] ? 'true' : 'false', style: seg(S.otab === b[0]), pick: () => this.setState({ otab: b[0] }) })),
+      isOpenTab: S.otab === 'open', isHistTab: S.otab === 'hist', noOpen: S.open.length === 0,
+      openRows: S.open.map((o) => { const a = I[o.t], p = S.px[o.t]; return { ab: a.ab, av: av(o.t, 40), sideTxt: o.side === 'buy' ? 'KAUF' : 'VERKAUF', sideStyle: 'height: 20px; padding: 0 6px; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.4px; display: inline-flex; align-items: center; ' + (o.side === 'buy' ? 'color: #1E4FD8; background: rgba(30,79,216,0.09)' : 'color: #D93A49; background: rgba(217,58,73,0.08)'), title: qf(o.q) + ' × ' + o.t, sub: (o.type === 'lmt' ? 'Limit ' : 'Stop-Loss ') + this.money(o.lim, a.c) + ' · ' + o.dur, dist: 'Jetzt ' + this.money(p, a.c) + ' · ' + this.pct((o.lim / p - 1) * 100, 1), cancel: () => { this.setState({ open: this.state.open.filter((x) => x.id !== o.id) }); this.toast('Order ' + o.t + ' storniert.'); }, open: () => this.openAsset(o.t) }; }),
+      histRows: S.hist.map((h) => ({ ic: IC[h.k], title: h.title, sub: h.when + ' · ' + (h.pend ? 'Ausstehend…' : h.sub), subStyle: 'font-size: 13px; margin-top: 2px; color: ' + (h.pend ? GD : '#5B6478'), amt: this.sgn(h.amt), amtStyle: 'font-size: 15px; font-weight: 600; white-space: nowrap; color: ' + (h.pend ? GD : h.amt >= 0 ? UP : TX), icStyle: 'width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: ' + (h.amt >= 0 ? 'rgba(14,159,110,0.10)' : '#EEF2F7') + '; color: ' + (h.amt >= 0 ? UP : TX) })),
+
+      insights,
+      askChips: QA.map((x, i) => ({ label: x[0], pressed: S.ask === i ? 'true' : 'false', style: 'min-height: 38px; padding: 0 13px; border-radius: 999px; font-family: inherit; font-size: 14px; cursor: pointer; ' + (S.ask === i ? 'background: rgba(30,79,216,0.09); color: #1E4FD8; border: 1px solid #1E4FD8;' : 'background: #FFFFFF; color: #0A1633; border: 1px solid #D5DCE7;'), pick: () => this.setState({ ask: i }) })),
+      hasAsk: S.ask !== null, askQ: S.ask !== null ? QA[S.ask][0] : '', askA: S.ask !== null ? QA[S.ask][1] : '',
+      learnRows: LR.map((x, i) => ({ title: x[0], body: x[1], shown: S.learn === i, expanded: S.learn === i ? 'true' : 'false', rot: 'flex-shrink: 0; transition: transform 0.2s; transform: rotate(' + (S.learn === i ? 180 : 0) + 'deg)', toggle: () => this.setState({ learn: this.state.learn === i ? null : i }) })),
+
+      planOnStr: S.plan.on ? 'true' : 'false', planTrack: sw(S.plan.on).track, planKnob: sw(S.plan.on).knob,
+      planToggle: () => { const on = !this.state.plan.on; this.setState({ plan: Object.assign({}, this.state.plan, { on }) }); this.toast(on ? 'Sparplan aktiviert.' : 'Sparplan pausiert.'); },
+      planAmts: [50, 100, 200, 500].map((m) => ({ label: '€' + m, pressed: S.plan.m === m ? 'true' : 'false', style: pchip(S.plan.m === m, !S.plan.on), pick: () => this.setState({ plan: Object.assign({}, this.state.plan, { m }) }) })),
+      planNext: S.plan.on ? 'Nächste Ausführung: 1. Februar 2027 · ' + this.money(S.plan.m, 'EUR', 0) + ' aus dem verfügbaren Guthaben' : 'Der Sparplan ist pausiert.',
+      reportLabel: rp === 'ready' ? 'Bericht öffnen (Albanisch)' : rp === 'busy' ? 'Wird erstellt…' : 'Erstellen', reportStyle: 'font-size: 13px; font-weight: 600; color: ' + (rp === 'ready' ? UP : GD),
+      makeReport: () => { const r = this.state.report; if (r === 'ready') { window.open('raporti-tatimor-2026.html', '_blank'); return; } if (r === 'busy') return; this.setState({ report: 'busy' }); this.rt = setTimeout(() => this.setState({ report: 'ready' }), 1200); },
+      statement: () => this.toast('Dezember-Auszug heruntergeladen (Demo).'),
+      switches: [['faceid', 'Anmeldung mit Face ID'], ['alerts', 'Kursbenachrichtigungen']].map((w) => { const on = S[w[0]], s = sw(on); return { label: w[1], on: on ? 'true' : 'false', track: s.track, knob: s.knob, flip: () => this.setState({ [w[0]]: !this.state[w[0]] }) }; }),
+      logout: () => this.toast('Abmelden ist im Prototyp deaktiviert.'),
+
+      nav: NAV.map((n) => ({ label: n[1], d: n[2], current: S.tab === n[0] ? 'page' : 'false', style: 'flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px 0; border: 0; background: transparent; cursor: pointer; font-family: inherit; font-size: 11px; font-weight: 600; color: ' + (S.tab === n[0] ? GD : '#7A8498'), pick: () => this.setState({ tab: n[0], sel: null, ord: null, cat: n[0] === 'mkt' && this.state.tab === 'mkt' ? null : this.state.cat }) })),
+
+      isAsset: !!S.sel, closeAsset: () => this.setState({ sel: null }),
+      aT: sel, aSub: A.x + ' · ' + A.c, aExch: A.x, aFull: A.full, aType: (A.k === 'stock' ? 'Aktie' : A.lab) + ' · ' + A.c + (A.k === 'stock' ? ' · ' + A.sec : ' · TER ' + A.ter), aAv: av(sel, 44), aAb: A.ab,
+      aBell: () => this.toast('Alarm gesetzt: ' + sel + ' ±5 % im Tagesverlauf.'),
+      aStar: () => { const w = this.state.watch, on = w.indexOf(sel) >= 0; this.setState({ watch: on ? w.filter((x) => x !== sel) : w.concat([sel]) }); this.toast(on ? sel + ' von der Watchlist entfernt.' : sel + ' zur Watchlist hinzugefügt.'); },
+      aWatched: S.watch.indexOf(sel) >= 0 ? 'true' : 'false', aStarFill: S.watch.indexOf(sel) >= 0 ? '#1E4FD8' : 'none', aStarLabel: S.watch.indexOf(sel) >= 0 ? 'Von der Watchlist entfernen' : 'Zur Watchlist hinzufügen',
+      aPrice: this.money(aser[ai], A.c), aPStyle: 'font-size: 36px; font-weight: 700; letter-spacing: -1.2px; line-height: 1.15; ' + (ah === null ? flash(sel) : 'color: #0A1633'),
+      aCh: this.sgn(ad, A.c) + ' (' + this.pct(ad / aser[0] * 100) + ')', aChLab: ah === null ? AL[S.ar] : this.when(S.ar, ai / (an - 1), A.c === 'USD'),
+      aChStyle: 'font-size: 14px; font-weight: 600; color: ' + col(ad),
+      aArea: ag.area, aLine: ag.line, aStroke: aColor, aDotX: ag.pts[ai][0].toFixed(1), aDotY: ag.pts[ai][1].toFixed(1), aGuideOp: ah === null ? 0 : 0.45,
+      aPrevY: ag.y(A.pc).toFixed(1), aPrevOp: S.ar === '1D' ? 0.55 : 0,
+      aScrub: scrub('ahov', an), aUnscrub: () => this.setState({ ahov: null }),
+      aRanges: ['1D', '1J', '1M', '1V', '5V'].map((r) => ({ id: r, lab: RL[r], pressed: S.ar === r ? 'true' : 'false', style: rchip(S.ar === r), pick: () => this.setState({ ar: r, ahov: null }) })),
+      hasPos: !!aHeld, posQ: aHeld ? qf(aHeld.q) + ' Stück' : '', posVal: aHeld ? this.money(aHeld.q * ap * af) : '', posAvg: aHeld ? this.money(aHeld.a, A.c) : '',
+      posPl: aHeld ? this.sgn((ap - aHeld.a) * aHeld.q * af) + ' (' + this.pct((ap / aHeld.a - 1) * 100) + ')' : '', posPlStyle: 'font-size: 15px; font-weight: 600; color: ' + (aHeld ? col(ap - aHeld.a) : TX),
+      aHasOrders: S.open.some((o) => o.t === sel),
+      aOrders: S.open.filter((o) => o.t === sel).map((o) => ({ title: (o.side === 'buy' ? 'Kaufen ' : 'Verkaufen ') + qf(o.q) + ' · ' + (o.type === 'lmt' ? 'Limit ' : 'Stop ') + this.money(o.lim, A.c), sub: o.dur, cancel: () => { this.setState({ open: this.state.open.filter((x) => x.id !== o.id) }); this.toast('Order storniert.'); } })),
+      aStats, aLo: this.money(A.lo, A.c), aHi: this.money(A.hi, A.c), aMark: 'position: absolute; top: 50%; left: ' + markL.toFixed(1) + '%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #1E4FD8; border: 2px solid #F4F6FA',
+      aIsEtf: A.k === 'etf', aIsin: A.isin || '', aAbout: A.about,
+      buy: () => this.openOrder(sel, 'buy'), sell: () => { if (this.state.hold[sel]) this.openOrder(sel, 'sell'); }, sellDisabled: !aHeld,
+      sellStyle: 'flex: 1; height: 52px; border-radius: 14px; font-family: inherit; font-size: 17px; font-weight: 700; ' + (aHeld ? 'border: 1px solid #D93A49; background: rgba(217,58,73,0.08); color: #D93A49; cursor: pointer' : 'border: 1px solid #E3E8F0; background: transparent; color: #A9B1C0; cursor: not-allowed'),
+
+      isOrder: !!S.ord, closeOrder: () => this.setState({ ord: null }),
+      oTitle: (buying ? 'Kaufen ' : 'Verkaufen ') + O.t, oAv: av(O.t, 36), oAb: OI.ab,
+      oLive: this.money(op, OI.c) + ' · ' + this.pct(oCh) + ' heute', oLiveStyle: 'font-size: 13px; font-weight: 500; color: ' + col(oCh),
+      isEdit: O.step === 'edit', isReview: O.step === 'review', isDone: O.step === 'done',
+      sideBtns: [['buy', 'Kaufen'], ['sell', 'Verkaufen']].map((b) => ({ label: b[1], pressed: O.side === b[0] ? 'true' : 'false', style: 'flex: 1; height: 40px; border: 0; border-radius: 10px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; ' + (O.side === b[0] ? (b[0] === 'buy' ? 'background: #1E4FD8; color: #FFFFFF;' : 'background: #D93A49; color: #FFFFFF;') : 'background: transparent; color: #5B6478;'), pick: () => { const o = this.state.ord, p = this.state.px[o.t]; this.setOrd({ side: b[0], type: b[0] === 'buy' && o.type === 'stp' ? 'mkt' : o.type, lim: this.snap(p * (b[0] === 'buy' ? 0.99 : 1.01), p) }); } })),
+      typeBtns: (buying ? [['mkt', 'Market'], ['lmt', 'Limit']] : [['mkt', 'Market'], ['lmt', 'Limit'], ['stp', 'Stop-Loss']]).map((b) => ({ label: b[1], pressed: O.type === b[0] ? 'true' : 'false', style: seg(O.type === b[0]), pick: () => { const o = this.state.ord, p = this.state.px[o.t]; this.setOrd({ type: b[0], lim: this.snap(p * (b[0] === 'stp' ? 0.95 : o.side === 'buy' ? 0.99 : 1.01), p) }); } })),
+      qty: String(O.qty), qtyDec: () => this.setOrd({ qty: Math.max(1, this.state.ord.qty - 1) }), qtyInc: () => this.setOrd({ qty: this.state.ord.qty + 1 }),
+      qtyChips: [1, 5, 10, 'max'].map((c) => ({ label: c === 'max' ? 'Max' : String(c), style: pchip(c === 'max' ? O.qty === maxQ && maxQ > 0 : O.qty === c, false), pick: () => this.setOrd({ qty: c === 'max' ? Math.max(1, maxQ) : c }) })),
+      qtyHint: '≈ ' + this.money(oeur) + (buying ? ' · max. ' + maxQ : ' · du hältst ' + qf(oHeld)),
+      showLim: O.type !== 'mkt', limLabel: O.type === 'stp' ? 'Verkaufen bei' : buying ? 'Höchstpreis' : 'Mindestpreis', lim: this.money(O.lim, OI.c),
+      limHint: this.pct((O.lim / op - 1) * 100, 1) + ' zum aktuellen Kurs',
+      limDec: () => { const o = this.state.ord, p = this.state.px[o.t]; this.setOrd({ lim: Math.max(this.pstep(p), Math.round((o.lim - this.pstep(p)) * 100) / 100) }); },
+      limInc: () => { const o = this.state.ord, p = this.state.px[o.t]; this.setOrd({ lim: Math.round((o.lim + this.pstep(p)) * 100) / 100 }); },
+      durBtns: [['day', 'Nur heute'], ['gtc', 'Bis auf Widerruf']].map((b) => ({ label: b[1], pressed: O.dur === b[0] ? 'true' : 'false', style: seg(O.dur === b[0]), pick: () => this.setOrd({ dur: b[0] }) })),
+      sumRows, totLabel: buying ? 'Gesamt' : 'Du erhältst', totVal: this.money(tot),
+      cashAfter: 'Verfügbar nach der Order: ' + this.money(buying ? S.cash - tot : S.cash + tot),
+      hasErr: !!err, err, showErrDep: buying && tot > S.cash && O.qty >= 1,
+      toReview: () => { if (!err) this.setOrd({ step: 'review' }); }, noReview: !!err,
+      reviewStyle: 'width: 100%; height: 54px; border-radius: 14px; border: 0; font-family: inherit; font-size: 16px; font-weight: 700; ' + (err ? 'background: #EEF2F7; color: #8A93A6; cursor: not-allowed' : buying ? 'background: #1E4FD8; color: #FFFFFF; cursor: pointer' : 'background: #D93A49; color: #FFFFFF; cursor: pointer'),
+      rvHead: (buying ? 'Kaufen ' : 'Verkaufen ') + O.qty + ' ' + O.t, rvSub: O.type === 'mkt' ? 'Zum Marktpreis · ≈ ' + this.money(op, OI.c) : typeName[O.type] + ' ' + this.money(O.lim, OI.c) + ' · ' + ordDur,
+      backEdit: () => this.setOrd({ step: 'edit' }),
+      confirmLabel: buying ? 'Kauf bestätigen' : 'Verkauf bestätigen',
+      confirmStyle: 'flex: 1; height: 54px; border-radius: 14px; border: 0; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer; ' + (buying ? 'background: #1E4FD8; color: #FFFFFF' : 'background: #D93A49; color: #FFFFFF'),
+      place: () => {
+        const o = this.state.ord, s = this.state, p = s.px[o.t];
+        const now = o.type === 'mkt' || (o.type === 'lmt' && (o.side === 'buy' ? o.lim >= p : o.lim <= p));
+        if (now) { const patch = this.exec(s, o.t, o.side, o.qty, p); this.setState(Object.assign(patch, { ord: Object.assign({}, o, { step: 'done', filled: true, fp: p, ftot: Math.abs(patch.cash - s.cash) }) })); }
+        else { const id = Date.now(); this.setState({ open: [{ id, t: o.t, side: o.side, type: o.type, q: o.qty, lim: o.lim, dur: o.dur === 'day' ? 'Nur heute' : 'Bis auf Widerruf', when: this.now() }].concat(s.open), ord: Object.assign({}, o, { step: 'done', filled: false }) }); }
+      },
+      doneTitle: O.filled ? (buying ? 'Kauf ausgeführt' : 'Verkauf ausgeführt') : 'Order platziert',
+      doneSub: O.filled ? O.qty + ' ' + O.t + ' @ ' + this.money(O.fp || op, OI.c) + ' · ' + (buying ? 'bezahlt ' : 'erhalten ') + this.money(O.ftot || 0) + '. ' + (buying ? 'Du findest sie im Depot.' : 'Das Geld ist in deinem verfügbaren Guthaben.') : 'Wird ausgeführt, wenn ' + O.t + (O.type === 'stp' ? ' auf ' : buying ? ' auf ' : ' auf ') + this.money(O.lim, OI.c) + ' fällt bzw. steigt. Du verfolgst sie unter Orders.',
+      doneIcon: 'width: 76px; height: 76px; border-radius: 50%; display: flex; align-items: center; justify-content: center; ' + (O.filled ? 'background: rgba(14,159,110,0.10); color: #0E9F6E' : 'background: rgba(30,79,216,0.09); color: #1E4FD8'),
+      doneD: O.filled ? 'M5 12.5l4.5 4.5L19 7' : 'M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z',
+      doneCta: O.filled ? 'Zum Depot' : 'Zu den Orders',
+      doneToPort: () => this.setState({ ord: null, sel: null, tab: this.state.ord && this.state.ord.filled ? 'port' : 'orders', otab: 'open' }),
+
+      sheetOpen: !!S.sheet, closeSheet: () => this.setState({ sheet: null }), isDep: S.sheet === 'dep', isWd: S.sheet === 'wd',
+      sheetTitle: S.sheet === 'wd' ? 'Auf die Bank auszahlen' : 'Per SEPA einzahlen',
+      depAmts: depList.map((m) => ({ label: '€' + this.fmt(m, 0), pressed: S.dep === m ? 'true' : 'false', style: pchip(S.dep === m, false), pick: () => this.setState({ dep: m }) })), depLabel: this.money(S.dep, 'EUR', 0),
+      copyRef: () => this.toast('Verwendungszweck GUR-204118 kopiert.'),
+      confirmDep: () => {
+        const amt = this.state.dep, id = Date.now();
+        this.setState({ sheet: null, hist: [{ id, k: 'dep', when: this.now(), title: 'SEPA-Echtzeiteinzahlung', sub: 'Von IBAN •••• 4417', amt, pend: true }].concat(this.state.hist) });
+        this.toast('Wir warten auf ' + this.money(amt, 'EUR', 0) + ' von deiner Bank…');
+        this.dt = setTimeout(() => { this.setState({ cash: this.state.cash + amt, hist: this.state.hist.map((h) => (h.id === id ? Object.assign({}, h, { pend: false }) : h)) }); this.toast(this.money(amt, 'EUR', 0) + ' deinem Guthaben gutgeschrieben.'); }, 3500);
+      },
+      wdAmts: wdList.map((m) => ({ label: '€' + m, pressed: S.wd === m ? 'true' : 'false', disabled: m > S.cash, style: pchip(S.wd === m, m > S.cash), pick: () => { if (m <= this.state.cash) this.setState({ wd: m }); } })).concat([{ label: 'Alle', pressed: S.wd === Math.floor(S.cash) ? 'true' : 'false', disabled: S.cash < 1, style: pchip(S.wd === Math.floor(S.cash), S.cash < 1), pick: () => this.setState({ wd: Math.floor(this.state.cash) }) }]),
+      wdLabel: this.money(S.wd, 'EUR', 0), wdDisabled: S.wd > S.cash || S.wd < 1,
+      wdStyle: 'height: 54px; border-radius: 14px; border: 0; font-family: inherit; font-size: 16px; font-weight: 700; ' + (S.wd > S.cash || S.wd < 1 ? 'background: #EEF2F7; color: #8A93A6; cursor: not-allowed' : 'background: #1E4FD8; color: #FFFFFF; cursor: pointer'),
+      confirmWd: () => { const s = this.state, m = s.wd; if (m > s.cash || m < 1) return; this.setState({ sheet: null, cash: s.cash - m, hist: [{ k: 'wd', when: this.now(), title: 'SEPA-Auszahlung', sub: 'An IBAN •••• 4417', amt: -m }].concat(s.hist) }); this.toast(this.money(m, 'EUR', 0) + ' sind unterwegs zu deiner Bank.'); },
+
+      isDark: S.theme === 'dark', isDarkStr: S.theme === 'dark' ? 'true' : 'false', themeTrack: sw(S.theme === 'dark').track, themeKnob: sw(S.theme === 'dark').knob,
+      themeLabel: S.theme === 'dark' ? 'Zum hellen Modus wechseln' : 'Zum dunklen Modus wechseln',
+      themeIcon: S.theme === 'dark' ? 'M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6 18 18M6 18l1.4-1.4M16.6 7.4 18 6M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6z' : 'M19.5 14.2A7.8 7.8 0 0 1 9.8 4.5a7.8 7.8 0 1 0 9.7 9.7z',
+      themeToggle: () => this.setState({ theme: this.state.theme === 'dark' ? 'light' : 'dark' }),
+      openWelcome: () => { if (window.gurroWelcome) window.gurroWelcome(); },
+      setLang: (e) => { const u = (window.GURRO_LANGS || {})[e.target.value]; if (u) window.location.href = u + '?start=' + (this.state.sel ? 'mkt' : this.state.tab); },
+      hasToast: !!S.toast, toast: S.toast
+    };
+  }
+}
+
+(function () {
+  const q = new URLSearchParams(location.search).get('start');
+  const ok = ['port', 'mkt', 'cat', 'asset', 'order', 'orders', 'pika', 'acct'];
+  const app = window.mountDC(Component, document.getElementById('app'), { m: document.getElementById('tpl-m'), d: document.getElementById('tpl-d') }, { start: ok.indexOf(q) >= 0 ? q : 'port', theme: window.GURRO_THEME });
+  if (!window.__wlShown) setTimeout(() => { if (!document.body.classList.contains('mode-d')) app.toast("Demo-Prototyp: Kurse und Konto sind fiktiv."); }, 600);
+})();
+</script>
+</body>
+</html>

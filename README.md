@@ -4,11 +4,13 @@ Aplikacion investimi për Shqipërinë: aksione, ETF dhe obligacione, porosi tre
 
 **Hape:** https://sdishapobohet.github.io/
 
-- Një faqe e vetme HTML, pa server dhe pa librari të jashtme.
-- Në kompjuter (ekran 1024px e më gjerë) hapet si platformë e plotë: portofoli me tabelë pozicionesh, Investo me produktet, faqja e instrumentit dhe porosia në panel anësor.
-- Në telefon hapet si aplikacion në ekran të plotë.
+- **Gjuhët:** shqip (faqja kryesore), [English](https://sdishapobohet.github.io/en.html), [Italiano](https://sdishapobohet.github.io/it.html), [Français](https://sdishapobohet.github.io/fr.html), [Deutsch](https://sdishapobohet.github.io/de.html).
+- **Kompjuter dhe telefon:** në ekran 1024px e më gjerë hapet si platformë e plotë; në telefon si aplikacion.
+- **Pamja e errët:** butoni me hënë në krye (kompjuter) ose Llogaria → Gjuha dhe pamja (telefon). Ruhet në shfletues.
+- **Video mirëseardhjeje** me zë dhe titra në 5 gjuhë: shfaqet në vizitën e parë, rihapet duke klikuar logon ose nga Llogaria.
+- **Raporti tatimor 2026** (shqip, për e-Filing): [faqja](https://sdishapobohet.github.io/raporti-tatimor-2026.html) · [PDF](https://sdishapobohet.github.io/raporti-tatimor-2026.pdf). Dividendë, fitime kapitali, kredi për tatimin e huaj dhe rreshtat e deklaratës vjetore.
 - Ekrane direkte: `?start=mkt`, `?start=cat`, `?start=asset`, `?start=order`, `?start=orders`, `?start=pika`, `?start=acct`.
 
-> Prototip demonstrues. Çmimet, llogaria dhe porositë janë fiktive; nuk është ofertë apo këshillë investimi. Simbolet, ISIN-et dhe kostot vjetore (TER) të ETF-ve janë reale; çmimet janë demo.
+> Prototip demonstrues. Çmimet, llogaria, porositë dhe raporti tatimor janë fiktive; nuk është ofertë apo këshillë investimi dhe as këshillë tatimore. Simbolet, ISIN-et dhe kostot vjetore (TER) të ETF-ve janë reale; çmimet janë demo. Zërat e videos janë sintetikë (Piper TTS).
 
 © 2027 Klarenc Deda

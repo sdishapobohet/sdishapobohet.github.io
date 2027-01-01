@@ -7,12 +7,17 @@
 <meta name="description" content="Prototipi i Gurro: platformë investimi për Shqipërinë, me aksione, ETF, obligacione, porosi limit dhe plan mujor. Çmimet janë demo.">
 <meta name="theme-color" content="#F4F6FA">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230A1633'/><path d='M16 6s-7 8-7 13a7 7 0 0 0 14 0c0-5-7-13-7-13z' fill='%231E4FD8'/></svg>">
+<link rel="alternate" hreflang="sq" href="https://sdishapobohet.github.io/">
+<link rel="alternate" hreflang="en" href="https://sdishapobohet.github.io/en.html">
+<link rel="alternate" hreflang="it" href="https://sdishapobohet.github.io/it.html">
+<link rel="alternate" hreflang="fr" href="https://sdishapobohet.github.io/fr.html">
+<link rel="alternate" hreflang="de" href="https://sdishapobohet.github.io/de.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 html, body { margin: 0; }
 body { background: #F4F6FA; color: #0A1633; font-family: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; }
-#app button:focus-visible, #app input:focus-visible { outline: 2px solid #1E4FD8; outline-offset: 2px; }
+#app button:focus-visible, #app input:focus-visible, #app select:focus-visible { outline: 2px solid #1E4FD8; outline-offset: 2px; }
 body.mode-m { background: #E8ECF3; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
 body.mode-m #app { position: relative; width: 390px; height: min(844px, calc(100vh - 48px)); border-radius: 46px; overflow: hidden; background: #F4F6FA; box-shadow: 0 0 0 10px #0A1633, 0 40px 90px rgba(10, 22, 51, 0.28); }
 body.mode-m #app > div { width: 100% !important; height: 100% !important; }
@@ -24,10 +29,73 @@ body.mode-m #app ::-webkit-scrollbar { width: 0; height: 0; }
 }
 body.mode-d [data-row]:hover { background: #F7F9FC; }
 body.mode-d button:hover { filter: brightness(0.97); }
+body.theme-dark { background: #0B0F16; color: #EEF2F8; color-scheme: dark; }
+body.theme-dark.mode-m { background: #05070B; }
+body.theme-dark.mode-m #app { background: #0B0F16; box-shadow: 0 0 0 10px #1E2736, 0 40px 90px rgba(0, 0, 0, 0.6); }
+body.theme-dark.mode-d [data-row]:hover { background: #161D29; }
+body.theme-dark.mode-d button:hover { filter: brightness(1.12); }
+@media (max-width: 599px) { body.theme-dark.mode-m { background: #0B0F16; } }
+.wl { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(10, 22, 51, 0.55); font-family: 'IBM Plex Sans', system-ui, sans-serif; }
+.wl[hidden] { display: none; }
+.wl-card { width: min(1080px, 100%); display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); align-items: stretch; background: #FFFFFF; color: #0A1633; border-radius: 22px; overflow: hidden; box-shadow: 0 40px 100px rgba(10, 22, 51, 0.35); }
+.wl-v { width: 100%; height: 100%; display: block; background: #0A1633; object-fit: contain; }
+.wl-b { padding: 28px 28px 26px; display: flex; flex-direction: column; gap: 14px; position: relative; }
+.wl-brand { display: flex; align-items: center; gap: 7px; font-size: 20px; font-weight: 700; letter-spacing: -0.6px; }
+.wl-b h2 { margin: 0; font-size: 28px; line-height: 1.12; letter-spacing: -0.8px; }
+.wl-b p { margin: 0; font-size: 15px; line-height: 1.55; color: #3B4458; }
+.wl-b .wl-n { font-size: 12.5px; color: #5B6478; border-left: 3px solid #1E4FD8; padding-left: 10px; }
+.wl-acts { margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap; }
+.wl-acts button { height: 46px; padding: 0 18px; border-radius: 12px; font: 600 15px 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer; }
+.wl-go { border: 0; background: #1E4FD8; color: #FFFFFF; flex: 1; }
+.wl-snd { border: 1px solid #D5DCE7; background: #FFFFFF; color: #0A1633; display: inline-flex; align-items: center; gap: 8px; }
+.wl-x { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 10px; border: 1px solid #D5DCE7; background: #FFFFFF; color: #0A1633; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.wl button:focus-visible { outline: 2px solid #1E4FD8; outline-offset: 2px; }
+body.theme-dark .wl-card { background: #131A25; color: #EEF2F8; }
+body.theme-dark .wl-b p { color: #C3CAD6; } body.theme-dark .wl-b .wl-n { color: #8C97AB; }
+body.theme-dark .wl-snd, body.theme-dark .wl-x { background: #131A25; color: #EEF2F8; border-color: #2A3447; }
+@media (max-width: 760px) {
+  .wl { padding: 0; align-items: stretch; }
+  .wl-card { grid-template-columns: 1fr; grid-template-rows: auto 1fr; border-radius: 0; height: 100%; overflow-y: auto; }
+  .wl-v { height: auto; aspect-ratio: 16 / 9; }
+  .wl-x { top: 10px; right: 10px; background: rgba(255,255,255,0.92); }
+  .wl-b { padding: 22px 20px 24px; }
+}
+@media (max-width: 1379px) { body.mode-d [data-hide="sm"] { display: none !important; } }
+@media (max-width: 1199px) { body.mode-d [data-hide="md"] { display: none !important; } }
 </style>
+<script>
+(function () { var t = null; try { t = localStorage.getItem('gurro-theme'); } catch (e) {} if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; window.GURRO_THEME = t; document.documentElement.style.background = t === 'dark' ? '#0B0F16' : '#F4F6FA'; })();
+window.GURRO_LANGS = {"sq": "./", "en": "en.html", "it": "it.html", "fr": "fr.html", "de": "de.html"};
+</script>
 </head>
 <body class="mode-m">
 <div id="app"></div>
+<div class="wl" id="wl" role="dialog" aria-modal="true" aria-labelledby="wl-t" hidden>
+  <div class="wl-card">
+    <video class="wl-v" id="wl-v" src="gurro-video-sq.mp4" poster="gurro-video-sq.jpg" muted loop playsinline controls preload="metadata" aria-label="Video: Gurro në 35 sekonda"><track kind="captions" src="gurro-video-sq.vtt" srclang="sq" label="SQ" default></video>
+    <div class="wl-b">
+      <button type="button" class="wl-x" id="wl-x" aria-label="Mbyll"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path></svg></button>
+      <div class="wl-brand"><svg width="17" height="21" viewBox="0 0 24 28" aria-hidden="true"><path d="M12 2S3 12 3 18a9 9 0 0 0 18 0C21 12 12 2 12 2z" fill="#1E4FD8"></path></svg>gurro</div>
+      <h2 id="wl-t">Mirë se vjen në Gurro</h2>
+      <p>Gurro është një aplikacion investimi për Shqipërinë: aksione, ETF dhe obligacione nga bursat e SHBA, Europës dhe Zvicrës, me kosto të qarta para çdo porosie, plan mujor pa komision dhe raport tatimor vjetor gati për e-Filing.</p>
+      <p class="wl-n">Prototip demonstrues: çmimet dhe llogaria janë fiktive.</p>
+      <div class="wl-acts"><button type="button" class="wl-snd" id="wl-snd"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg>Luaj me zë</button><button type="button" class="wl-go" id="wl-go">Hyr në demo</button></div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var wl = document.getElementById('wl'), v = document.getElementById('wl-v'), last = null;
+  function close() { wl.hidden = true; v.pause(); try { localStorage.setItem('gurro-welcome-seen', '1'); } catch (e) {} if (last && last.focus) last.focus(); }
+  window.gurroWelcome = function () { last = document.activeElement; wl.hidden = false; v.muted = true; v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); document.getElementById('wl-go').focus(); };
+  document.getElementById('wl-go').onclick = close; document.getElementById('wl-x').onclick = close;
+  wl.addEventListener('click', function (e) { if (e.target === wl) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !wl.hidden) close(); });
+  document.getElementById('wl-snd').onclick = function () { v.muted = false; v.currentTime = 0; v.play(); };
+  var seen = null; try { seen = localStorage.getItem('gurro-welcome-seen'); } catch (e) {}
+  if (!seen && !/[?&]start=/.test(location.search)) { window.__wlShown = true; window.gurroWelcome(); }
+})();
+</script>
 <template id="tpl-m">
 <div style="width: 390px; height: 844px; box-sizing: border-box; background: #F4F6FA; color: #0A1633; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-variant-numeric: tabular-nums; display: flex; flex-direction: column; position: relative; overflow: hidden">
 
@@ -62,7 +130,7 @@ body.mode-d button:hover { filter: brightness(0.97); }
     </svg>
     <div style="display: flex; justify-content: space-between; margin-top: 6px">
       <sc-for list="{{ pRanges }}" as="r" hint-placeholder-count="5">
-        <button type="button" onClick="{{ r.pick }}" aria-pressed="{{ r.pressed }}" style="{{ r.style }}">{{ r.id }}</button>
+        <button type="button" onClick="{{ r.pick }}" aria-pressed="{{ r.pressed }}" style="{{ r.style }}">{{ r.lab }}</button>
       </sc-for>
     </div>
   </section>
@@ -379,10 +447,18 @@ body.mode-d button:hover { filter: brightness(0.97); }
     <div style="border-radius: 14px; border: 1px solid #E3E8F0; background: #FFFFFF; padding: 4px 14px">
       <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #EEF2F7; font-size: 14px"><span style="color: #3B4458">Kujdestari</span><span style="font-weight: 600; text-align: right">Interactive Brokers Ireland</span></div>
       <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #EEF2F7; font-size: 14px"><span style="color: #3B4458">Letrat me vlerë</span><span style="font-weight: 600; text-align: right">Të ndara, në emrin tënd</span></div>
-      <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #EEF2F7; font-size: 14px"><span style="color: #3B4458">Licenca AKF</span><span style="font-weight: 600; text-align: right; color: #B7791F">Aplikim në proces</span></div>
+      <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #EEF2F7; font-size: 14px"><span style="color: #3B4458">Licenca AMF</span><span style="font-weight: 600; text-align: right; color: #B7791F">Aplikim në proces</span></div>
       <sc-for list="{{ switches }}" as="w" hint-placeholder-count="2">
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; font-size: 14px"><span style="color: #3B4458">{{ w.label }}</span><button type="button" role="switch" aria-checked="{{ w.on }}" aria-label="{{ w.label }}" onClick="{{ w.flip }}" style="{{ w.track }}"><span style="{{ w.knob }}"></span></button></div>
       </sc-for>
+    </div>
+  </section>
+  <section style="display: flex; flex-direction: column; gap: 6px">
+    <div style="font-size: 13px; font-weight: 600; color: #5B6478; text-transform: uppercase; letter-spacing: 0.6px">Gjuha dhe pamja</div>
+    <div style="border-radius: 14px; border: 1px solid #E3E8F0; background: #FFFFFF; padding: 4px 14px">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid #EEF2F7; font-size: 14px"><span style="color: #3B4458">Gjuha</span><select aria-label="Gjuha" onChange="{{ setLang }}" style="height: 36px; padding: 0 8px; border-radius: 10px; border: 1px solid #D5DCE7; background: #FFFFFF; color: #0A1633; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer"><option value="sq" selected>SQ · Shqip</option><option value="en">EN · English</option><option value="it">IT · Italiano</option><option value="fr">FR · Français</option><option value="de">DE · Deutsch</option></select></div>
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; font-size: 14px"><span style="color: #3B4458">Pamja e errët</span><button type="button" role="switch" aria-checked="{{ isDarkStr }}" aria-label="Pamja e errët" onClick="{{ themeToggle }}" style="{{ themeTrack }}"><span style="{{ themeKnob }}"></span></button></div>
+      <button type="button" onClick="{{ openWelcome }}" style="width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 0; border: 0; border-top: 1px solid #EEF2F7; background: transparent; color: #1E4FD8; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; text-align: left">Rreth Gurro · video<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z" fill="currentColor"></path></svg></button>
     </div>
   </section>
   <button type="button" onClick="{{ logout }}" style="height: 46px; border-radius: 14px; border: 1px solid #D5DCE7; background: transparent; color: #D93A49; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Dil nga llogaria</button>
@@ -427,7 +503,7 @@ body.mode-d button:hover { filter: brightness(0.97); }
       </svg>
       <div style="display: flex; justify-content: space-between; margin-top: 8px">
         <sc-for list="{{ aRanges }}" as="r" hint-placeholder-count="5">
-          <button type="button" onClick="{{ r.pick }}" aria-pressed="{{ r.pressed }}" style="{{ r.style }}">{{ r.id }}</button>
+          <button type="button" onClick="{{ r.pick }}" aria-pressed="{{ r.pressed }}" style="{{ r.style }}">{{ r.lab }}</button>
         </sc-for>
       </div>
     </div>
@@ -646,24 +722,26 @@ body.mode-d button:hover { filter: brightness(0.97); }
   <div style="background: #0A1633; color: #C9D3E8; font-size: 12.5px; text-align: center; padding: 7px 16px">Prototip demonstrues · çmimet, llogaria dhe porositë janë fiktive · nuk është ofertë apo këshillë investimi</div>
   <header style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-bottom: 1px solid #E3E8F0">
     <div style="max-width: 1320px; margin: 0 auto; padding: 0 32px; height: 68px; display: flex; align-items: center; gap: 28px">
-      <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0">
+      <button type="button" onClick="{{ openWelcome }}" aria-label="Rreth Gurro" style="display: flex; align-items: center; gap: 8px; flex-shrink: 0; border: 0; padding: 0; background: transparent; color: #0A1633; cursor: pointer; font-family: inherit">
         <svg width="20" height="25" viewBox="0 0 24 28" aria-hidden="true"><path d="M12 2S3 12 3 18a9 9 0 0 0 18 0C21 12 12 2 12 2z" fill="#1E4FD8"></path></svg>
         <span style="font-size: 23px; font-weight: 700; letter-spacing: -0.7px">gurro</span>
-      </div>
+      </button>
       <nav aria-label="Seksionet" style="display: flex; gap: 2px; height: 100%">
         <sc-for list="{{ navD }}" as="n" hint-placeholder-count="5">
           <button type="button" onClick="{{ n.pick }}" aria-current="{{ n.current }}" style="{{ n.style }}">{{ n.label }}</button>
         </sc-for>
       </nav>
-      <label style="flex: 1; max-width: 340px; display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 14px; border-radius: 12px; background: #F4F6FA; border: 1px solid #E3E8F0">
+      <label data-hide="md" style="flex: 1; min-width: 160px; max-width: 340px; display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 14px; border-radius: 12px; background: #F4F6FA; border: 1px solid #E3E8F0">
         <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink: 0"><circle cx="11" cy="11" r="6.5" fill="none" stroke="#5B6478" stroke-width="2"></circle><path d="M16 16l4.5 4.5" stroke="#5B6478" stroke-width="2" stroke-linecap="round"></path></svg>
         <input type="search" aria-label="Kërko aksione, ETF, obligacione" placeholder="Kërko aksione, ETF, obligacione" value="{{ q }}" onInput="{{ setQD }}" style="flex: 1; min-width: 0; height: 100%; border: 0; outline: none; background: transparent; color: #0A1633; font-family: inherit; font-size: 15px">
       </label>
       <div style="margin-left: auto; display: flex; align-items: center; gap: 14px; flex-shrink: 0">
-        <div style="text-align: right">
+        <div data-hide="sm" style="text-align: right">
           <div style="font-size: 12px; color: #5B6478">Vlera e llogarisë</div>
           <div style="font-size: 16px; font-weight: 700">{{ totTxt }}<span style="{{ dayStyleH }}">{{ dayTxt }}</span></div>
         </div>
+        <select aria-label="Gjuha" onChange="{{ setLang }}" style="height: 42px; padding: 0 8px; border-radius: 12px; border: 1px solid #D5DCE7; background: #FFFFFF; color: #0A1633; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer"><option value="sq" selected>SQ</option><option value="en">EN</option><option value="it">IT</option><option value="fr">FR</option><option value="de">DE</option></select>
+        <button type="button" onClick="{{ themeToggle }}" aria-label="{{ themeLabel }}" aria-pressed="{{ isDarkStr }}" style="width: 42px; height: 42px; border-radius: 12px; border: 1px solid #D5DCE7; background: #FFFFFF; color: #0A1633; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ themeIcon }}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
         <button type="button" onClick="{{ openDep }}" style="height: 42px; padding: 0 18px; border-radius: 12px; border: 0; background: #1E4FD8; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Depozito</button>
         <button type="button" onClick="{{ toggleHide }}" aria-label="{{ hideLabel }}" aria-pressed="{{ hidePressed }}" style="width: 42px; height: 42px; border-radius: 12px; border: 1px solid #D5DCE7; background: #FFFFFF; color: #0A1633; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0">
           <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="1.8"></circle><path d="M4 4l16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-opacity="{{ slashOp }}"></path></svg>
@@ -696,7 +774,7 @@ body.mode-d button:hover { filter: brightness(0.97); }
               </div>
               <div style="display: flex; gap: 4px">
                 <sc-for list="{{ aRanges }}" as="r" hint-placeholder-count="5">
-                  <button type="button" onClick="{{ r.pick }}" aria-pressed="{{ r.pressed }}" style="{{ r.style }}">{{ r.id }}</button>
+                  <button type="button" onClick="{{ r.pick }}" aria-pressed="{{ r.pressed }}" style="{{ r.style }}">{{ r.lab }}</button>
                 </sc-for>
               </div>
             </div>
@@ -779,7 +857,7 @@ body.mode-d button:hover { filter: brightness(0.97); }
               </div>
               <div style="display: flex; gap: 4px">
                 <sc-for list="{{ pRanges }}" as="r" hint-placeholder-count="5">
-                  <button type="button" onClick="{{ r.pick }}" aria-pressed="{{ r.pressed }}" style="{{ r.style }}">{{ r.id }}</button>
+                  <button type="button" onClick="{{ r.pick }}" aria-pressed="{{ r.pressed }}" style="{{ r.style }}">{{ r.lab }}</button>
                 </sc-for>
               </div>
             </div>
@@ -1075,7 +1153,7 @@ body.mode-d button:hover { filter: brightness(0.97); }
               <div style="font-size: 16px; font-weight: 600; margin-bottom: 4px">Siguria</div>
               <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #F0F3F7; font-size: 14px"><span style="color: #3B4458">Kujdestari</span><b style="text-align: right">Interactive Brokers Ireland</b></div>
               <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #F0F3F7; font-size: 14px"><span style="color: #3B4458">Letrat me vlerë</span><b style="text-align: right">Të ndara, në emrin tënd</b></div>
-              <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #F0F3F7; font-size: 14px"><span style="color: #3B4458">Licenca AKF</span><b style="text-align: right; color: #B7791F">Aplikim në proces</b></div>
+              <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #F0F3F7; font-size: 14px"><span style="color: #3B4458">Licenca AMF</span><b style="text-align: right; color: #B7791F">Aplikim në proces</b></div>
               <sc-for list="{{ switches }}" as="w" hint-placeholder-count="2">
                 <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 0; font-size: 14px"><span style="color: #3B4458">{{ w.label }}</span><button type="button" role="switch" aria-checked="{{ w.on }}" aria-label="{{ w.label }}" onClick="{{ w.flip }}" style="{{ w.track }}"><span style="{{ w.knob }}"></span></button></div>
               </sc-for>
@@ -1253,6 +1331,19 @@ class DCLogic {
 (function () {
   const HOLE = /\{\{\s*([\w.]+)\s*\}\}/g, WHOLE = /^\{\{\s*([\w.]+)\s*\}\}$/;
   const look = (path, scope) => path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), path.split('.')[0] in scope ? scope : scope.__v);
+  let DARK = false;
+  const BG = { F4F6FA: '#0B0F16', FFFFFF: '#131A25', FFFFFE: '#EEF2F8', FFFFFD: '#2A3447', EEF2F7: '#1B2432', E3E8F0: '#1E2736', E9EDF3: '#1A2230', F0F3F7: '#18202C', EDF0F5: '#18202C', D5DCE7: '#2A3447', E6EAF2: '#1B2432', CBD3E0: '#2A3447', EAF0FE: '#182547', EEF3FF: '#131D36', D6E0FB: '#24335A', F3C4C9: '#4A2530', F7F9FC: '#161D29', '0A1633': '#22304F', '1E4FD8': '#3D6BFF', D93A49: '#E5485B', '0E9F6E': '#1FC28A', '111111': '#2B2F36', '1F2633': '#2A3447', E8ECF3: '#0B0F16' };
+  const FG = { '0A1633': '#EEF2F8', '5B6478': '#8C97AB', '8A93A6': '#6B7689', '3B4458': '#C3CAD6', '7A8498': '#6B7689', A9B1C0: '#3E4859', '1E4FD8': '#7EA2FF', D93A49: '#FF6B7D', '0E9F6E': '#22C891', B4232F: '#FF8796', B7791F: '#F2B544' };
+  const HEX6 = /#([0-9A-Fa-f]{6})\b/g, cache = new Map();
+  const swap = (v, map) => v.replace(HEX6, (m, h) => map[h.toUpperCase()] || m);
+  function dk(name, v) {
+    if (v.indexOf('#') < 0) return v;
+    if (name === 'fill' || name === 'stroke' || name === 'stop-color') return swap(v, FG);
+    if (name !== 'style') return v;
+    let r = cache.get(v);
+    if (r === undefined) { r = v.split(';').map((d) => { const i = d.indexOf(':'); if (i < 0) return d; return d.slice(0, i) + ':' + swap(d.slice(i + 1), d.slice(0, i).trim() === 'color' ? FG : BG); }).join(';'); cache.set(v, r); }
+    return r;
+  }
   const txt = (v) => (v === undefined || v === null || v === false ? '' : String(v));
   function listen(el, type, fn) {
     el.__h = el.__h || {}; el.__t = el.__t || {};
@@ -1280,8 +1371,8 @@ class DCLogic {
         const v = look(m[1], scope);
         if (name === 'value' && el.localName === 'input') { el.__value = txt(v); continue; }
         if (v === false || v === undefined || v === null) continue;
-        el.setAttribute(name, v === true ? '' : String(v));
-      } else el.setAttribute(name, a.value.replace(HOLE, (mm, p) => txt(look(p, scope))));
+        const sv = v === true ? '' : String(v); el.setAttribute(name, DARK ? dk(name, sv) : sv);
+      } else { const sv = a.value.replace(HOLE, (mm, p) => txt(look(p, scope))); el.setAttribute(name, DARK ? dk(name, sv) : sv); }
     }
     el.__h = {}; el.__t = {};
     Object.keys(hs).forEach((t) => listen(el, t, hs[t]));
@@ -1318,6 +1409,8 @@ class DCLogic {
       queued = false;
       const m = mq.matches ? 'd' : 'm';
       if (m !== mode) { mode = m; root.innerHTML = ''; document.body.classList.remove('mode-m', 'mode-d'); document.body.classList.add('mode-' + m); }
+      const dark = c.state.theme === 'dark';
+      if (dark !== DARK || !document.body.classList.contains(dark ? 'theme-dark' : 'theme-light')) { DARK = dark; document.body.classList.toggle('theme-dark', dark); document.body.classList.toggle('theme-light', !dark); try { localStorage.setItem('gurro-theme', dark ? 'dark' : 'light'); } catch (e) {} const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute('content', dark ? '#0B0F16' : '#F4F6FA'); }
       const vals = c.renderVals(), out = [], scope = { __v: vals };
       tpls[m].content.childNodes.forEach((n) => build(n, scope, out));
       patch(root, out.filter((n) => n.nodeType === 1));
@@ -1376,7 +1469,7 @@ class Component extends DCLogic {
       pr: '1M', ar: '1D', phov: null, ahov: null,
       hide: false, sheet: null, dep: 250, wd: 100,
       plan: { on: true, m: 200 }, report: 'idle', ask: null, learn: null,
-      faceid: true, alerts: true, toast: ''
+      faceid: true, alerts: true, toast: '', theme: props.theme === 'dark' ? 'dark' : 'light'
     };
     if (st === 'order') this.state.ord = Object.assign(this.newOrd('AAPL', 'buy', px.AAPL), { qty: 3 });
     this.bt = setTimeout(() => this.beat(), 2400);
@@ -1463,12 +1556,12 @@ class Component extends DCLogic {
     const pill = (n) => 'display: inline-flex; align-items: center; justify-content: flex-end; height: 22px; padding: 0 7px; border-radius: 7px; font-size: 13px; font-weight: 600; ' + (n >= 0 ? 'color: #0E9F6E; background: rgba(14,159,110,0.10);' : 'color: #D93A49; background: rgba(217,58,73,0.08);');
     const H = (s) => (S.hide ? '€ ••••' : s);
     const av = (t, sz) => { const a = I[t]; return 'flex-shrink: 0; width: ' + sz + 'px; height: ' + sz + 'px; border-radius: ' + (a.k === 'etf' ? 11 : sz / 2) + 'px; background: ' + a.bg + '; color: ' + a.fg + '; display: inline-flex; align-items: center; justify-content: center; font-size: ' + Math.round(sz * 0.36) + 'px; font-weight: 700; letter-spacing: -0.3px'; };
-    const seg = (on) => 'flex: 1; height: 34px; padding: 0 8px; border: 0; border-radius: 9px; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; ' + (on ? 'background: #FFFFFF; color: #0A1633; box-shadow: 0 1px 3px rgba(10,22,51,0.14);' : 'background: transparent; color: #5B6478;');
+    const seg = (on) => 'flex: 1; height: 34px; padding: 0 8px; border: 0; border-radius: 9px; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; ' + (on ? 'background: #FFFFFD; color: #0A1633; box-shadow: 0 1px 3px rgba(10,22,51,0.14);' : 'background: transparent; color: #5B6478;');
     const rchip = (on) => 'height: 32px; min-width: 50px; padding: 0 10px; border-radius: 999px; border: 0; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; ' + (on ? 'background: #1E4FD8; color: #FFFFFF;' : 'background: transparent; color: #5B6478;');
     const pchip = (on, dis) => 'height: 40px; padding: 0 6px; border-radius: 11px; font-family: inherit; font-size: 14px; font-weight: 600; cursor: ' + (dis ? 'not-allowed' : 'pointer') + '; ' + (dis ? 'background: transparent; color: #8A93A6; border: 1px solid #E3E8F0;' : on ? 'background: rgba(30,79,216,0.09); color: #1E4FD8; border: 1px solid #1E4FD8;' : 'background: #EEF2F7; color: #0A1633; border: 1px solid #D5DCE7;');
     const qf = (q) => (Number.isInteger(q) ? String(q) : this.fmt(q, 2));
     const flash = (t) => 'color: ' + (S.dir[t] === 1 ? UP : S.dir[t] === -1 ? DN : TX) + '; transition: color 0.5s';
-    const sw = (on) => ({ track: 'width: 48px; height: 28px; flex-shrink: 0; box-sizing: border-box; border-radius: 999px; border: 0; padding: 3px; cursor: pointer; display: flex; justify-content: ' + (on ? 'flex-end' : 'flex-start') + '; background: ' + (on ? GD : '#CBD3E0'), knob: 'width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 2px rgba(10,22,51,0.25)' });
+    const sw = (on) => ({ track: 'width: 48px; height: 28px; flex-shrink: 0; box-sizing: border-box; border-radius: 999px; border: 0; padding: 3px; cursor: pointer; display: flex; justify-content: ' + (on ? 'flex-end' : 'flex-start') + '; background: ' + (on ? GD : '#CBD3E0'), knob: 'width: 22px; height: 22px; border-radius: 50%; background: #FFFFFE; box-shadow: 0 1px 2px rgba(10,22,51,0.25)' });
     const scrub = (key, n) => (e) => { const b = e.currentTarget.getBoundingClientRect(); const x = Math.min(Math.max(0, (e.clientX - b.left) / b.width), 1); this.setState({ [key]: Math.round(x * (n - 1)) }); };
 
     const rows = Object.keys(S.hold).map((t) => { const h = S.hold[t], a = I[t], p = S.px[t], f = this.fx(a.c); return { t, a, q: h.q, avg: h.a, p, val: h.q * p * f, cost: h.q * h.a * f }; });
@@ -1578,6 +1671,7 @@ class Component extends DCLogic {
     const rp = S.report;
     const depList = [100, 250, 500, 1000], wdList = [100, 250, 500];
 
+    const RL = {'1D': '1D', '1J': '1J', '1M': '1M', '1V': '1V', '5V': '5V', 'Max': 'Max'};
     return {
       notAsset: !S.sel, totTxt: H(this.money(total)), dayTxt: S.hide ? '' : this.pct(day / Math.max(1, total - day) * 100) + ' sot', dayStyleH: 'font-size: 13px; font-weight: 600; margin-left: 6px; color: ' + col(day),
       setQD: (e) => this.setState({ q: e.target.value, tab: 'mkt', sel: null }),
@@ -1594,7 +1688,7 @@ class Component extends DCLogic {
       pChStyle: 'font-size: 14px; font-weight: 600; color: ' + col(pd),
       pArea: pg.area, pLine: pg.line, pDotX: pg.pts[pi][0].toFixed(1), pDotY: pg.pts[pi][1].toFixed(1), pGuideOp: ph === null ? 0 : 0.45,
       pScrub: scrub('phov', pn), pUnscrub: () => this.setState({ phov: null }),
-      pRanges: ['1D', '1J', '1M', '1V', 'Max'].map((r) => ({ id: r, pressed: S.pr === r ? 'true' : 'false', style: rchip(S.pr === r), pick: () => this.setState({ pr: r, phov: null }) })),
+      pRanges: ['1D', '1J', '1M', '1V', 'Max'].map((r) => ({ id: r, lab: RL[r], pressed: S.pr === r ? 'true' : 'false', style: rchip(S.pr === r), pick: () => this.setState({ pr: r, phov: null }) })),
       cashTxt: H(this.money(S.cash)), invTxt: H(this.money(inv, 'EUR', 0)), plTxt: S.hide ? '••••' : this.sgn(pl, 'EUR', 0), plStyle: 'font-size: 15px; font-weight: 600; margin-top: 3px; color: ' + col(pl),
       openDep: () => this.setState({ sheet: 'dep' }), openWd: () => this.setState({ sheet: 'wd', wd: Math.min(this.state.wd, Math.floor(this.state.cash)) }),
       alloc, pikaLine: 'Pika: ' + usPct + '% e investimeve varet nga SHBA dhe ' + (top ? top.t : '') + ' është ' + topW + '% e tyre.',
@@ -1628,8 +1722,8 @@ class Component extends DCLogic {
       planToggle: () => { const on = !this.state.plan.on; this.setState({ plan: Object.assign({}, this.state.plan, { on }) }); this.toast(on ? 'Plani mujor u aktivizua.' : 'Plani mujor u pezullua.'); },
       planAmts: [50, 100, 200, 500].map((m) => ({ label: '€' + m, pressed: S.plan.m === m ? 'true' : 'false', style: pchip(S.plan.m === m, !S.plan.on), pick: () => this.setState({ plan: Object.assign({}, this.state.plan, { m }) }) })),
       planNext: S.plan.on ? 'Blerja e radhës: 1 shkurt 2027 · ' + this.money(S.plan.m, 'EUR', 0) + ' nga paratë e lira' : 'Plani është i pezulluar.',
-      reportLabel: rp === 'ready' ? 'Shkarko PDF' : rp === 'busy' ? 'Po përgatitet…' : 'Gjenero', reportStyle: 'font-size: 13px; font-weight: 600; color: ' + (rp === 'ready' ? UP : GD),
-      makeReport: () => { const r = this.state.report; if (r === 'ready') { this.toast('Raporti_tatimor_2026.pdf u shkarkua (demo).'); return; } if (r === 'busy') return; this.setState({ report: 'busy' }); this.rt = setTimeout(() => this.setState({ report: 'ready' }), 1200); },
+      reportLabel: rp === 'ready' ? 'Hap raportin' : rp === 'busy' ? 'Po përgatitet…' : 'Gjenero', reportStyle: 'font-size: 13px; font-weight: 600; color: ' + (rp === 'ready' ? UP : GD),
+      makeReport: () => { const r = this.state.report; if (r === 'ready') { window.open('raporti-tatimor-2026.html', '_blank'); return; } if (r === 'busy') return; this.setState({ report: 'busy' }); this.rt = setTimeout(() => this.setState({ report: 'ready' }), 1200); },
       statement: () => this.toast('Pasqyra e dhjetorit u shkarkua (demo).'),
       switches: [['faceid', 'Hyrje me Face ID'], ['alerts', 'Njoftime për çmimet']].map((w) => { const on = S[w[0]], s = sw(on); return { label: w[1], on: on ? 'true' : 'false', track: s.track, knob: s.knob, flip: () => this.setState({ [w[0]]: !this.state[w[0]] }) }; }),
       logout: () => this.toast('Dalja është e çaktivizuar në prototip.'),
@@ -1647,7 +1741,7 @@ class Component extends DCLogic {
       aArea: ag.area, aLine: ag.line, aStroke: aColor, aDotX: ag.pts[ai][0].toFixed(1), aDotY: ag.pts[ai][1].toFixed(1), aGuideOp: ah === null ? 0 : 0.45,
       aPrevY: ag.y(A.pc).toFixed(1), aPrevOp: S.ar === '1D' ? 0.55 : 0,
       aScrub: scrub('ahov', an), aUnscrub: () => this.setState({ ahov: null }),
-      aRanges: ['1D', '1J', '1M', '1V', '5V'].map((r) => ({ id: r, pressed: S.ar === r ? 'true' : 'false', style: rchip(S.ar === r), pick: () => this.setState({ ar: r, ahov: null }) })),
+      aRanges: ['1D', '1J', '1M', '1V', '5V'].map((r) => ({ id: r, lab: RL[r], pressed: S.ar === r ? 'true' : 'false', style: rchip(S.ar === r), pick: () => this.setState({ ar: r, ahov: null }) })),
       hasPos: !!aHeld, posQ: aHeld ? qf(aHeld.q) + ' copë' : '', posVal: aHeld ? this.money(aHeld.q * ap * af) : '', posAvg: aHeld ? this.money(aHeld.a, A.c) : '',
       posPl: aHeld ? this.sgn((ap - aHeld.a) * aHeld.q * af) + ' (' + this.pct((ap / aHeld.a - 1) * 100) + ')' : '', posPlStyle: 'font-size: 15px; font-weight: 600; color: ' + (aHeld ? col(ap - aHeld.a) : TX),
       aHasOrders: S.open.some((o) => o.t === sel),
@@ -1708,6 +1802,12 @@ class Component extends DCLogic {
       wdStyle: 'height: 54px; border-radius: 14px; border: 0; font-family: inherit; font-size: 16px; font-weight: 700; ' + (S.wd > S.cash || S.wd < 1 ? 'background: #EEF2F7; color: #8A93A6; cursor: not-allowed' : 'background: #1E4FD8; color: #FFFFFF; cursor: pointer'),
       confirmWd: () => { const s = this.state, m = s.wd; if (m > s.cash || m < 1) return; this.setState({ sheet: null, cash: s.cash - m, hist: [{ k: 'wd', when: this.now(), title: 'Tërheqje SEPA', sub: 'Drejt IBAN •••• 4417', amt: -m }].concat(s.hist) }); this.toast(this.money(m, 'EUR', 0) + ' po vijnë në bankën tënde.'); },
 
+      isDark: S.theme === 'dark', isDarkStr: S.theme === 'dark' ? 'true' : 'false', themeTrack: sw(S.theme === 'dark').track, themeKnob: sw(S.theme === 'dark').knob,
+      themeLabel: S.theme === 'dark' ? 'Kalo në pamjen e çelët' : 'Kalo në pamjen e errët',
+      themeIcon: S.theme === 'dark' ? 'M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6 18 18M6 18l1.4-1.4M16.6 7.4 18 6M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6z' : 'M19.5 14.2A7.8 7.8 0 0 1 9.8 4.5a7.8 7.8 0 1 0 9.7 9.7z',
+      themeToggle: () => this.setState({ theme: this.state.theme === 'dark' ? 'light' : 'dark' }),
+      openWelcome: () => { if (window.gurroWelcome) window.gurroWelcome(); },
+      setLang: (e) => { const u = (window.GURRO_LANGS || {})[e.target.value]; if (u) window.location.href = u + '?start=' + (this.state.sel ? 'mkt' : this.state.tab); },
       hasToast: !!S.toast, toast: S.toast
     };
   }
@@ -1716,8 +1816,8 @@ class Component extends DCLogic {
 (function () {
   const q = new URLSearchParams(location.search).get('start');
   const ok = ['port', 'mkt', 'cat', 'asset', 'order', 'orders', 'pika', 'acct'];
-  const app = window.mountDC(Component, document.getElementById('app'), { m: document.getElementById('tpl-m'), d: document.getElementById('tpl-d') }, { start: ok.indexOf(q) >= 0 ? q : 'port' });
-  setTimeout(() => { if (!document.body.classList.contains('mode-d')) app.toast('Prototip demonstrues: çmimet dhe llogaria janë fiktive.'); }, 600);
+  const app = window.mountDC(Component, document.getElementById('app'), { m: document.getElementById('tpl-m'), d: document.getElementById('tpl-d') }, { start: ok.indexOf(q) >= 0 ? q : 'port', theme: window.GURRO_THEME });
+  if (!window.__wlShown) setTimeout(() => { if (!document.body.classList.contains('mode-d')) app.toast("Prototip demonstrues: çmimet dhe llogaria janë fiktive."); }, 600);
 })();
 </script>
 </body>
